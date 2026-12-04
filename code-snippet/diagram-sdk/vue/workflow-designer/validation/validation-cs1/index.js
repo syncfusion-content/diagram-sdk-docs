@@ -3,11 +3,11 @@ import { WorkflowDesignerPlugin } from '@syncfusion/ej2-vue-workflow-designer';
 Vue.use(WorkflowDesignerPlugin);
 
 const workflowDefinition = {
-    schemaVersion: '1.1', id: 'validation-workflow', name: 'Validation',
+    schemaVersion: '1.0', id: 'validation-workflow', name: 'Validation',
     workflowSteps: [
-        { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 120, y: 200 } },
-        { id: 'variable', stepType: 'SetVariable', name: 'Set value', position: { x: 380, y: 200 }, props: { variables: [{ variableName: 'amount', value: '100', valueType: 'Number' }] } },
-        { id: 'end', stepType: 'End', name: 'End', position: { x: 640, y: 200 } }
+        { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 120, y: 200 } },
+        { id: 'variable', stepType: 'SetVariable', label: 'Set value', position: { x: 380, y: 200 }, props: { variables: [{ variableName: 'amount', value: '100', valueType: 'Number' }] } },
+        { id: 'end', stepType: 'End', label: 'End', position: { x: 640, y: 200 } }
     ],
     workflowConnections: [
         { id: 'c1', sourceStepId: 'start', targetStepId: 'variable' },
@@ -31,7 +31,7 @@ new Vue({
     methods: {
         onCreated: function () {
             const designer = this.$refs.workflow.ej2Instances;
-            designer.importWorkflow(workflowDefinition).catch((error) => {
+            designer.loadWorkflow(workflowDefinition).catch((error) => {
                 console.error(error.code, error.message);
             });
         },

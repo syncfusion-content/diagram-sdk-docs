@@ -3,12 +3,12 @@ import * as ReactDOM from 'react-dom/client';
 import { WorkflowDesignerComponent } from '@syncfusion/ej2-react-workflow-designer';
 
 const workflowDefinition = {
-    schemaVersion: '1.1', id: 'condition-workflow', name: 'Condition branches',
+    schemaVersion: '1.0', id: 'condition-workflow', name: 'Condition branches',
     workflowSteps: [
-        { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 100, y: 220 } },
-        { id: 'check', stepType: 'Condition', name: 'Check value', position: { x: 350, y: 220 }, props: { conditions: [{ field: '10', valueType: 'Number', operator: 'GreaterThan', value: '5' }] } },
-        { id: 'yes', stepType: 'End', name: 'True', position: { x: 620, y: 120 } },
-        { id: 'no', stepType: 'End', name: 'False', position: { x: 620, y: 320 } }
+        { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 100, y: 220 } },
+        { id: 'check', stepType: 'Condition', label: 'Check value', position: { x: 350, y: 220 }, props: { conditions: [{ field: '10', valueType: 'Number', operator: 'GreaterThan', value: '5' }] } },
+        { id: 'yes', stepType: 'End', label: 'True', position: { x: 620, y: 120 } },
+        { id: 'no', stepType: 'End', label: 'False', position: { x: 620, y: 320 } }
     ],
     workflowConnections: [
         { id: 'c1', sourceStepId: 'start', targetStepId: 'check' },
@@ -21,7 +21,7 @@ function App() {
     const workflowInstance = React.useRef(null);
 
     React.useEffect(() => {
-        workflowInstance.current?.importWorkflow(workflowDefinition).catch((error) => {
+        workflowInstance.current?.loadWorkflow(workflowDefinition).catch((error) => {
             console.error(error.code, error.message);
         });
     }, []);
@@ -47,7 +47,7 @@ function App() {
             ref={workflowInstance}
             width="100%"
             height="600px"
-            connectionDefaults={applyConnectionDefaults}
+            getConnectionDefaults={applyConnectionDefaults}
         />
     );
 }

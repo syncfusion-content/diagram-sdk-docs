@@ -1,8 +1,8 @@
 import { Component, ViewChild } from '@angular/core';
 import { WorkflowDesignerComponent, WorkflowDesignerModule } from '@syncfusion/ej2-angular-workflow-designer';
-import type { WorkflowNotifyRequestedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
+import type { WorkflowNotificationRequestedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesignerComponent['loadWorkflow']>[0];
 
 @Component({
     imports: [WorkflowDesignerModule],
@@ -14,7 +14,7 @@ type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
             id="workflow"
             width="100%"
             height="600px"
-            (notifyRequested)="onNotifyRequested($event)"
+            (notificationRequested)="onNotificationRequested($event)"
             (created)="onCreated()"></ejs-workflowdesigner>
     `
 })
@@ -23,11 +23,11 @@ export class AppComponent {
     public workflow?: WorkflowDesignerComponent;
 
     public workflowDefinition: WorkflowInput = {
-        schemaVersion: '1.1', id: 'notify-workflow', name: 'Notify customer',
+        schemaVersion: '1.0', id: 'notify-workflow', name: 'Notify customer',
         workflowSteps: [
-            { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 120, y: 200 } },
-            { id: 'notify', stepType: 'Notify', name: 'Notify customer', position: { x: 380, y: 200 }, props: { channel: 'Email', to: 'customer@example.com', subject: 'Order update', message: 'Your order has shipped.' } },
-            { id: 'end', stepType: 'End', name: 'End', position: { x: 640, y: 200 } }
+            { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 120, y: 200 } },
+            { id: 'notify', stepType: 'Notify', label: 'Notify customer', position: { x: 380, y: 200 }, props: { channel: 'Email', to: 'customer@example.com', subject: 'Order update', message: 'Your order has shipped.' } },
+            { id: 'end', stepType: 'End', label: 'End', position: { x: 640, y: 200 } }
         ],
         workflowConnections: [
             { id: 'c1', sourceStepId: 'start', targetStepId: 'notify' },
@@ -41,12 +41,12 @@ export class AppComponent {
             return;
         }
 
-        designer.importWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
+        designer.loadWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
             console.error(error.code, error.message);
         });
     }
 
-    public onNotifyRequested(args: WorkflowNotifyRequestedEventArgs): void {
+    public onNotificationRequested(args: WorkflowNotificationRequestedEventArgs): void {
         // '/api/notify' stands for your application's notification endpoint.
         fetch('/api/notify', {
             method: 'POST',
@@ -71,6 +71,6 @@ export class AppComponent {
             return;
         }
 
-        designer.runExecution();
+        designer.runWorkflow();
     }
 }

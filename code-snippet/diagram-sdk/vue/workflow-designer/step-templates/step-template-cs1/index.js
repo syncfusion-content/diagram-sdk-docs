@@ -3,11 +3,11 @@ import { WorkflowDesignerPlugin } from '@syncfusion/ej2-vue-workflow-designer';
 Vue.use(WorkflowDesignerPlugin);
 
 const workflowDefinition = {
-    schemaVersion: '1.1', id: 'template-workflow', name: 'Step template',
+    schemaVersion: '1.0', id: 'template-workflow', name: 'Step template',
     workflowSteps: [
-        { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 100, y: 200 } },
-        { id: 'wait', stepType: 'Delay', name: 'Wait', position: { x: 380, y: 200 }, props: { delayType: 'Fixed', duration: 1, timeUnit: 'Seconds' } },
-        { id: 'end', stepType: 'End', name: 'End', position: { x: 660, y: 200 } }
+        { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 100, y: 200 } },
+        { id: 'wait', stepType: 'Delay', label: 'Wait', position: { x: 380, y: 200 }, props: { delayType: 'Fixed', duration: 1, timeUnit: 'Seconds' } },
+        { id: 'end', stepType: 'End', label: 'End', position: { x: 660, y: 200 } }
     ],
     workflowConnections: [
         { id: 'c1', sourceStepId: 'start', targetStepId: 'wait' },
@@ -24,8 +24,8 @@ new Vue({
                 id="workflow"
                 width="100%"
                 height="600px"
-                :workflowStepTemplate="stepTemplate"
-                :stepDefaults="applyStepDefaults"
+                :stepTemplate="stepTemplate"
+                :getStepDefaults="applyStepDefaults"
                 :created="onCreated"></ejs-workflowdesigner>
         </div>
     `,
@@ -33,18 +33,18 @@ new Vue({
     methods: {
         onCreated: function () {
             const designer = this.$refs.workflow.ej2Instances;
-            designer.importWorkflow(workflowDefinition).catch((error) => {
+            designer.loadWorkflow(workflowDefinition).catch((error) => {
                 console.error(error.code, error.message);
             });
         },
         stepTemplate: function (args) {
             const statusText = {
-                idle: 'Not run yet', running: 'Running', completed: 'Completed', failed: 'Failed'
+                Idle: 'Not run yet', Running: 'Running', Completed: 'Completed', Failed: 'Failed'
             };
             const card = document.createElement('div');
-            card.className = 'step-card step-' + args.state;
+            card.className = 'step-card step-' + args.state.toLowerCase();
             const title = document.createElement('strong');
-            title.textContent = args.step.name; // textContent keeps user-entered names safe
+            title.textContent = args.step.label; // textContent keeps user-entered labels safe
             const type = document.createElement('span');
             type.textContent = args.step.stepType;
             const status = document.createElement('small');
@@ -59,7 +59,7 @@ new Vue({
         },
         runWorkflow: function () {
             const designer = this.$refs.workflow.ej2Instances;
-            designer.runExecution();
+            designer.runWorkflow();
         }
     }
 });

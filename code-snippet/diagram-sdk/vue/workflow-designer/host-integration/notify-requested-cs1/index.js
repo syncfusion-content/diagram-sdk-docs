@@ -3,11 +3,11 @@ import { WorkflowDesignerPlugin } from '@syncfusion/ej2-vue-workflow-designer';
 Vue.use(WorkflowDesignerPlugin);
 
 const workflowDefinition = {
-    schemaVersion: '1.1', id: 'notify-workflow', name: 'Notify customer',
+    schemaVersion: '1.0', id: 'notify-workflow', name: 'Notify customer',
     workflowSteps: [
-        { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 120, y: 200 } },
-        { id: 'notify', stepType: 'Notify', name: 'Notify customer', position: { x: 380, y: 200 }, props: { channel: 'Email', to: 'customer@example.com', subject: 'Order update', message: 'Your order has shipped.' } },
-        { id: 'end', stepType: 'End', name: 'End', position: { x: 640, y: 200 } }
+        { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 120, y: 200 } },
+        { id: 'notify', stepType: 'Notify', label: 'Notify customer', position: { x: 380, y: 200 }, props: { channel: 'Email', to: 'customer@example.com', subject: 'Order update', message: 'Your order has shipped.' } },
+        { id: 'end', stepType: 'End', label: 'End', position: { x: 640, y: 200 } }
     ],
     workflowConnections: [
         { id: 'c1', sourceStepId: 'start', targetStepId: 'notify' },
@@ -24,7 +24,7 @@ new Vue({
                 id="workflow"
                 width="100%"
                 height="600px"
-                :notifyRequested="onNotifyRequested"
+                :notificationRequested="onNotificationRequested"
                 :created="onCreated"></ejs-workflowdesigner>
         </div>
     `,
@@ -32,11 +32,11 @@ new Vue({
     methods: {
         onCreated: function () {
             const designer = this.$refs.workflow.ej2Instances;
-            designer.importWorkflow(workflowDefinition).catch((error) => {
+            designer.loadWorkflow(workflowDefinition).catch((error) => {
                 console.error(error.code, error.message);
             });
         },
-        onNotifyRequested: function (args) {
+        onNotificationRequested: function (args) {
             // '/api/notify' stands for your application's notification endpoint.
             fetch('/api/notify', {
                 method: 'POST',
@@ -56,7 +56,7 @@ new Vue({
         },
         runWorkflow: function () {
             const designer = this.$refs.workflow.ej2Instances;
-            designer.runExecution();
+            designer.runWorkflow();
         }
     }
 });

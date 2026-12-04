@@ -137,7 +137,7 @@ N> Make sure that the application entry point, for example `src/index.ts`, impor
 
 ## Load a workflow
 
-A workflow is a JSON object that contains steps, the connections between them, and optional sticky notes. Use the `importWorkflow` method to load a workflow definition into the Workflow Designer.
+A workflow is a JSON object that contains steps, the connections between them, and optional sticky notes. Use the `loadWorkflow` method to load a workflow definition into the Workflow Designer.
 
 The following example loads an order-check workflow that reads an order from an API and branches on whether it's paid.
 
@@ -153,8 +153,8 @@ The following example loads an order-check workflow that reads an order from an 
 
 In this example:
 
-* `schemaVersion` identifies the format of the workflow JSON. Keep it set to `'1.1'`, the value that the **Export** command writes. A workflow without a supported schema version isn't imported.
-* `workflowSteps` defines the steps. Each step has an `id`, a `stepType`, a display `name`, and a `position` on the canvas. For every step type and its settings, see [Workflow steps](./workflow-steps).
+* `schemaVersion` identifies the format of the workflow JSON. Keep it set to `'1.0'`, the value that the **Export** command writes. A workflow without a supported schema version isn't imported.
+* `workflowSteps` defines the steps. Each step has an `id`, a `stepType`, a display `label`, and a `position` on the canvas. For every step type and its settings, see [Workflow steps](./workflow-steps).
 * `props` holds the settings of a step, such as the request `method` and `url` of the `ApiRequest` step.
 * The `Condition` step reads the API response with the expression <code>&#123;&#123;$.previousStep.response.body.paid&#125;&#125;</code>. For more information, see [Expressions and the variable picker](./expressions).
 * `workflowConnections` links the steps. The `sourcePort` property selects the output port that a connection leaves from; on the `Condition` step, it selects the `true` or `false` branch. When `sourcePort` isn't set, the `output` port is used. For more information, see [Connections and ports](./connections).
@@ -179,12 +179,12 @@ If `npm start` fails, run `npm install` again to make sure that all dependencies
 
 ## Destroy the Workflow Designer
 
-Call the `destroy` method when the Workflow Designer is no longer needed, for example when the user leaves the page in a single-page application. It stops any active run, removes the designer from the page, and releases the resources it uses. To keep the current workflow, call `exportWorkflow` before you destroy the designer.
+Call the `destroy` method when the Workflow Designer is no longer needed, for example when the user leaves the page in a single-page application. It stops any active run, removes the designer from the page, and releases the resources it uses. To keep the current workflow, call `saveWorkflow` before you destroy the designer.
 
 {% tabs %}
 {% highlight ts tabtitle="app.ts" %}
 
-const json: string = designer.exportWorkflow();
+const json: string = designer.saveWorkflow();
 designer.destroy();
 
 {% endhighlight %}

@@ -14,7 +14,7 @@ Some steps need work that only your application can do, such as sending an email
 
 ## Complete a step from your application
 
-The `notifyRequested` and `customExecutionRequested` events pause the step until your handler reports the outcome. Their arguments contain the following members:
+The `notificationRequested` and `customStepRequested` events pause the step until your handler reports the outcome. Their arguments contain the following members:
 
 | Member | Description |
 |---|---|
@@ -26,7 +26,7 @@ Only the first call to `complete` or `fail` takes effect. The step waits until o
 
 ## Notifications
 
-Handle the `notifyRequested` event to deliver the notifications that Notify steps send, through your email, messaging, or push service. When no handler is bound to this event, Notify steps fail.
+Handle the `notificationRequested` event to deliver the notifications that Notify steps send, through your email, messaging, or push service. When no handler is bound to this event, Notify steps fail.
 
 {% tabs %}
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
@@ -38,28 +38,26 @@ Handle the `notifyRequested` event to deliver the notifications that Notify step
 {% endtabs %}
 {% previewsample "https://help.syncfusion.com/code-snippet/diagram-sdk/vue/workflow-designer/host-integration/notify-requested-cs1" %}
 
-In addition to `complete`, `fail`, and `signal`, the event arguments (`WorkflowNotifyRequestedEventArgs`) contain the following properties.
+In addition to `complete`, `fail`, and `signal`, the event arguments (`WorkflowNotificationRequestedEventArgs`) contain the following properties.
 
 | Property | Description |
 |---|---|
 | `step` | Specifies the Notify step that's running. |
 | `notification` | Specifies the notification settings (`WorkflowNotification`), with expressions already resolved. `channel` and `message` are always set; the other fields depend on the channel. See [Notify](./workflow-steps#notify). |
 | `stepResults` | Lists the results of the steps that ran so far, in run order. |
-| `previousStep` | Specifies the result of the step that ran just before, if any. |
+| `previousStepResult` | Specifies the result of the step that ran just before, if any. |
 
 N> Values from earlier steps are inserted into `args.notification` as they are. Escape them before you use them in HTML, such as an email body. Call `fail` for every unsuccessful outcome, including HTTP error responses, so that the run reports the failure.
 
 ## Custom steps
 
-Handle the `customExecutionRequested` event to perform the work of Custom steps. When no handler is bound to this event, Custom steps fail. The event arguments (`WorkflowCustomExecutionRequestedEventArgs`) contain the following properties, in addition to `complete`, `fail`, and `signal`.
+Handle the `customStepRequested` event to perform the work of Custom steps. When no handler is bound to this event, Custom steps fail. The event arguments (`WorkflowCustomStepRequestedEventArgs`) contain the following properties, in addition to `complete`, `fail`, and `signal`.
 
 | Property | Description |
 |---|---|
-| `step` | Specifies the Custom step that's running. For a step created from a custom step definition, `step.customStepId` identifies the definition and `step.props` holds the field values. |
-| `actionType` | Specifies the `actionType` setting of a built-in Custom step, which identifies the action to perform. |
-| `input` | Specifies the `input` setting of a built-in Custom step, with expressions already resolved. |
+| `step` | Specifies the Custom step that's running. `step.customStepId` identifies a custom step definition, and `step.props` contains the configured values with expressions already resolved. |
 | `stepResults` | Lists the results of the steps that ran so far, in run order. |
-| `previousStep` | Specifies the result of the step that ran just before, if any. |
+| `previousStepResult` | Specifies the result of the step that ran just before, if any. |
 
 The following example handles a built-in Custom step that creates an invoice and returns the invoice data.
 
@@ -73,14 +71,14 @@ The following example handles a built-in Custom step that creates an invoice and
 {% endtabs %}
 {% previewsample "https://help.syncfusion.com/code-snippet/diagram-sdk/vue/workflow-designer/host-integration/custom-execution-cs1" %}
 
-To offer custom steps with their own fields in the step collection, see [Custom steps](./custom-steps).
+To offer custom steps with their own fields in the step palette, see [Custom steps](./custom-steps).
 
 ## Credentials
 
 Keep production secrets on your server. Workflows save only credential names, never secrets. To authenticate requests:
 
 * For API Request steps, add the authentication header in the `beforeRequestSend` event, or route the request through your backend, which adds the credentials.
-* For AI steps and AI Assist, use the default `'Reference'` credential mode with a backend endpoint that holds the provider key. See [Credential mode](./security#credential-mode).
+* For AI steps and AI Assist, use the default `'Server'` mode with a backend endpoint that holds the provider key. See [AI connection mode](./security#ai-connection-mode).
 
 ## Intercept requests
 
@@ -170,7 +168,7 @@ The following events report what happens while users build a workflow. Use them 
 | Event | Description |
 |---|---|
 | `created` | Triggers once after the Workflow Designer has finished rendering. Use it to load the first workflow or to call other methods safely. |
-| `workflowChanged` | Triggers after the workflow changes, whether the change is made in the user interface, through `importWorkflow`, or with the add, update, and remove methods. Its arguments contain a `workflow` snapshot, the `changeType`, the `affectedItem`, and the `changedProperties`. |
+| `workflowChanged` | Triggers after the workflow changes, whether the change is made in the user interface, through `loadWorkflow`, or with the add, update, and remove methods. Its arguments contain a `workflow` snapshot, the `changeType`, the `affectedItem`, and the `changedProperties`. |
 | `selectionChanged` | Triggers when the selection on the canvas changes. Its `selectedItem` argument contains the selected step, connection, or sticky note, or `null` when the selection is cleared. |
 
 The `changeType` argument of the `workflowChanged` event has one of the following values.
@@ -180,7 +178,7 @@ The `changeType` argument of the `workflowChanged` event has one of the followin
 | `StepAdded`, `StepRemoved`, `StepModified` | A step was added, removed, or changed. |
 | `ConnectionAdded`, `ConnectionRemoved`, `ConnectionModified` | A connection was added, removed, or changed. |
 | `StickyNoteAdded`, `StickyNoteRemoved`, `StickyNoteModified` | A sticky note was added, removed, or changed. |
-| `WorkflowImported` | The whole workflow was replaced by `importWorkflow` or the **Import** command. |
+| `WorkflowImported` | The whole workflow was replaced by `loadWorkflow` or the **Import** command. |
 | `WorkflowModified` | The workflow changed in a way that doesn't belong to a single item. |
 
 The following example loads a workflow when the designer is ready and saves a draft whenever the workflow changes.
@@ -206,14 +204,14 @@ const workflow = ref(null);
 function onCreated() {
     const designer = workflow.value.ej2Instances;
     // loadDraft stands for your application's load code.
-    designer.importWorkflow(loadDraft());
+    designer.loadWorkflow(loadDraft());
 }
 
 function onWorkflowChanged(args) {
     const designer = workflow.value.ej2Instances;
     console.log('Workflow changed:', args.changeType);
     // saveDraft stands for your application's save code.
-    saveDraft(designer.exportWorkflow());
+    saveDraft(designer.saveWorkflow());
 }
 </script>
 {% endhighlight %}
@@ -240,13 +238,13 @@ export default {
         onCreated: function () {
             const designer = this.$refs.workflow.ej2Instances;
             // loadDraft stands for your application's load code.
-            designer.importWorkflow(loadDraft());
+            designer.loadWorkflow(loadDraft());
         },
         onWorkflowChanged: function (args) {
             const designer = this.$refs.workflow.ej2Instances;
             console.log('Workflow changed:', args.changeType);
             // saveDraft stands for your application's save code.
-            saveDraft(designer.exportWorkflow());
+            saveDraft(designer.saveWorkflow());
         }
     }
 };

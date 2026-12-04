@@ -2,18 +2,18 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 var ej2_workflow_designer_1 = require("@syncfusion/ej2-workflow-designer");
 var workflowDefinition = {
-    schemaVersion: '1.1', id: 'notify-workflow', name: 'Notify customer',
+    schemaVersion: '1.0', id: 'notify-workflow', name: 'Notify customer',
     workflowSteps: [
-        { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 120, y: 200 } },
-        { id: 'notify', stepType: 'Notify', name: 'Notify customer', position: { x: 380, y: 200 }, props: { channel: 'Email', to: 'customer@example.com', subject: 'Order update', message: 'Your order has shipped.' } },
-        { id: 'end', stepType: 'End', name: 'End', position: { x: 640, y: 200 } }
+        { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 120, y: 200 } },
+        { id: 'notify', stepType: 'Notify', label: 'Notify customer', position: { x: 380, y: 200 }, props: { channel: 'Email', to: 'customer@example.com', subject: 'Order update', message: 'Your order has shipped.' } },
+        { id: 'end', stepType: 'End', label: 'End', position: { x: 640, y: 200 } }
     ],
     workflowConnections: [
         { id: 'c1', sourceStepId: 'start', targetStepId: 'notify' },
         { id: 'c2', sourceStepId: 'notify', targetStepId: 'end' }
     ]
 };
-function onNotifyRequested(args) {
+function onNotificationRequested(args) {
     // '/api/notify' stands for your application's notification endpoint.
     fetch('/api/notify', {
         method: 'POST',
@@ -32,15 +32,15 @@ function onNotifyRequested(args) {
         .catch(function (error) { return args.fail(error); });
 }
 function runWorkflow() {
-    designer.runExecution();
+    designer.runWorkflow();
 }
 var designer = new ej2_workflow_designer_1.WorkflowDesigner({
     width: '100%',
     height: '600px',
-    notifyRequested: onNotifyRequested
+    notificationRequested: onNotificationRequested
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch(function (error) {
+designer.loadWorkflow(workflowDefinition).catch(function (error) {
     console.error(error.code, error.message);
 });
 document.getElementById('runWorkflow').addEventListener('click', runWorkflow);

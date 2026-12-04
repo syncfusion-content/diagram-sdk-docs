@@ -19,14 +19,14 @@ Workflows run in the user's browser and make real network calls. Review the foll
 * AI step keys and the values of credential headers are removed when a workflow is exported. Other settings, such as the fields of custom steps, are exported as entered. See [Values removed on export](./import-export#values-removed-on-export).
 * Values whose names look like secrets, such as `password`, `token`, or `apiKey`, are masked in the execution log.
 
-### Credential mode
+### AI connection mode
 
-The `credentialMode` property of `executionSettings` sets how AI steps and AI Assist reach the AI provider. Choose the mode according to where the provider key is kept.
+The `aiConnectionMode` property of `executionSettings` sets how AI steps and AI Assist reach the AI provider. Choose the mode according to where the provider key is kept.
 
 | Value | Description |
 |---|---|
-| `'Reference'` (default) | AI steps send their requests to the backend set in their **Server URL** setting, and AI Assist uses its Server mode. Your backend calls the provider and keeps the key. Use this mode in production. |
-| `'Inline'` | AI steps show the **Provider**, **Model**, and **API Key** settings, and AI Assist uses its Direct mode. The browser calls the provider with the key, so anyone who uses the page can read it. Use this mode for development only. |
+| `'Server'` (default) | AI steps send their requests to the backend set in their **Server URL** setting, and AI Assist uses its Server mode. Your backend calls the provider and keeps the key. Use this mode in production. |
+| `'Direct'` | AI steps show the **Provider**, **Model**, and **API Key** settings, and AI Assist uses its Direct mode. The browser calls the provider with the key, so anyone who uses the page can read it. Use this mode for development only. |
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -42,7 +42,7 @@ The `credentialMode` property of `executionSettings` sets how AI steps and AI As
     `
 })
 export class AppComponent {
-    public executionSettings: WorkflowDesignerComponent['executionSettings'] = { credentialMode: 'Reference' };
+    public executionSettings: WorkflowDesignerComponent['executionSettings'] = { aiConnectionMode: 'Server' };
 }
 {% endhighlight %}
 {% endtabs %}

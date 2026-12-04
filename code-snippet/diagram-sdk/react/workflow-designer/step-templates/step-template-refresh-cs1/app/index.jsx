@@ -5,11 +5,11 @@ import { WorkflowDesignerComponent } from '@syncfusion/ej2-react-workflow-design
 let selectedStepId = '';
 
 const workflowDefinition = {
-    schemaVersion: '1.1', id: 'template-workflow', name: 'Step template',
+    schemaVersion: '1.0', id: 'template-workflow', name: 'Step template',
     workflowSteps: [
-        { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 100, y: 200 } },
-        { id: 'wait', stepType: 'Delay', name: 'Wait', position: { x: 380, y: 200 }, props: { delayType: 'Fixed', duration: 1, timeUnit: 'Seconds' } },
-        { id: 'end', stepType: 'End', name: 'End', position: { x: 660, y: 200 } }
+        { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 100, y: 200 } },
+        { id: 'wait', stepType: 'Delay', label: 'Wait', position: { x: 380, y: 200 }, props: { delayType: 'Fixed', duration: 1, timeUnit: 'Seconds' } },
+        { id: 'end', stepType: 'End', label: 'End', position: { x: 660, y: 200 } }
     ],
     workflowConnections: [
         { id: 'c1', sourceStepId: 'start', targetStepId: 'wait' },
@@ -21,7 +21,7 @@ function App() {
     const workflowInstance = React.useRef(null);
 
     React.useEffect(() => {
-        workflowInstance.current?.importWorkflow(workflowDefinition).catch((error) => {
+        workflowInstance.current?.loadWorkflow(workflowDefinition).catch((error) => {
             console.error(error.code, error.message);
         });
     }, []);
@@ -29,7 +29,7 @@ function App() {
     function stepTemplate(args) {
         const card = document.createElement('div');
         card.className = 'step-card' + (args.step.id === selectedStepId ? ' is-selected' : '');
-        card.textContent = args.step.name;
+        card.textContent = args.step.label;
         return card;
     }
 
@@ -46,10 +46,10 @@ function App() {
         const previous = selectedStepId;
         selectedStepId = args.selectedItem && args.selectedItem.stepType ? args.selectedItem.id : '';
         if (previous) {
-            designer.refreshWorkflowStepTemplate(previous);
+            designer.refreshStepTemplate(previous);
         }
         if (selectedStepId) {
-            designer.refreshWorkflowStepTemplate(selectedStepId);
+            designer.refreshStepTemplate(selectedStepId);
         }
     }
 
@@ -59,8 +59,8 @@ function App() {
             ref={workflowInstance}
             width="100%"
             height="600px"
-            workflowStepTemplate={stepTemplate}
-            stepDefaults={applyStepDefaults}
+            stepTemplate={stepTemplate}
+            getStepDefaults={applyStepDefaults}
             selectionChanged={onSelectionChanged}
         />
     );

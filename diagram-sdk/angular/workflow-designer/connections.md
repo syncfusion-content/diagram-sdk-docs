@@ -53,7 +53,7 @@ The following example connects the `true` and `false` output ports of a Conditio
 
 ## Create connections interactively
 
-Users don't draw connections by hand. Instead, they use the add handle of a step's output port, or the insert handle of an existing connection, to add a step from the step collection. The designer adds the new step with its connections already in place. To add connections from code, use the [`addWorkflowItem`](./update-workflow#add-workflow-items) method.
+Users don't draw connections by hand. Instead, they use the add handle of a step's output port, or the insert handle of an existing connection, to add a step from the step palette. The designer adds the new step with its connections already in place. To add connections from code, use the [`addWorkflowItem`](./update-workflow#add-workflow-items) method.
 
 ## Connection rules
 

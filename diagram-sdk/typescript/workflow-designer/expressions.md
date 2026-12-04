@@ -49,7 +49,7 @@ The following Notify step reads data from an earlier step, from a Set Variable s
 {% raw %}
 
 const notifyStep = {
-    id: 'notify', stepType: 'Notify', name: 'Notify customer',
+    id: 'notify', stepType: 'Notify', label: 'Notify customer',
     props: {
         channel: 'Email',
         to: '{{$.nodes["getCustomer"].response.body.email}}',
@@ -64,14 +64,14 @@ const notifyStep = {
 
 ## Provide input data
 
-To start a run with input data, pass it in the `input.response` property of the `context` argument of the `runExecution` method. The data becomes the response of the trigger step, so later steps read it from the trigger's card in the variable picker.
+To start a run with input data, pass it in the `input.response` property of the `context` argument of the `runWorkflow` method. The data becomes the response of the trigger step, so later steps read it from the trigger's card in the variable picker.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
 {% raw %}
 
 // The workflow starts from a Manual Trigger step with the identifier 'start'.
-designer.runExecution({ input: { response: { orderId: 'SO-1001' } } });
+designer.runWorkflow({ input: { response: { orderId: 'SO-1001' } } });
 
 // A later step reads the value with {{$.nodes["start"].response.orderId}}.
 

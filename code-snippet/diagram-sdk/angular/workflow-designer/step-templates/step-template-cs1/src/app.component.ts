@@ -2,7 +2,7 @@ import { Component, ViewChild } from '@angular/core';
 import { WorkflowDesignerComponent, WorkflowDesignerModule } from '@syncfusion/ej2-angular-workflow-designer';
 import type { WorkflowStepTemplateArgs, WorkflowStep, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesignerComponent['loadWorkflow']>[0];
 
 @Component({
     imports: [WorkflowDesignerModule],
@@ -14,8 +14,8 @@ type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
             id="workflow"
             width="100%"
             height="600px"
-            [workflowStepTemplate]="stepTemplate"
-            [stepDefaults]="applyStepDefaults"
+            [stepTemplate]="stepTemplate"
+            [getStepDefaults]="applyStepDefaults"
             (created)="onCreated()"></ejs-workflowdesigner>
     `
 })
@@ -24,11 +24,11 @@ export class AppComponent {
     public workflow?: WorkflowDesignerComponent;
 
     public workflowDefinition: WorkflowInput = {
-        schemaVersion: '1.1', id: 'template-workflow', name: 'Step template',
+        schemaVersion: '1.0', id: 'template-workflow', name: 'Step template',
         workflowSteps: [
-            { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 100, y: 200 } },
-            { id: 'wait', stepType: 'Delay', name: 'Wait', position: { x: 380, y: 200 }, props: { delayType: 'Fixed', duration: 1, timeUnit: 'Seconds' } },
-            { id: 'end', stepType: 'End', name: 'End', position: { x: 660, y: 200 } }
+            { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 100, y: 200 } },
+            { id: 'wait', stepType: 'Delay', label: 'Wait', position: { x: 380, y: 200 }, props: { delayType: 'Fixed', duration: 1, timeUnit: 'Seconds' } },
+            { id: 'end', stepType: 'End', label: 'End', position: { x: 660, y: 200 } }
         ],
         workflowConnections: [
             { id: 'c1', sourceStepId: 'start', targetStepId: 'wait' },
@@ -42,19 +42,19 @@ export class AppComponent {
             return;
         }
 
-        designer.importWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
+        designer.loadWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
             console.error(error.code, error.message);
         });
     }
 
     public stepTemplate = (args: WorkflowStepTemplateArgs): HTMLElement => {
         const statusText: { [state: string]: string } = {
-            idle: 'Not run yet', running: 'Running', completed: 'Completed', failed: 'Failed'
+            Idle: 'Not run yet', Running: 'Running', Completed: 'Completed', Failed: 'Failed'
         };
         const card: HTMLElement = document.createElement('div');
-        card.className = 'step-card step-' + args.state;
+        card.className = 'step-card step-' + args.state.toLowerCase();
         const title: HTMLElement = document.createElement('strong');
-        title.textContent = args.step.name;      // textContent keeps user-entered names safe
+        title.textContent = args.step.label;      // textContent keeps user-entered labels safe
         const type: HTMLElement = document.createElement('span');
         type.textContent = args.step.stepType;
         const status: HTMLElement = document.createElement('small');
@@ -75,6 +75,6 @@ export class AppComponent {
             return;
         }
 
-        designer.runExecution();
+        designer.runWorkflow();
     }
 }

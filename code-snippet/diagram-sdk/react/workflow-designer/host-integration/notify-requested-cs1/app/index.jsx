@@ -3,11 +3,11 @@ import * as ReactDOM from 'react-dom/client';
 import { WorkflowDesignerComponent } from '@syncfusion/ej2-react-workflow-designer';
 
 const workflowDefinition = {
-    schemaVersion: '1.1', id: 'notify-workflow', name: 'Notify customer',
+    schemaVersion: '1.0', id: 'notify-workflow', name: 'Notify customer',
     workflowSteps: [
-        { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 120, y: 200 } },
-        { id: 'notify', stepType: 'Notify', name: 'Notify customer', position: { x: 380, y: 200 }, props: { channel: 'Email', to: 'customer@example.com', subject: 'Order update', message: 'Your order has shipped.' } },
-        { id: 'end', stepType: 'End', name: 'End', position: { x: 640, y: 200 } }
+        { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 120, y: 200 } },
+        { id: 'notify', stepType: 'Notify', label: 'Notify customer', position: { x: 380, y: 200 }, props: { channel: 'Email', to: 'customer@example.com', subject: 'Order update', message: 'Your order has shipped.' } },
+        { id: 'end', stepType: 'End', label: 'End', position: { x: 640, y: 200 } }
     ],
     workflowConnections: [
         { id: 'c1', sourceStepId: 'start', targetStepId: 'notify' },
@@ -19,12 +19,12 @@ function App() {
     const workflowInstance = React.useRef(null);
 
     React.useEffect(() => {
-        workflowInstance.current?.importWorkflow(workflowDefinition).catch((error) => {
+        workflowInstance.current?.loadWorkflow(workflowDefinition).catch((error) => {
             console.error(error.code, error.message);
         });
     }, []);
 
-    function onNotifyRequested(args) {
+    function onNotificationRequested(args) {
         // '/api/notify' stands for your application's notification endpoint.
         fetch('/api/notify', {
             method: 'POST',
@@ -48,7 +48,7 @@ function App() {
         if (!designer) {
             return;
         }
-        designer.runExecution();
+        designer.runWorkflow();
     }
 
     return (
@@ -59,7 +59,7 @@ function App() {
                 ref={workflowInstance}
                 width="100%"
                 height="600px"
-                notifyRequested={onNotifyRequested}
+                notificationRequested={onNotificationRequested}
             />
         </>
     );

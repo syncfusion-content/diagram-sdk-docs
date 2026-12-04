@@ -20,11 +20,12 @@ The following properties are common to every step.
 |---|---|---|
 | `id` | `string` | Specifies the unique identifier of the step. Connections and expressions refer to the step by this value. See [Identifier rules](#identifier-rules). |
 | `stepType` | `WorkflowStepType` | Specifies what the step does, such as `'ApiRequest'` or `'Condition'`. Defaults to `'ManualTrigger'`. |
-| `name` | `string` | Specifies the display name shown on the canvas, in the execution log, and in the variable picker. |
+| `label` | `string` | Specifies the display label shown on the canvas, in the execution log, and in the variable picker. |
 | `props` | `object` | Specifies the settings of the step. The available settings depend on `stepType` and are described in the sections below. Values must be JSON-safe. |
 | `customStepId` | `string` | Specifies the custom step definition that the step was created from. It's set only on steps created from [custom step definitions](./custom-steps). |
-| `customProps` | `object` | Specifies application data that is saved with the step but isn't used by the designer, such as an owner or an internal reference. |
+| `customProps` | `object` | Specifies optional JSON-safe metadata that the designer preserves with the step, such as an owner or an internal reference. The designer also uses this bag for simulation-only Formatter output, which is removed when the workflow is persisted. |
 | `position` | `WorkflowPosition` | Specifies the `x` and `y` position of the step on the canvas. |
+| `stateAppearance` | `WorkflowStepStateAppearance` | Specifies the appearance of the step while a run is in progress. Its `running`, `completed`, and `failed` properties each take a `WorkflowStepAppearance`. A [step template](./step-templates) can read it from `args.step.stateAppearance`. |
 
 String settings in `props` accept [expressions](./expressions), such as <code>&#123;&#123;$.previousStep.response.body.id&#125;&#125;</code>, which read data produced by earlier steps.
 
@@ -45,17 +46,17 @@ The `id` of a step, connection, or sticky note must follow these rules:
 
 An identifier that's missing, invalid, reserved, or duplicated is handled as follows:
 
-* The `importWorkflow` method rejects the workflow with the `IMPORT_IDS` or `IMPORT_INVALID_STRUCTURE` code. See [Import](./import-export#import).
+* The `loadWorkflow` method rejects the workflow with the `IMPORT_IDS` or `IMPORT_INVALID_STRUCTURE` code. See [Import](./import-export#import).
 * The `validateWorkflow` method reports `ID_REQUIRED`, `ID_INVALID`, or `ID_DUPLICATE`. See [Validation](./validation).
 * The `addWorkflowItem` method ignores the item and returns `false`. See [Add workflow items](./update-workflow#add-workflow-items).
 
 ## Triggers
 
-A trigger starts a run, so every workflow needs at least one. Trigger steps have no input port. When a workflow has more than one trigger, the user chooses the trigger to start from, and the `runExecution` method takes the trigger identifier as its second argument.
+A trigger starts a run, so every workflow needs at least one. Trigger steps have no input port. When a workflow has more than one trigger, the user chooses the trigger to start from, and the `runWorkflow` method takes the trigger identifier as its second argument.
 
 ### Manual trigger
 
-The `ManualTrigger` step starts a run when the user clicks **Execute** or your code calls the `runExecution` method. It has no settings. Use it for workflows that people start on demand, and pass input data through the `context` argument of `runExecution`. See [Provide input data](./expressions#provide-input-data).
+The `ManualTrigger` step starts a run when the user clicks **Execute** or your code calls the `runWorkflow` method. It has no settings. Use it for workflows that people start on demand, and pass input data through the `context` argument of `runWorkflow`. See [Provide input data](./expressions#provide-input-data).
 
 ### Scheduled trigger
 
@@ -72,7 +73,7 @@ The `ScheduledTrigger` step runs the workflow at a set time or on a repeating sc
 
 A schedule is activated in two stages:
 
-1. The user clicks **Execute**, or your code calls `runExecution`. The trigger is armed, and the execution log shows when the workflow is scheduled to run.
+1. The user clicks **Execute**, or your code calls `runWorkflow`. The trigger is armed, and the execution log shows when the workflow is scheduled to run.
 2. The trigger starts the workflow when the configured time is reached. A `'Once'` schedule runs once at `startDateTime`, or immediately if that time has passed. `'Recurring'` and `'Cron'` schedules run at each occurrence until the end time or the maximum number of runs is reached, or until the user clicks **Stop**.
 
 N> Schedules run only while the page is open. Closing or reloading the page cancels the schedule. For schedules that must run unattended, run the exported workflow on your server.
@@ -154,7 +155,7 @@ The `Delay` step pauses the run, for example to wait before sending a reminder.
 | `untilDateTime`, `timeZone` | For `'Until'` delays, specify the date and time to wait for and its IANA time zone. |
 | `dynamicCondition`, `dynamicConditionLogic`, `dynamicDuration`, `dynamicTimeUnit` | For `'Dynamic'` delays, specify the condition rules and the duration that applies when they match. |
 
-N> When `executionSettings.executionSpeed` is `0`, Delay steps complete without waiting, which is useful for testing. See [Execution speed](./execution#execution-speed).
+N> When `executionSettings.stepDelay` is `0`, Delay steps complete without waiting, which is useful for testing. See [Execution speed](./execution#execution-speed).
 
 ### Condition
 
@@ -215,27 +216,27 @@ The `Notify` step sends a notification through your application, for example an 
 | Channel | Fields |
 |---|---|
 | `'Email'` | `to`, `cc`, `subject`, and `message` |
-| `'SMS'` | `phoneNumber` and `message` |
+| `'Sms'` | `phoneNumber` and `message` |
 | `'Push'` | `deviceToken` or `userId`, `subject`, and `message` |
 | `'Teams'`, `'Slack'` | `channelId`, `mentionUsers`, `subject`, and `message` |
 | `'Webhook'` | `webhookUrl`, `method` (`'POST'` or `'PUT'`), `headers`, `body`, and `message` |
 | `'Custom'` | `target`, `subject`, and `message` |
 
-The designer doesn't send notifications itself. Handle the `notifyRequested` event to deliver them; when no handler is bound, Notify steps fail. See [Notifications](./host-integration#notifications).
+The designer doesn't send notifications itself. Handle the `notificationRequested` event to deliver them; when no handler is bound, Notify steps fail. See [Notifications](./host-integration#notifications).
 
 ## AI
 
-The `AI` step sends a prompt to an AI provider and passes the answer to the next step, for example to classify a support ticket or summarize a document. The settings that the property panel shows depend on `executionSettings.credentialMode`. For details, see [Credential mode](./security#credential-mode).
+The `AI` step sends a prompt to an AI provider and passes the answer to the next step, for example to classify a support ticket or summarize a document. The settings that the property panel shows depend on `executionSettings.aiConnectionMode`. For details, see [AI connection mode](./security#ai-connection-mode).
 
 | Setting | Displayed as | Description |
 |---|---|---|
-| `serverUrl` | **Server URL** | Specifies your backend endpoint, which receives the request and calls the AI provider. Shown when `credentialMode` is `'Reference'` (the default). |
-| `provider` | **Provider** | Specifies the AI provider: `'Gemini'`, `'OpenAI'`, or `'Claude'`. Shown when `credentialMode` is `'Inline'`. |
-| `model` | **Model** | Specifies the model name, such as the Gemini model ID `gemini-2.5-flash`. Shown when `credentialMode` is `'Inline'`. |
-| `apiKey` | **API Key** | Specifies a provider key that the browser uses directly. Shown when `credentialMode` is `'Inline'`. It's never exported, so use it for development only. |
+| `serverUrl` | **Server URL** | Specifies your backend endpoint, which receives the request and calls the AI provider. Shown when `aiConnectionMode` is `'Server'` (the default). |
+| `provider` | **Provider** | Specifies the AI provider: `'Gemini'`, `'OpenAI'`, or `'Claude'`. Shown when `aiConnectionMode` is `'Direct'`. |
+| `model` | **Model** | Specifies the model name, such as the Gemini model ID `gemini-2.5-flash`. Shown when `aiConnectionMode` is `'Direct'`. |
+| `apiKey` | **API Key** | Specifies a provider key that the browser uses directly. Shown when `aiConnectionMode` is `'Direct'`. It's never exported, so use it for development only. |
 | `systemPrompt`, `prompt` | **System Prompt**, **Prompt** | Specify the instructions and the prompt. Both accept expressions, so the prompt can include data from earlier steps. |
-| `outputFormat` | **Output Format** | Specifies the format of the answer: `'Text'`, `'JSON'`, or `'Markdown'`. |
-| `responseFields` | **Desired Response Fields** | For `'JSON'` output, specifies the fields that the answer should contain, each with a `name`, `type`, and `description`. Later steps can branch on these fields. |
+| `outputFormat` | **Output Format** | Specifies the format of the answer: `'Text'`, `'Json'`, or `'Markdown'`. |
+| `responseFields` | **Desired Response Fields** | For `'Json'` output, specifies the fields that the answer should contain, each with a `name`, `type`, and `description`. Later steps can branch on these fields. |
 | `memoryEnabled` | **Conversation Memory** | Specifies whether the step remembers its recent prompts and answers from earlier runs and sends them with each new request. The history is kept in the browser's session storage and is cleared when the tab is closed. |
 | `memoryHistorySize` | **Memory History Size** | Specifies the number of recent prompt-and-answer pairs to remember, from 1 to 50. Defaults to `10`. |
 | `timeoutSeconds` | **Timeout (seconds)** | Specifies how long the step can take before it fails. Defaults to `30`. |
@@ -258,7 +259,7 @@ The `End` step ends the current path of the workflow and has no output ports. Th
 
 ## Custom
 
-The `Custom` step hands its work to your application through the `customExecutionRequested` event, for example to create a record in an internal system. The `actionType` setting identifies the action, and `input` holds the data that the action needs. To offer custom steps with their own fields in the step collection, see [Custom steps](./custom-steps).
+The `Custom` step hands its work to your application through the `customStepRequested` event, for example to create a record in an internal system. The step's configured values are available in `args.step.props`, with expressions already resolved. To offer custom steps with their own fields in the step palette, see [Custom steps](./custom-steps).
 
 ## Condition rules
 

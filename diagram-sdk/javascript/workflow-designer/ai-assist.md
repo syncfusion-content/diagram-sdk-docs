@@ -19,7 +19,6 @@ Use the `aiAssistSettings` property to enable AI Assist and to set how it reache
 | Property | Type | Default | Description |
 |---|---|---|---|
 | `enabled` | `boolean` | `false` | Specifies whether AI Assist is available. When `false`, the AI Assist button isn't displayed and no AI Assist requests are made. |
-| `position` | `'Left' \| 'Right'` | `'Right'` | Specifies the side of the designer that the panel is displayed on: `'Left'` or `'Right'`. |
 | `promptSuggestions` | `string[]` | `null` | Specifies example prompts displayed in the panel, which help users write their first request. |
 | `server.url` | `string` | `''` | Specifies your backend endpoint, which AI Assist posts its requests to in Server mode. |
 | `direct.provider` | `WorkflowAIAssistProvider` | `null` | Specifies the AI provider used in Direct mode: `'Gemini'`, `'OpenAI'`, or `'Claude'`. |
@@ -28,12 +27,12 @@ Use the `aiAssistSettings` property to enable AI Assist and to set how it reache
 
 Users can also change these settings with the settings button in the AI Assist panel.
 
-AI Assist reaches the AI provider in one of two modes, depending on the `credentialMode` property of `executionSettings`.
+AI Assist reaches the AI provider in one of two modes, depending on the `aiConnectionMode` property of `executionSettings`.
 
-| `credentialMode` | AI Assist mode | Description |
-|---|---|---|
-| `'Reference'` (default) | Server | The designer posts each request to your backend at `server.url`. Your backend calls the AI provider and keeps the API key. Use this mode in production. |
-| `'Inline'` | Direct | The browser calls the provider set in `direct`. Use this mode for development only. |
+| `aiConnectionMode` | Description |
+|---|---|
+| `'Server'` (default) | The designer posts each request to your backend at `server.url`. Your backend calls the AI provider and keeps the API key. Use this mode in production. |
+| `'Direct'` | The browser calls the provider set in `direct`. Use this mode for development only. |
 
 ## Server mode
 
@@ -51,7 +50,6 @@ var designer = new ej.workflowdesigner.WorkflowDesigner({
     height: '500px',
     aiAssistSettings: {
         enabled: true,
-        position: 'Right',
         server: { url: 'https://api.mycompany.com/workflow-ai' },
         promptSuggestions: ['Send a Slack message when a new order arrives']
     },
@@ -94,13 +92,13 @@ N> AI steps with a **Server URL** post the same request format to their own endp
 
 ## Direct mode
 
-In Direct mode, the browser calls the AI provider itself. To use it, set the `credentialMode` property of `executionSettings` to `'Inline'` and configure `aiAssistSettings.direct`.
+In Direct mode, the browser calls the AI provider itself. To use it, set the `aiConnectionMode` property of `executionSettings` to `'Direct'` and configure `aiAssistSettings.direct`.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
 var designer = new ej.workflowdesigner.WorkflowDesigner({
     height: '500px',
-    executionSettings: { credentialMode: 'Inline' },
+    executionSettings: { aiConnectionMode: 'Direct' },
     aiAssistSettings: {
         enabled: true,
         direct: { provider: 'Gemini', model: 'gemini-2.5-flash', apiKey: 'YOUR_DEVELOPMENT_KEY' }

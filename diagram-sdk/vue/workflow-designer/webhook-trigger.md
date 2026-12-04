@@ -14,12 +14,12 @@ A Webhook Trigger step starts the workflow when an external system calls your ba
 
 ## Configure the trigger
 
-The settings of the `WebhookTrigger` step describe the request that your backend expects and the response it returns. The designer uses `method` and `path` to match incoming messages; the other settings document the endpoint for your backend.
+The settings of the `WebhookTrigger` step describe the request that your backend expects and the response it returns. Your backend receives and verifies the HTTP request, then forwards its payload and the trigger identifiers to the designer.
 
 | Setting | Description |
 |---|---|
-| `method` | Specifies the expected HTTP method, such as `'POST'`. A message with a different method is rejected. |
-| `path` | Specifies the expected request path, such as `'orders/created'`. A message with a different path is rejected. |
+| `method` | Specifies the expected HTTP method, such as `'POST'`, for your backend endpoint. |
+| `path` | Specifies the expected request path, such as `'orders/created'`, for your backend endpoint. |
 | `authMode` | Specifies how your backend authenticates the request: `'None'`, `'Basic'`, `'ApiKeyHeader'`, `'Bearer'`, `'HmacSha256'`, or `'Custom'`. |
 | `authRef`, `authHeaderName`, `authSignatureHeaderName` | Specify the details your backend uses to verify the request: the credential name (**Credential Reference**), the name of the API key header, and the name of the signature header. The designer doesn't verify requests itself. |
 | `responseMode`, `responseCode`, `responseBody` | Specify the response that your backend returns to the caller. Set `responseMode` to `'Immediate'` to return the response as soon as the webhook is accepted. |
@@ -102,11 +102,8 @@ The message (`WorkflowWebhookTriggerMessage`) contains the following properties.
 |---|---|
 | `workflowId` | Required. Specifies the `id` of the loaded workflow, which guards against starting the wrong workflow. |
 | `triggerId` | Required. Specifies the identifier of the Webhook Trigger step to start from. |
-| `payload` | Specifies the body of the webhook request. It becomes the response of the trigger step. |
-| `method`, `path` | Specify the HTTP method and path of the request. They must match the settings of the trigger. |
+| `payload` | Specifies the data your backend passes for the run. Steps can read it through `$.input.response`. |
 | `authenticated` | Specifies whether your backend has verified the request. Required when the `authMode` of the trigger isn't `'None'`. |
-| `eventId`, `executionId`, `receivedAt` | Specify optional values for correlation and logging. |
-| `context` | Specifies optional request details for logging, such as the headers and the source IP address. |
 
 The payload becomes the response of the Webhook Trigger step, so later steps read it with expressions. For example, the `orderId` field of the payload of a trigger with the identifier `orderCreated` is read with <code>&#123;&#123;$.nodes["orderCreated"].response.orderId&#125;&#125;</code>.
 
@@ -121,7 +118,6 @@ When a webhook can't start a run, the promise rejects with a `WorkflowError` who
 | `WEBHOOK_WORKFLOW_MISMATCH` | The `workflowId` doesn't match the loaded workflow. |
 | `RUN_IN_PROGRESS` | Another run is active. |
 | `WEBHOOK_TRIGGER_NOT_FOUND` | No Webhook Trigger step has the given identifier. |
-| `WEBHOOK_METHOD_MISMATCH`, `WEBHOOK_PATH_MISMATCH` | The method or path of the request doesn't match the trigger. |
 | `WEBHOOK_AUTH_REQUIRED` | The trigger requires authentication, and `authenticated` isn't `true`. |
 
 I> The designer trusts the `authenticated` flag, so verify the signature or credentials on your backend before you set it. Webhooks that arrive during a run are rejected with `RUN_IN_PROGRESS`; if every event must run, queue the webhooks on your backend.

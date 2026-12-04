@@ -14,7 +14,7 @@ Workflows are saved and loaded as JSON, so you can store them in your database, 
 
 ## Export
 
-The `exportWorkflow` method returns the current workflow as a JSON string. Use it to save the workflow, for example when the user clicks your own **Save** button.
+The `saveWorkflow` method returns the current workflow as a JSON string. Use it to save the workflow, for example when the user clicks your own **Save** button.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -26,7 +26,7 @@ import { WorkflowDesignerComponent, WorkflowDesignerModule } from '@syncfusion/e
     standalone: true,
     selector: 'app-container',
     template: `
-        <button type="button" (click)="exportWorkflow()">Export workflow</button>
+        <button type="button" (click)="saveWorkflow()">Export workflow</button>
         <ejs-workflowdesigner #workflow
             id="workflow"
             height="500px"></ejs-workflowdesigner>
@@ -36,13 +36,13 @@ export class AppComponent {
     @ViewChild('workflow')
     public workflow?: WorkflowDesignerComponent;
 
-    public exportWorkflow(): void {
+    public saveWorkflow(): void {
         const designer = this.workflow;
         if (!designer) {
             return;
         }
 
-        const json: string = designer.exportWorkflow();
+        const json: string = designer.saveWorkflow();
         // myApi stands for your application's save endpoint.
         myApi.save(json);
     }
@@ -56,7 +56,7 @@ Users can also download the workflow as a JSON file with the **Export** toolbar 
 
 To keep credentials out of saved files, the following values are removed from the exported JSON:
 
-* **AI steps:** The `apiKey` setting. In `'Inline'` credential mode, users must enter the key again after an import.
+* **AI steps:** The `apiKey` setting. In `'Direct'` mode, users must enter the key again after an import.
 * **API Request and Notify steps:** The values of request headers that normally carry credentials: `Authorization`, `Proxy-Authorization`, `Cookie`, `X-API-Key`, `API-Key`, `X-Auth-Token`, and any header whose name contains `secret`, `token`, or `password`. The header names are kept.
 
 The credential name in the `authRef` setting is kept, because it isn't a secret.
@@ -65,7 +65,7 @@ W> Other settings are exported as entered. Don't type secrets into other fields,
 
 ## Import
 
-The `importWorkflow` method replaces the current workflow with one loaded from a JSON string, a workflow object, or a `File`. It returns a promise that resolves when the workflow is loaded. The following example imports a file that the user selects.
+The `loadWorkflow` method replaces the current workflow with one loaded from a JSON string, a workflow object, or a `File`. It returns a promise that resolves when the workflow is loaded. The following example imports a file that the user selects.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -90,7 +90,7 @@ export class AppComponent {
         const designer = this.workflow;
         const file: File | undefined = (event.target as HTMLInputElement).files?.[0];
         if (designer && file) {
-            designer.importWorkflow(file).catch((error: WorkflowImportError) => {
+            designer.loadWorkflow(file).catch((error: WorkflowImportError) => {
                 console.error(error.code, error.message);
             });
         }

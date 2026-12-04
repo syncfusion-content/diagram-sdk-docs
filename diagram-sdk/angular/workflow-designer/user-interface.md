@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Angular Workflow Designer User Interface | Syncfusion®
-description: Learn how to configure the toolbars, step collection, property panel, execution log, canvas, and sticky notes of the Syncfusion Angular Workflow Designer.
+description: Learn how to configure the toolbars, step palette, property panel, execution log, canvas, and sticky notes of the Syncfusion Angular Workflow Designer.
 platform: diagram-sdk
 control: Workflow Designer
 documentation: ug
@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/diagram-sdk
 
 # Customize the User Interface in Angular Workflow Designer
 
-The Workflow Designer lets you show, hide, and configure each part of its user interface: the top toolbar, the canvas toolbar, the step collection, the property panel, and the execution log. You can also configure the canvas behavior, set the size of the designer, and display it right to left. The canvas itself is always displayed.
+The Workflow Designer lets you show, hide, and configure each part of its user interface: the top toolbar, the canvas toolbar, the step palette, the property panel, and the execution log. You can also configure the canvas behavior, set the size of the designer, and display it right to left. The canvas itself is always displayed.
 
 ## Top toolbar
 
@@ -19,21 +19,21 @@ The top toolbar contains the commands that act on the whole workflow. Use the `t
 | Property | Type | Default | Description |
 |---|---|---|---|
 | `visible` | `boolean` | `true` | Specifies whether the top toolbar is displayed. |
-| `items` | `WorkflowToolbarItem[]` | `['Undo', 'Redo', 'Layout', 'Execute', 'Lock', 'Export', 'Import']` | Specifies the commands to display. The supported values are described in the following table. |
+| `items` | `WorkflowToolbarItem[]` | `['Undo', 'Redo', 'Layout', 'Run', 'ReadOnly', 'Export', 'Import']` | Specifies the commands to display. The supported values are described in the following table. |
 
 The following commands can be listed in `items`. They always appear in the order shown, regardless of the order in the array.
 
 | Command | Description |
 |---|---|
-| `'Execute'` | Runs the workflow from its trigger. While a workflow runs, it's replaced by **Stop**, which ends the run. |
+| `'Run'` | Runs the workflow from its trigger. While a workflow runs, it's replaced by **Stop**, which ends the run. |
 | `'Layout'` | Arranges all steps automatically into a readable left-to-right layout. |
-| `'Lock'` | Switches the workflow between editable and read-only states. |
+| `'ReadOnly'` | Switches the workflow between editable and read-only states. |
 | `'Undo'` | Reverts the most recent change on the canvas. |
 | `'Redo'` | Reapplies the most recently undone change. |
 | `'Import'` | Opens a JSON file and replaces the current workflow with it. |
 | `'Export'` | Downloads the current workflow as a JSON file. |
 
-The following example shows only the **Execute**, **Undo**, **Redo**, and **Export** commands.
+The following example shows only the `Run`, `Undo`, `Redo`, and `Export` commands.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -49,7 +49,7 @@ The following example shows only the **Execute**, **Undo**, **Redo**, and **Expo
     `
 })
 export class AppComponent {
-    public toolbarSettings: WorkflowDesignerComponent['toolbarSettings'] = { visible: true, items: ['Execute', 'Undo', 'Redo', 'Export'] };
+    public toolbarSettings: WorkflowDesignerComponent['toolbarSettings'] = { visible: true, items: ['Run', 'Undo', 'Redo', 'Export'] };
 }
 {% endhighlight %}
 {% endtabs %}
@@ -65,13 +65,13 @@ The canvas toolbar floats at the bottom of the canvas and contains the commands 
 
 | Command | Description |
 |---|---|
-| `'Add'` | Opens the step collection so that the user can add a step. |
-| `'StickyNote'` | Adds a sticky note to the canvas. |
+| `'AddStep'` | Opens the step palette so that the user can add a step. |
+| `'AddStickyNote'` | Adds a sticky note to the canvas. |
 | `'Select'` | Switches to the selection tool, which selects and moves items. |
 | `'Pan'` | Switches to the pan tool, which scrolls the canvas by dragging. |
 | `'ZoomOut'` | Decreases the zoom level. |
 | `'ZoomIn'` | Increases the zoom level. |
-| `'Fit'` | Zooms and scrolls the canvas so that the whole workflow is visible. |
+| `'FitToPage'` | Zooms and scrolls the canvas so that the whole workflow is visible. |
 | `'ResetZoom'` | Restores the zoom level to 100%. |
 | `'Clear'` | Removes all steps, connections, and sticky notes after the user confirms. |
 
@@ -89,25 +89,25 @@ The canvas toolbar floats at the bottom of the canvas and contains the commands 
     `
 })
 export class AppComponent {
-    public canvasToolbarSettings: WorkflowDesignerComponent['canvasToolbarSettings'] = { items: ['Add', 'ZoomOut', 'ZoomIn', 'Fit'] };
+    public canvasToolbarSettings: WorkflowDesignerComponent['canvasToolbarSettings'] = { items: ['AddStep', 'ZoomOut', 'ZoomIn', 'FitToPage'] };
 }
 {% endhighlight %}
 {% endtabs %}
 
-## Step collection
+## Step palette
 
-The step collection is the panel that users pick new steps from. It opens when the user adds a step, for example from the **Add** command or the add handle of a step, and is collapsed otherwise. Use the `stepCollectionSettings` property to choose which steps are offered, for example to hide AI steps from users who don't have access to an AI service.
+The step palette is the panel that users pick new steps from. It opens when the user adds a step, for example from the `AddStep` command or the add handle of a step, and is collapsed otherwise. Use the `stepPaletteSettings` property to choose which steps are offered, for example to hide AI steps from users who don't have access to an AI service.
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `visible` | `boolean` | `true` | Specifies whether users can add steps. When `false`, the step collection isn't available and the **Add** commands are disabled. |
-| `triggers` | `WorkflowTriggerStepType[]` | `undefined` | Specifies the trigger steps that are listed. When not set, all trigger steps are listed. An empty array hides the category. |
-| `actions` | `WorkflowActionStepType[]` | `undefined` | Specifies the action steps that are listed: `SetVariable`, `Filter`, `Sort`, and `ApiRequest`. An empty array hides the category. |
-| `flow` | `WorkflowFlowStepType[]` | `undefined` | Specifies the flow steps that are listed: `Delay`, `Condition`, `Switch`, and `Loop`. An empty array hides the category. |
-| `human` | `WorkflowHumanStepType[]` | `undefined` | Specifies the human steps that are listed: `Approve` and `Notify`. An empty array hides the category. |
-| `ai` | `WorkflowAIStepType[]` | `undefined` | Specifies the AI steps that are listed. An empty array hides the category. |
-| `output` | `WorkflowOutputStepType[]` | `undefined` | Specifies the output steps that are listed: `Formatter` and `End`. An empty array hides the category. |
-| `custom` | `WorkflowCustomStepDefinition[]` | `empty array` | Specifies the application-defined steps listed in the **Custom** category. The category is hidden when no custom step is defined. |
+| `visible` | `boolean` | `true` | Specifies whether users can add steps. When `false`, the step palette isn't available and the `AddStep` command is disabled. |
+| `triggerSteps` | `WorkflowTriggerStepType[]` | `undefined` | Specifies the trigger steps that are listed: `ManualTrigger`, `ScheduledTrigger`, `WebhookTrigger`, and `FormInputTrigger`. When not set, all trigger steps are listed. An empty array hides the category. |
+| `actionSteps` | `WorkflowActionStepType[]` | `undefined` | Specifies the action steps that are listed: `SetVariable`, `Filter`, `Sort`, and `ApiRequest`. An empty array hides the category. |
+| `flowSteps` | `WorkflowFlowStepType[]` | `undefined` | Specifies the flow steps that are listed: `Delay`, `Condition`, `Switch`, and `Loop`. An empty array hides the category. |
+| `humanSteps` | `WorkflowHumanStepType[]` | `undefined` | Specifies the human steps that are listed: `Approve` and `Notify`. An empty array hides the category. |
+| `aiSteps` | `WorkflowAIStepType[]` | `undefined` | Specifies the AI steps that are listed: `AI`. An empty array hides the category. |
+| `outputSteps` | `WorkflowOutputStepType[]` | `undefined` | Specifies the output steps that are listed: `Formatter` and `End`. An empty array hides the category. |
+| `customSteps` | `WorkflowCustomStepDefinition[]` | `empty array` | Specifies the application-defined steps listed in the **Custom** category. The category is hidden when no custom step is defined. |
 
 For details, see [Custom steps](./custom-steps).
 
@@ -123,23 +123,23 @@ The following example offers only the manual and form triggers and hides the AI 
         <ejs-workflowdesigner #workflow
             id="workflow"
             height="500px"
-            [stepCollectionSettings]="stepCollectionSettings"></ejs-workflowdesigner>
+            [stepPaletteSettings]="stepPaletteSettings"></ejs-workflowdesigner>
     `
 })
 export class AppComponent {
-    public stepCollectionSettings: WorkflowDesignerComponent['stepCollectionSettings'] = {
-        triggers: ['ManualTrigger', 'FormInputTrigger'],
-        ai: []
+    public stepPaletteSettings: WorkflowDesignerComponent['stepPaletteSettings'] = {
+        triggerSteps: ['ManualTrigger', 'FormInputTrigger'],
+        aiSteps: []
     };
 }
 {% endhighlight %}
 {% endtabs %}
 
-N> The category settings only change what users can add. Steps of a hidden type that are already in a workflow, or that are loaded with `importWorkflow`, are still displayed and run.
+N> The category settings only change what users can add. Steps of a hidden type that are already in a workflow, or that are loaded with `loadWorkflow`, are still displayed and run.
 
-### Show the step collection from code
+### Show the step palette from code
 
-The `showStepCollectionPalette` method opens or closes the step collection, for example from a button in your own toolbar. Pass `true` to show it and `false` to hide it. Only the panel's visibility changes; the workflow, selection, zoom, and scroll position are kept.
+The `toggleStepPalette` method opens or closes the step palette, for example from a button in your own toolbar. Call it without an argument to switch the palette between open and closed, or pass `true` to open it and `false` to close it. Only the panel's visibility changes; the workflow, selection, zoom, and scroll position are kept.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -167,13 +167,13 @@ export class AppComponent {
             return;
         }
 
-        designer.showStepCollectionPalette(true);
+        designer.toggleStepPalette(true);
     }
 }
 {% endhighlight %}
 {% endtabs %}
 
-Calling the method with the current state has no effect. Showing the step collection also has no effect while the workflow is read-only or running, or when `stepCollectionSettings.visible` is `false`.
+Calling the method with the current state has no effect. Opening the step palette also has no effect while the workflow is read-only or running, or when `stepPaletteSettings.visible` is `false`.
 
 ## Property panel
 
@@ -238,17 +238,17 @@ N> Changing `executionLogSettings` after the designer is rendered rebuilds the l
 
 ## Canvas
 
-Use the `workflowSettings` property to configure how users interact with the canvas.
+Use the `canvasSettings` property to configure how users interact with the canvas.
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `tool` | `WorkflowTool` | `'SingleSelection'` | Specifies the active canvas tool. `'SingleSelection'` selects one item at a time, `'MultiSelection'` allows several items to be selected, and `'ZoomPan'` scrolls the canvas by dragging. |
+| `tool` | `WorkflowTool` | `'SingleSelect'` | Specifies the active canvas tool. `'SingleSelect'` selects one item at a time, `'MultipleSelect'` allows several items to be selected, and `'ZoomPan'` scrolls the canvas by dragging. |
 | `minZoom` | `number` | `0.2` | Specifies the smallest zoom level that users can reach, where `1` is 100%. |
 | `maxZoom` | `number` | `30` | Specifies the largest zoom level that users can reach, where `1` is 100%. |
 | `showGridLines` | `boolean` | `true` | Specifies whether grid lines are drawn on the canvas. |
-| `readOnly` | `boolean` | `false` | Specifies whether the workflow is read-only. Users can't edit or import a workflow, but they can still run and export it. The **Lock** command toggles this state. |
+| `readonly` | `boolean` | `false` | Specifies whether the workflow is read-only. Users can't edit or import a workflow, but they can still run and export it. Read-only mode also locks the property panel and the editing commands of the top toolbar and the canvas toolbar. The `ReadOnly` command of the top toolbar toggles this state. |
 
-The following example creates a read-only viewer without grid lines, the top toolbar, or the step collection.
+The following example creates a read-only viewer without grid lines, the top toolbar, or the step palette.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -260,17 +260,17 @@ The following example creates a read-only viewer without grid lines, the top too
         <ejs-workflowdesigner #workflow
             id="workflow"
             height="500px"
-            [workflowSettings]="workflowSettings"
+            [canvasSettings]="canvasSettings"
             [toolbarSettings]="toolbarSettings"
-            [stepCollectionSettings]="stepCollectionSettings"></ejs-workflowdesigner>
+            [stepPaletteSettings]="stepPaletteSettings"></ejs-workflowdesigner>
     `
 })
 export class AppComponent {
-    public workflowSettings: WorkflowDesignerComponent['workflowSettings'] = { readOnly: true, showGridLines: false };
+    public canvasSettings: WorkflowDesignerComponent['canvasSettings'] = { readonly: true, showGridLines: false };
 
     public toolbarSettings: WorkflowDesignerComponent['toolbarSettings'] = { visible: false };
 
-    public stepCollectionSettings: WorkflowDesignerComponent['stepCollectionSettings'] = { visible: false };
+    public stepPaletteSettings: WorkflowDesignerComponent['stepPaletteSettings'] = { visible: false };
 }
 {% endhighlight %}
 {% endtabs %}

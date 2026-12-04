@@ -23,7 +23,7 @@ The Workflow Designer can display all of its text in another language, including
 
 Keys that aren't translated fall back to the default English text, so you can translate the designer gradually. Several designers on one page can use different locales.
 
-N> Set `locale` when you create the designer. Changing `locale` after the designer is rendered isn't fully supported yet: some text, such as messages already shown in the execution log or an open dialog, may stay in the previous language. To switch the language reliably, destroy the designer and create it again with the new locale, and use `exportWorkflow` and `importWorkflow` to keep the current workflow.
+N> Set `locale` when you create the designer. Changing `locale` after the designer is rendered isn't fully supported yet: some text, such as messages already shown in the execution log or an open dialog, may stay in the previous language. To switch the language reliably, destroy the designer and create it again with the new locale, and use `saveWorkflow` and `loadWorkflow` to keep the current workflow.
 
 ## Right-to-left languages
 
@@ -31,7 +31,7 @@ For right-to-left languages, such as Arabic and Hebrew, also set the `enableRtl`
 
 ## Default locale
 
-The following table lists all 474 localization keys and their default English text. Some keys, such as `'Action Type'` and `'Time Zone'`, are the English labels themselves and contain spaces; use them exactly as shown, in quotes, in your `L10n.load` object. Text such as `{0}` is a placeholder that the designer replaces with a value, so keep it in your translation.
+The following table lists all 472 localization keys and their default English text. Some keys, such as `'Action Type'` and `'Time Zone'`, are the English labels themselves and contain spaces; use them exactly as shown, in quotes, in your `L10n.load` object. Text such as `{0}` is a placeholder that the designer replaces with a value, so keep it in your translation.
 
 | Key | Default text |
 |---|---|
@@ -124,26 +124,24 @@ The following table lists all 474 localization keys and their default English te
 | `unlockWorkflow` | Unlock workflow |
 | `undo` | Undo |
 | `redo` | Redo |
-| `importWorkflow` | Import workflow |
-| `exportWorkflow` | Export workflow |
+| `loadWorkflow` | Import workflow |
+| `saveWorkflow` | Export workflow |
 | `importFailed` | The workflow file could not be imported. |
 | `errorImportInvalidJson` | Workflow JSON is not valid JSON. |
 | `errorImportIds` | Workflow item IDs must be non-empty and unique. |
 | `errorImportTooLarge` | Workflow JSON exceeds the maximum size of 5 MB. |
-| `errorImportVersion` | Unsupported workflow definition version. Expected 1.0 or 1.1. |
+| `errorImportVersion` | Unsupported workflow definition version. Expected 1.0. |
 | `errorDestroyed` | The Workflow Designer has been destroyed. |
 | `errorNoHandler` | No handler is bound to the {0} event. |
 | `errorHandlerTimeout` | The {0} handler did not call complete() or fail() within {1} ms. |
-| `errorRunInProgress` | A workflow run is already in progress. Call stopExecution() before starting another run. |
+| `errorRunInProgress` | A workflow run is already in progress. Call stopWorkflow() before starting another run. |
 | `errorWebhookInvalidMessage` | Invalid webhook message. |
 | `errorWebhookIdsRequired` | workflowId and triggerId are required. |
 | `errorWebhookWorkflowMismatch` | Webhook workflow '{0}' does not match the loaded workflow. |
 | `errorWebhookTriggerNotFound` | Webhook Trigger '{0}' was not found. |
-| `errorWebhookMethod` | Webhook Trigger '{0}' expects {1}, received {2}. |
-| `errorWebhookPath` | Webhook Trigger '{0}' does not listen on path '{1}'. |
 | `errorWebhookAuth` | Webhook Trigger '{0}' requires {1} authentication; set message.authenticated after verifying the request. |
 | `errorAIAssistDisabled` | AI Assist is disabled. |
-| `errorAIAssistCredential` | The AI Assist credential could not be resolved. Handle the credentialRequested event, or set executionSettings.credentialMode to 'Inline' for development. |
+| `errorAIAssistCredential` | The AI Assist credential could not be resolved. Handle the credentialRequested event, or set executionSettings.aiConnectionMode to 'Direct' for development. |
 | `credentialReference` | Credential reference |
 | `credentialReferencePlaceholder` | e.g. openai-prod |
 | `credentialReferenceHelp` | The name of a credential your application resolves through the credentialRequested event. It is saved with the workflow; the secret itself is not. |
@@ -233,7 +231,7 @@ The following table lists all 474 localization keys and their default English te
 | `validationSetVariableValue` | Enter a value for the variable. |
 | `validationSetVariableType` | The value doesn't match the variable's type ({0}). |
 | `stepTimedOut` | The step did not finish within {0} ms. |
-| `credentialUnresolved` | The step credential could not be resolved. Handle the credentialRequested event, or set executionSettings.credentialMode to 'Inline' for development. |
+| `credentialUnresolved` | The step credential could not be resolved. Handle the credentialRequested event, or set executionSettings.aiConnectionMode to 'Direct' for development. |
 | `variableTypeMismatch` | Variable '{0}' can't be converted to {1}. |
 | `unresolvedExpression` | Expression {0} resolved to nothing; an empty value was used. |
 | `loopItemsMissing` | Loop items path {0} resolved to nothing; the loop body was skipped. |
@@ -508,4 +506,4 @@ The following table lists all 474 localization keys and their default English te
 | `noStepInDirection` | No step in that direction. |
 | `Time Zone` | Time Zone |
 | `approvalTimedOut` | No decision was made within {0} seconds. |
-| `validationCredentialLooksLikeKey` | This looks like an API key, not a credential reference. Enter the name your app resolves in credentialRequested, or set executionSettings.credentialMode to 'Inline' to type a key for development. |
+| `validationCredentialLooksLikeKey` | This looks like an API key, not a credential reference. Enter the name your app resolves in credentialRequested, or set executionSettings.aiConnectionMode to 'Direct' to type a key for development. |

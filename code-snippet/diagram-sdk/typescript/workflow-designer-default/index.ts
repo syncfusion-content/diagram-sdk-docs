@@ -1,28 +1,28 @@
 import { WorkflowDesigner, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesigner['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesigner['loadWorkflow']>[0];
 
 const paidExpression: string = '{' + '{$.previousStep.response.body.paid}' + '}';
 
 const workflowDefinition: WorkflowInput = {
-    schemaVersion: '1.1',
+    schemaVersion: '1.0',
     id: 'order-check',
     name: 'Order check',
     workflowSteps: [
-        { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 100, y: 200 } },
+        { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 100, y: 200 } },
         {
-            id: 'getOrder', stepType: 'ApiRequest', name: 'Get order', position: { x: 340, y: 200 },
+            id: 'getOrder', stepType: 'ApiRequest', label: 'Get order', position: { x: 340, y: 200 },
             props: { method: 'GET', url: 'https://example.com/api/orders/1' }
         },
         {
-            id: 'isPaid', stepType: 'Condition', name: 'Is paid?', position: { x: 580, y: 200 },
+            id: 'isPaid', stepType: 'Condition', label: 'Is paid?', position: { x: 580, y: 200 },
             props: {
                 conditions: [{ field: paidExpression, valueType: 'Boolean', operator: 'IsTrue' }]
             }
         },
-        { id: 'done', stepType: 'End', name: 'Done', position: { x: 820, y: 120 } },
+        { id: 'done', stepType: 'End', label: 'Done', position: { x: 820, y: 120 } },
         {
-            id: 'remind', stepType: 'Notify', name: 'Send reminder', position: { x: 820, y: 280 },
+            id: 'remind', stepType: 'Notify', label: 'Send reminder', position: { x: 820, y: 280 },
             props: { channel: 'Email', to: 'customer@example.com', message: 'Your order is awaiting payment.' }
         }
     ],
@@ -39,6 +39,6 @@ const designer: WorkflowDesigner = new WorkflowDesigner({
     height: '640px'
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
+designer.loadWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
     console.error(error.code, error.message);
 });

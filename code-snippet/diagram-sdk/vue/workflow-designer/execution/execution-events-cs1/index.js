@@ -3,11 +3,11 @@ import { WorkflowDesignerPlugin } from '@syncfusion/ej2-vue-workflow-designer';
 Vue.use(WorkflowDesignerPlugin);
 
 const workflowDefinition = {
-    schemaVersion: '1.1', id: 'execution-workflow', name: 'Run workflow',
+    schemaVersion: '1.0', id: 'execution-workflow', name: 'Run workflow',
     workflowSteps: [
-        { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 120, y: 200 } },
-        { id: 'delay', stepType: 'Delay', name: 'Wait', position: { x: 380, y: 200 }, props: { delayType: 'Fixed', duration: 1, timeUnit: 'Seconds' } },
-        { id: 'end', stepType: 'End', name: 'End', position: { x: 640, y: 200 } }
+        { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 120, y: 200 } },
+        { id: 'delay', stepType: 'Delay', label: 'Wait', position: { x: 380, y: 200 }, props: { delayType: 'Fixed', duration: 1, timeUnit: 'Seconds' } },
+        { id: 'end', stepType: 'End', label: 'End', position: { x: 640, y: 200 } }
     ],
     workflowConnections: [
         { id: 'c1', sourceStepId: 'start', targetStepId: 'delay' },
@@ -33,16 +33,16 @@ new Vue({
     methods: {
         onCreated: function () {
             const designer = this.$refs.workflow.ej2Instances;
-            designer.importWorkflow(workflowDefinition).catch((error) => {
+            designer.loadWorkflow(workflowDefinition).catch((error) => {
                 console.error(error.code, error.message);
             });
         },
         runWorkflow: function () {
             const designer = this.$refs.workflow.ej2Instances;
-            designer.runExecution();
+            designer.runWorkflow();
         },
         onExecutionStepFailed: function (args) {
-            console.warn(args.step.name, args.error.code, args.error.message);
+            console.warn(args.step.label, args.error.code, args.error.message);
         },
         onExecutionCompleted: function (args) {
             console.log('Run finished:', args.result.status);

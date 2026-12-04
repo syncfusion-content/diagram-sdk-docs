@@ -2,7 +2,7 @@ import { Component, ViewChild } from '@angular/core';
 import { WorkflowDesignerComponent, WorkflowDesignerModule } from '@syncfusion/ej2-angular-workflow-designer';
 import type { WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesignerComponent['loadWorkflow']>[0];
 
 @Component({
     imports: [WorkflowDesignerModule],
@@ -22,11 +22,11 @@ export class AppComponent {
     public workflow?: WorkflowDesignerComponent;
 
     public workflowDefinition: WorkflowInput = {
-        schemaVersion: '1.1', id: 'validation-workflow', name: 'Validation',
+        schemaVersion: '1.0', id: 'validation-workflow', name: 'Validation',
         workflowSteps: [
-            { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 120, y: 200 } },
-            { id: 'variable', stepType: 'SetVariable', name: 'Set value', position: { x: 380, y: 200 }, props: { variables: [{ variableName: 'amount', value: '100', valueType: 'Number' }] } },
-            { id: 'end', stepType: 'End', name: 'End', position: { x: 640, y: 200 } }
+            { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 120, y: 200 } },
+            { id: 'variable', stepType: 'SetVariable', label: 'Set value', position: { x: 380, y: 200 }, props: { variables: [{ variableName: 'amount', value: '100', valueType: 'Number' }] } },
+            { id: 'end', stepType: 'End', label: 'End', position: { x: 640, y: 200 } }
         ],
         workflowConnections: [
             { id: 'c1', sourceStepId: 'start', targetStepId: 'variable' },
@@ -40,7 +40,7 @@ export class AppComponent {
             return;
         }
 
-        designer.importWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
+        designer.loadWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
             console.error(error.code, error.message);
         });
     }

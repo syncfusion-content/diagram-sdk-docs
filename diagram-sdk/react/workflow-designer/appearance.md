@@ -16,7 +16,7 @@ Both defaults are callbacks. Each callback receives a copy of a step or connecti
 
 ## Step defaults
 
-The `stepDefaults` property assigns default `size` and `appearance` values to workflow steps. It's applied to every step: steps that users add, steps loaded with `importWorkflow`, and steps added with `addWorkflowItem`. Only the `size` and `appearance` values of the returned step are read.
+The `getStepDefaults` property assigns default `size` and `appearance` values to workflow steps. It's applied to every step: steps that users add, steps loaded with `loadWorkflow`, and steps added with `addWorkflowItem`. Only the `size` and `appearance` values of the returned step are read.
 
 The following example sets one size for every step and colors the steps by category.
 
@@ -46,7 +46,7 @@ The `size` object (`WorkflowSize`) has a `width` and a `height` in pixels. Set a
 
 ## Connection defaults
 
-The `connectionDefaults` property assigns default `type`, `style`, `sourceDecorator`, and `targetDecorator` values to workflow connections. Use it to give every connection a consistent look, or to style a connection by the port it leaves from.
+The `getConnectionDefaults` property assigns default `type`, `style`, `sourceDecorator`, and `targetDecorator` values to workflow connections. Use it to give every connection a consistent look, or to style a connection by the port it leaves from.
 
 | Value | Description |
 |---|---|
@@ -71,7 +71,7 @@ N> During a run, the connections that the run follows are highlighted. This high
 
 ## Default behavior
 
-* **Precedence:** A value set on the step or connection itself always wins over the default, and a default always wins over the built-in value. For example, a `type` saved on a connection isn't replaced by `connectionDefaults`.
+* **Precedence:** A value set on the step or connection itself always wins over the default, and a default always wins over the built-in value. For example, a `type` saved on a connection isn't replaced by `getConnectionDefaults`.
 * **Saved values:** The resolved step defaults are written to the steps, so they're included in the exported workflow. The callbacks themselves are never saved.
 * **Changing the callbacks:** When you assign a new callback after the designer is rendered, the values that came from the previous callback are evaluated again, and values set on the items themselves are kept.
 
@@ -90,7 +90,7 @@ function App() {
         if (!designer) {
             return;
         }
-        designer.connectionDefaults = (connection) => {
+        designer.getConnectionDefaults = (connection) => {
             connection.type = 'Straight';
             return connection;
         };
@@ -123,7 +123,7 @@ function App() {
             return;
         }
 
-        designer.connectionDefaults = (connection: WorkflowConnection): WorkflowConnection => {
+        designer.getConnectionDefaults = (connection: WorkflowConnection): WorkflowConnection => {
             connection.type = 'Straight';
             return connection;
         };

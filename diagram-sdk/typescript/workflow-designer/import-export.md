@@ -14,12 +14,12 @@ Workflows are saved and loaded as JSON, so you can store them in your database, 
 
 ## Export
 
-The `exportWorkflow` method returns the current workflow as a JSON string. Use it to save the workflow, for example when the user clicks your own **Save** button.
+The `saveWorkflow` method returns the current workflow as a JSON string. Use it to save the workflow, for example when the user clicks your own **Save** button.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
 
-const json: string = designer.exportWorkflow();
+const json: string = designer.saveWorkflow();
 // myApi stands for your application's save endpoint.
 myApi.save(json);
 
@@ -32,7 +32,7 @@ Users can also download the workflow as a JSON file with the **Export** toolbar 
 
 To keep credentials out of saved files, the following values are removed from the exported JSON:
 
-* **AI steps:** The `apiKey` setting. In `'Inline'` credential mode, users must enter the key again after an import.
+* **AI steps:** The `apiKey` setting. In `'Direct'` mode, users must enter the key again after an import.
 * **API Request and Notify steps:** The values of request headers that normally carry credentials: `Authorization`, `Proxy-Authorization`, `Cookie`, `X-API-Key`, `API-Key`, `X-Auth-Token`, and any header whose name contains `secret`, `token`, or `password`. The header names are kept.
 
 The credential name in the `authRef` setting is kept, because it isn't a secret.
@@ -41,7 +41,7 @@ W> Other settings are exported as entered. Don't type secrets into other fields,
 
 ## Import
 
-The `importWorkflow` method replaces the current workflow with one loaded from a JSON string, a workflow object, or a `File`. It returns a promise that resolves when the workflow is loaded. The following example imports a file that the user selects.
+The `loadWorkflow` method replaces the current workflow with one loaded from a JSON string, a workflow object, or a `File`. It returns a promise that resolves when the workflow is loaded. The following example imports a file that the user selects.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
@@ -50,7 +50,7 @@ import { WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
 const input: HTMLInputElement = document.getElementById('fileInput') as HTMLInputElement;
 input.addEventListener('change', () => {
-    designer.importWorkflow(input.files[0]).catch((error: WorkflowImportError) => {
+    designer.loadWorkflow(input.files[0]).catch((error: WorkflowImportError) => {
         console.error(error.code, error.message);
     });
 });

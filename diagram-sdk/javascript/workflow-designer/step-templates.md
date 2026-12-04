@@ -14,19 +14,19 @@ A step template replaces the built-in content of every workflow step with your o
 
 ## Define a step template
 
-Set the `workflowStepTemplate` property to one of the following values:
+Set the `stepTemplate` property to one of the following values:
 
 * **A function** that receives the template arguments and returns an HTML string or an `HTMLElement`. Use a function when the content depends on the step type, its settings, or its execution state.
-* **An HTML string.** A string can include the `${step.name}` and `${state}` expressions, which are replaced with the step name and its execution state.
+* **An HTML string.** A string can include the `${step.label}` and `${state}` expressions, which are replaced with the step label and its execution state.
 
 The function receives a `WorkflowStepTemplateArgs` object with the following properties.
 
 | Property | Type | Description |
 |---|---|---|
-| `step` | `WorkflowStep` | Specifies the step being rendered, with its latest `name`, `props`, `customProps`, size, and appearance. |
-| `state` | `WorkflowStepState` | Specifies the execution state of the step: `'idle'` before it runs, `'running'` while it runs, and `'completed'` or `'failed'` after it runs. |
+| `step` | `WorkflowStep` | Specifies the step being rendered, with its latest `label`, `props`, `customProps`, size, and appearance. |
+| `state` | `WorkflowStepState` | Specifies the execution state of the step: `'Idle'` before it runs, `'Running'` while it runs, and `'Completed'` or `'Failed'` after it runs. |
 
-The following example shows the step name, its type, and a status line that changes as the workflow runs.
+The following example shows the step label, its type, and a status line that changes as the workflow runs.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -41,13 +41,13 @@ The following example shows the step name, its type, and a status line that chan
 {% endtabs %}
 {% previewsample "https://help.syncfusion.com/code-snippet/diagram-sdk/javascript/workflow-designer-step-template" %}
 
-The template content fills the step node. Style it with your own CSS classes, and set the step size with [`stepDefaults`](./appearance#step-defaults) so that the content fits.
+The template content fills the step node. Style it with your own CSS classes, and set the step size with [`getStepDefaults`](./appearance#step-defaults) so that the content fits.
 
-N> Build the content with `textContent`, or escape values before you insert them into an HTML string. Step names and settings are entered by users and can contain HTML.
+N> Build the content with `textContent`, or escape values before you insert them into an HTML string. Step labels and settings are entered by users and can contain HTML.
 
 ## Refresh the template
 
-The template is rendered again automatically when a step's settings, size, or appearance change, and when its execution state changes during a run. When the content depends on something the Workflow Designer doesn't track, such as the selected step or data in your application, call the `refreshWorkflowStepTemplate` method. Pass a step identifier to refresh that step, or call it without arguments to refresh every step.
+The template is rendered again automatically when a step's settings, size, or appearance change, and when its execution state changes during a run. When the content depends on something the Workflow Designer doesn't track, such as the selected step or data in your application, call the `refreshStepTemplate` method. Pass a step identifier to refresh that step, or call it without arguments to refresh every step.
 
 The following example highlights the selected step by refreshing the previously selected step and the newly selected one.
 

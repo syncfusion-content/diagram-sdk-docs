@@ -3,12 +3,12 @@ Object.defineProperty(exports, "__esModule", { value: true });
 var ej2_workflow_designer_1 = require("@syncfusion/ej2-workflow-designer");
 var designer = new ej2_workflow_designer_1.WorkflowDesigner({
     height: '640px',
-    stepCollectionSettings: {
-        custom: [{
+    stepPaletteSettings: {
+        customSteps: [{
                 id: 'check-credit-score',
-                name: 'Check Credit Score',
+                label: 'Check Credit Score',
                 description: 'Looks up the credit score of an applicant.',
-                iconCss: 'e-icons e-check',
+                appearance: { iconCss: 'e-icons e-check' },
                 fields: [
                     { key: 'applicant', label: 'Applicant', type: 'TextBox', required: true },
                     { key: 'bureau', label: 'Credit bureau', type: 'DropDownList', defaultValue: 'experian',

@@ -1,29 +1,34 @@
 var workflowDefinition = {
-    schemaVersion: '1.1', id: 'custom-workflow', name: 'Custom execution',
+    schemaVersion: '1.0', id: 'custom-workflow', name: 'Custom execution',
     workflowSteps: [
-        { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 120, y: 200 } },
-        { id: 'custom', stepType: 'Custom', name: 'Create invoice', position: { x: 380, y: 200 }, props: { actionType: 'createInvoice', input: { orderId: 'SO-1001' } } },
-        { id: 'end', stepType: 'End', name: 'End', position: { x: 640, y: 200 } }
+        { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 120, y: 200 } },
+        { id: 'custom', stepType: 'Custom', label: 'Create invoice', position: { x: 380, y: 200 }, props: { actionType: 'createInvoice', input: { orderId: 'SO-1001' } } },
+        { id: 'end', stepType: 'End', label: 'End', position: { x: 640, y: 200 } }
     ],
     workflowConnections: [
         { id: 'c1', sourceStepId: 'start', targetStepId: 'custom' },
         { id: 'c2', sourceStepId: 'custom', targetStepId: 'end' }
     ]
 };
-function onCustomExecutionRequested(args) {
-    args.complete({ invoiceId: 'INV-1001' });
+function onCustomStepRequested(args) {
+    var props = args.step.props;
+    if (props.actionType !== 'createInvoice') {
+        args.fail(new Error('Unsupported action: ' + props.actionType));
+        return;
+    }
+    args.complete({ invoiceId: 'INV-1001', orderId: props.input.orderId });
     alert('Custom execution completed!');
 }
 function runWorkflow() {
-    designer.runExecution();
+    designer.runWorkflow();
 }
 var designer = new ej.workflowdesigner.WorkflowDesigner({
     width: '100%',
     height: '600px',
-    customExecutionRequested: onCustomExecutionRequested
+    customStepRequested: onCustomStepRequested
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch(function (error) {
+designer.loadWorkflow(workflowDefinition).catch(function (error) {
     console.error(error.code, error.message);
 });
 document.getElementById('runWorkflow').addEventListener('click', runWorkflow);

@@ -24,11 +24,11 @@ The following methods start and stop runs from code.
 
 | Method | Description |
 |---|---|
-| `runExecution` | Validates the workflow and runs it from a trigger. It returns a promise that resolves with the `WorkflowExecutionResult` when the run ends. |
-| `stopExecution` | Stops the run in progress. The `executionCompleted` event is then triggered with `result.status` set to `'Stopped'`. |
+| `runWorkflow` | Validates the workflow and runs it from a trigger. It returns a promise that resolves with the `WorkflowExecutionResult` when the run ends. |
+| `stopWorkflow` | Stops the run in progress. The `executionCompleted` event is then triggered with `result.status` set to `'Stopped'`. |
 | `triggerWebhook` | Starts a run from a Webhook Trigger step with a webhook message that your backend received. See [Webhook trigger](./webhook-trigger). |
 
-The `runExecution` method accepts the following optional arguments:
+The `runWorkflow` method accepts the following optional arguments:
 
 * `context`: Supplies input data for the run, such as the values that a manual trigger needs. See [Provide input data](./expressions#provide-input-data).
 * `triggerId`: Specifies the trigger to start from, when the workflow has more than one.
@@ -46,7 +46,7 @@ function App() {
         if (!designer) {
             return;
         }
-        designer.runExecution().then((result) => {
+        designer.runWorkflow().then((result) => {
             console.log(result.status); // 'Completed', 'Failed', 'Stopped', or 'Cancelled'
             result.stepResults.forEach((step) => {
                 console.log(step.id, step.response); // Each step that ran, in run order
@@ -80,7 +80,7 @@ function App() {
             return;
         }
 
-        designer.runExecution().then((result: WorkflowExecutionResult) => {
+        designer.runWorkflow().then((result: WorkflowExecutionResult) => {
             console.log(result.status);              // 'Completed', 'Failed', 'Stopped', or 'Cancelled'
             result.stepResults.forEach((step: WorkflowStepResult) => {
                 console.log(step.id, step.response); // Each step that ran, in run order
@@ -104,9 +104,9 @@ function App() {
 
 When validation finds errors, the workflow doesn't run: the run ends with the status `'Failed'`, and `result.error.type` is `'Validation'`. To check the workflow before you run it, call the `validateWorkflow` method. See [Validation](./validation).
 
-N> Only one run can be active at a time. Calling `runExecution` while a run is in progress returns a rejected promise.
+N> Only one run can be active at a time. Calling `runWorkflow` while a run is in progress returns a rejected promise.
 
-The following example loads a workflow with a Manual Trigger, Delay, and End step. Click the **Run workflow** button to start the workflow by using the `runExecution` method.
+The following example loads a workflow with a Manual Trigger, Delay, and End step. Click the **Run workflow** button to start the workflow by using the `runWorkflow` method.
 
 {% tabs %}
 {% highlight js tabtitle="index.jsx" %}
@@ -120,13 +120,13 @@ The following example loads a workflow with a Manual Trigger, Delay, and End ste
 
 ## Execution result
 
-The `WorkflowExecutionResult` object describes the outcome of a run. It's returned by `runExecution` and `triggerWebhook`, and it's passed to the `executionCompleted` event.
+The `WorkflowExecutionResult` object describes the outcome of a run. It's returned by `runWorkflow` and `triggerWebhook`, and it's passed to the `executionCompleted` event.
 
 | Property | Description |
 |---|---|
 | `status` | Specifies the final status of the run: `'Completed'`, `'Failed'`, `'Stopped'`, or `'Cancelled'`. The values are described in the following table. |
-| `stepResults` | Lists the steps that ran, in run order, each with its `id`, `stepType`, `name`, and `response`. A step that ran more than once, for example inside a loop, appears once for each run. |
-| `visitedConnections` | Lists the identifiers of the connections that the run followed, in order. |
+| `stepResults` | Lists the steps that ran, in run order, each with its `id`, `stepType`, `label`, and `response`. A step that ran more than once, for example inside a loop, appears once for each run. |
+| `visitedConnectionIds` | Lists the identifiers of the connections that the run followed, in order. |
 | `lastStep` | Contains the result of the last step that ran. |
 | `error` | Describes the error that ended the run, when the run failed, with its `type`, `code`, `message`, and the related `stepId`. |
 
@@ -134,7 +134,7 @@ The `WorkflowExecutionResult` object describes the outcome of a run. It's return
 |---|---|
 | `'Completed'` | Every path of the run finished. |
 | `'Failed'` | A step failed, or the workflow didn't pass validation. For a validation failure, `result.error.type` is `'Validation'`, and `result.error.details` lists the validation messages. |
-| `'Stopped'` | The user clicked **Stop**, or your code called `stopExecution`. |
+| `'Stopped'` | The user clicked **Stop**, or your code called `stopWorkflow`. |
 | `'Cancelled'` | The run was canceled before one of its steps ran. |
 
 ## Execution events
@@ -144,8 +144,8 @@ The Workflow Designer triggers the following events during a run. Use them to sh
 | Event | Description |
 |---|---|
 | `executionStarted` | Triggers when a run starts, after the workflow passes validation. Its `workflow` argument contains the workflow being run. |
-| `executionStepStarted` | Triggers when the run reaches a step, before the step runs. Its arguments contain the `step`, the `stepResults` so far, the `previousStep`, the `incomingConnection`, and the `outgoingConnections`. |
-| `executionStepCompleted` | Triggers after a step completes. Its `result` argument contains the step's response, and `outputPort` tells you which port the run continues from, which identifies the branch taken by Condition and Switch steps. |
+| `executionStepStarted` | Triggers when the run reaches a step, before the step runs. Its arguments contain the `step`, the `stepResults` so far, the `previousStepResult`, the `incomingConnection`, and the `outgoingConnections`. |
+| `executionStepCompleted` | Triggers after a step completes. Its `response` argument contains the step's response, `outputPort` identifies the port the run continues from, and `followedConnection` is the connection selected from that port. `followedConnection` is `undefined` when there is no connection on the selected output, such as for an End step. |
 | `executionStepFailed` | Triggers when a step fails. Its `error` argument contains the `code` and `message` of the failure. |
 | `executionCompleted` | Triggers once when a run ends, whatever the outcome, including a stopped run and a run that doesn't start because validation found errors. Its `result` argument contains the `WorkflowExecutionResult`. |
 
@@ -165,7 +165,7 @@ The following example logs failed steps and the final status of each run.
 
 ## Execution speed
 
-The `executionSpeed` property of `executionSettings` sets the pause, in milliseconds, before each step runs. The pause lets users follow the progress of a run on the canvas. The default value is `550`.
+The `stepDelay` property of `executionSettings` sets the pause, in milliseconds, before each step runs. The pause lets users follow the progress of a run on the canvas. The default value is `550`.
 
 * A higher value slows the run down, which suits demonstrations and training.
 * A lower value shortens the pause between steps.
@@ -173,7 +173,7 @@ The `executionSpeed` property of `executionSettings` sets the pause, in millisec
 
 {% tabs %}
 {% highlight js tabtitle="index.jsx" %}
-const executionSettings = { executionSpeed: 1000 };
+const executionSettings = { stepDelay: 1000 };
 <WorkflowDesignerComponent
     id="workflow"
     executionSettings={executionSettings}
@@ -182,7 +182,7 @@ const executionSettings = { executionSpeed: 1000 };
 {% highlight ts tabtitle="index.tsx" %}
 type WorkflowProps = React.ComponentProps<typeof WorkflowDesignerComponent>;
 
-const executionSettings: WorkflowProps['executionSettings'] = { executionSpeed: 1000 };
+const executionSettings: WorkflowProps['executionSettings'] = { stepDelay: 1000 };
 <WorkflowDesignerComponent
     id="workflow"
     executionSettings={executionSettings}
@@ -190,7 +190,7 @@ const executionSettings: WorkflowProps['executionSettings'] = { executionSpeed: 
 {% endhighlight %}
 {% endtabs %}
 
-The `executionSettings` property also sets the `credentialMode`, which controls how AI steps and AI Assist reach the AI provider. See [Credential mode](./security#credential-mode).
+The `executionSettings` property also sets the `aiConnectionMode`, which controls how AI steps and AI Assist reach the AI provider. See [AI connection mode](./security#ai-connection-mode).
 
 ## Execution log
 

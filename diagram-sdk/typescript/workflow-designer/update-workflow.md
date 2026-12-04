@@ -36,20 +36,20 @@ The following example adds a Notify step after an existing step with the identif
 const added: boolean = designer.addWorkflowItem({
     id: 'notifyRequester',
     stepType: 'Notify',
-    name: 'Notify requester',
+    label: 'Notify requester',
     position: { x: 760, y: 200 },
     props: { channel: 'Email', to: 'requester@contoso.com', subject: 'Request approved', message: 'Your request was approved.' }
 });
 
 if (added) {
     designer.addWorkflowItem({ id: 'toNotify', sourceStepId: 'approve', sourcePort: 'approved', targetStepId: 'notifyRequester' });
-    designer.addWorkflowItem({ id: 'notifyNote', text: 'Sends the approval email.', position: { x: 760, y: 80 } });
+    designer.addWorkflowItem({ id: 'notifyNote', content: 'Sends the approval email.', position: { x: 760, y: 80 } });
 }
 
 {% endhighlight %}
 {% endtabs %}
 
-Add a step before the connections that use it, because a connection is added only when both of its steps exist. New steps receive the values of [`stepDefaults`](./appearance#step-defaults), and new connections receive the values of [`connectionDefaults`](./appearance#connection-defaults).
+Add a step before the connections that use it, because a connection is added only when both of its steps exist. New steps receive the values of [`getStepDefaults`](./appearance#step-defaults), and new connections receive the values of [`getConnectionDefaults`](./appearance#connection-defaults).
 
 The method ignores the item and returns `false` in the following cases:
 
@@ -71,14 +71,14 @@ The `updateWorkflowItem` method changes an existing step, connection, or sticky 
 
 ### Update a step
 
-The following example changes the name and settings of an API Request step when the user clicks a button.
+The following example changes the label and settings of an API Request step when the user clicks a button.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
 
 document.getElementById('updateOrder').addEventListener('click', () => {
     const updated: boolean = designer.updateWorkflowItem('getOrder', {
-        name: 'Get order details',
+        label: 'Get order details',
         props: { method: 'GET', url: 'https://api.mycompany.com/orders/1' }
     });
     if (!updated) {
@@ -105,13 +105,13 @@ designer.updateWorkflowItem('toApproved', { label: 'Approved', type: 'Straight' 
 
 ### Update a sticky note
 
-Pass the identifier of the note and the properties to change, such as its text and position.
+Pass the identifier of the note and the properties to change, such as its content and position.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
 
 designer.updateWorkflowItem('orderNote', {
-    text: 'Orders are processed by the fulfillment team.',
+    content: 'Orders are processed by the fulfillment team.',
     position: { x: 420, y: 180 }
 });
 

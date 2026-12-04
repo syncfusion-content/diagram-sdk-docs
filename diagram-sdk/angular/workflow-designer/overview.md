@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/diagram-sdk
 
 # Overview of Angular Workflow Designer
 
-The Syncfusion<sup style="font-size:70%">&reg;</sup> Angular Workflow Designer is a visual editor for building, validating, and running workflows in the browser. Users add steps from the step collection, connect them on the canvas, and configure each step in the property panel. When a workflow runs, the execution log reports the progress and result of every step, while the host application handles work that only it can do, such as delivering notifications.
+The Syncfusion<sup style="font-size:70%">&reg;</sup> Angular Workflow Designer is a visual editor for building, validating, and running workflows in the browser. Users add steps from the step palette, connect them on the canvas, and configure each step in the property panel. When a workflow runs, the execution log reports the progress and result of every step, while the host application handles work that only it can do, such as delivering notifications.
 
 ## Key features
 
@@ -35,7 +35,7 @@ The Workflow Designer is made up of the following regions. Each region except th
 | Region | Description |
 |---|---|
 | Top toolbar | Contains the workflow commands: **Execute**, **Layout**, **Lock**, **Undo**, **Redo**, **Import**, and **Export**. While a workflow runs, **Execute** is replaced by **Stop**. |
-| Step collection | Lists the steps that users can add, grouped by category. It opens when the user adds a step and is collapsed otherwise. |
+| Step palette | Lists the steps that users can add, grouped by category. It opens when the user adds a step and is collapsed otherwise. |
 | Canvas | Displays the workflow diagram. A floating canvas toolbar at the bottom provides the add, sticky note, selection, pan, and zoom commands. |
 | Property panel | Displays the editor of the selected step or connection, where users change its settings. |
 | Execution log | Docked below the canvas. It lists the status, input, and output of each step during a run. |
@@ -43,7 +43,7 @@ The Workflow Designer is made up of the following regions. Each region except th
 
 ## Step categories
 
-The step collection groups the built-in steps into the following categories. Custom step definitions appear in an additional **Custom** category.
+The step palette groups the built-in steps into the following categories. Custom step definitions appear in an additional **Custom** category.
 
 | Category | Step types | Purpose |
 |---|---|---|

@@ -2,7 +2,7 @@ import { Component, ViewChild } from '@angular/core';
 import { WorkflowDesignerComponent, WorkflowDesignerModule } from '@syncfusion/ej2-angular-workflow-designer';
 import type { WorkflowExecutionStepFailedEventArgs, WorkflowExecutionCompletedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesignerComponent['loadWorkflow']>[0];
 
 @Component({
     imports: [WorkflowDesignerModule],
@@ -24,11 +24,11 @@ export class AppComponent {
     public workflow?: WorkflowDesignerComponent;
 
     public workflowDefinition: WorkflowInput = {
-        schemaVersion: '1.1', id: 'execution-workflow', name: 'Run workflow',
+        schemaVersion: '1.0', id: 'execution-workflow', name: 'Run workflow',
         workflowSteps: [
-            { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 120, y: 200 } },
-            { id: 'delay', stepType: 'Delay', name: 'Wait', position: { x: 380, y: 200 }, props: { delayType: 'Fixed', duration: 1, timeUnit: 'Seconds' } },
-            { id: 'end', stepType: 'End', name: 'End', position: { x: 640, y: 200 } }
+            { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 120, y: 200 } },
+            { id: 'delay', stepType: 'Delay', label: 'Wait', position: { x: 380, y: 200 }, props: { delayType: 'Fixed', duration: 1, timeUnit: 'Seconds' } },
+            { id: 'end', stepType: 'End', label: 'End', position: { x: 640, y: 200 } }
         ],
         workflowConnections: [
             { id: 'c1', sourceStepId: 'start', targetStepId: 'delay' },
@@ -42,7 +42,7 @@ export class AppComponent {
             return;
         }
 
-        designer.importWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
+        designer.loadWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
             console.error(error.code, error.message);
         });
     }
@@ -53,11 +53,11 @@ export class AppComponent {
             return;
         }
 
-        designer.runExecution();
+        designer.runWorkflow();
     }
 
     public onExecutionStepFailed(args: WorkflowExecutionStepFailedEventArgs): void {
-        console.warn(args.step.name, args.error.code, args.error.message);
+        console.warn(args.step.label, args.error.code, args.error.message);
     }
 
     public onExecutionCompleted(args: WorkflowExecutionCompletedEventArgs): void {

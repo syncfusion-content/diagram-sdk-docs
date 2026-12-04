@@ -5,7 +5,7 @@
             id="workflow"
             width="100%"
             height="600px"
-            :notifyRequested="onNotifyRequested"
+            :notificationRequested="onNotificationRequested"
             :created="onCreated"></ejs-workflowdesigner>
     </div>
 </template>
@@ -15,11 +15,11 @@ import { ref } from 'vue';
 import { WorkflowDesignerComponent as EjsWorkflowdesigner } from '@syncfusion/ej2-vue-workflow-designer';
 
 const workflowDefinition = {
-    schemaVersion: '1.1', id: 'notify-workflow', name: 'Notify customer',
+    schemaVersion: '1.0', id: 'notify-workflow', name: 'Notify customer',
     workflowSteps: [
-        { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 120, y: 200 } },
-        { id: 'notify', stepType: 'Notify', name: 'Notify customer', position: { x: 380, y: 200 }, props: { channel: 'Email', to: 'customer@example.com', subject: 'Order update', message: 'Your order has shipped.' } },
-        { id: 'end', stepType: 'End', name: 'End', position: { x: 640, y: 200 } }
+        { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 120, y: 200 } },
+        { id: 'notify', stepType: 'Notify', label: 'Notify customer', position: { x: 380, y: 200 }, props: { channel: 'Email', to: 'customer@example.com', subject: 'Order update', message: 'Your order has shipped.' } },
+        { id: 'end', stepType: 'End', label: 'End', position: { x: 640, y: 200 } }
     ],
     workflowConnections: [
         { id: 'c1', sourceStepId: 'start', targetStepId: 'notify' },
@@ -31,12 +31,12 @@ const workflow = ref(null);
 
 function onCreated() {
     const designer = workflow.value.ej2Instances;
-    designer.importWorkflow(workflowDefinition).catch((error) => {
+    designer.loadWorkflow(workflowDefinition).catch((error) => {
         console.error(error.code, error.message);
     });
 }
 
-function onNotifyRequested(args) {
+function onNotificationRequested(args) {
     // '/api/notify' stands for your application's notification endpoint.
     fetch('/api/notify', {
         method: 'POST',
@@ -57,7 +57,7 @@ function onNotifyRequested(args) {
 
 function runWorkflow() {
     const designer = workflow.value.ej2Instances;
-    designer.runExecution();
+    designer.runWorkflow();
 }
 </script>
 
