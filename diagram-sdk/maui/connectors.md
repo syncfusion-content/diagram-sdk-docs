@@ -20,7 +20,7 @@ Refer to the [Getting started](https://help.syncfusion.com/diagram-sdk/maui/gett
 
 ---
 
-## Create Connector
+## Create connector
 
 A connector is created using the [Connector](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Diagram.Connector.html) class and added to the `SfDiagram.Connectors` collection.
 
@@ -62,7 +62,7 @@ diagram.Connectors.Add(connector);
 
 ## Create connection between nodes
 
-The connector can be created between nodes to display the relationship between them. The SourceID and TargetID properties allows you to represent the nodes to be connected.
+Create a connector between nodes by setting `SourceID` and `TargetID`.
 
 ```csharp
 Connector connector = new Connector
@@ -78,10 +78,10 @@ Connector connector = new Connector
 
 ## Connector types
 
-The Diagram control supports two routing styles configured through [ConnectorSegmentType](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Diagram.ConnectorSegmentType.html). The diagram supports two types.
+The Diagram control supports two routing styles configured through [ConnectorSegmentType](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Diagram.ConnectorSegmentType.html):
 
- * Straight
- * Orthogonal
+- Straight
+- Orthogonal
 
 ### Straight connector
 
@@ -164,7 +164,7 @@ diagram.Connectors.Add(connector);
 
 ## Style connectors
 
-Use the `Style` property to customize a connector's appearance  like StrokeColor, StrokeWidth, opacity, and StrokeDashArray. The conceptual styling properties are listed below.
+Use the `Style` property to customize a connector's line color, width, opacity, and dash pattern.
 
 | Property | Description |
 | --- | --- |
@@ -257,7 +257,7 @@ connector.Annotations.Add(
 ```
 ![Connector annotations](diagram_images/Annotation_connector_position.png)
 
-### Multiple Annotations
+### Multiple annotations
 
 Multiple labels can be displayed on the same connector:
 

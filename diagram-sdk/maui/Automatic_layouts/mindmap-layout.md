@@ -8,15 +8,15 @@ documentation: ug
 appliesto: UI Component Suite, Diagram SDK
 ---
 
-# Mind Map in .NET MAUI Diagram
+# Mind map in .NET MAUI Diagram
 
-A mind map is a diagram that displays the nodes as a spider diagram organizes information around a central concept. To create mind map, the [`Type`]() of layout should be set as `MindMap`.
+A mind map organizes information around a central concept. To create a mind map, set the layout `Type` to `MindMap`.
 
-## Mind Map Orientation
+## Mind map orientation
 
-An [`Orientation`]() of a `MindMapTreeLayout` is used to arrange the tree layout according to a specific direction. By default, the orientation is set to Horizontal. 
+Use `Orientation` to arrange the mind map in a specific direction. The default orientation is horizontal.
 
-The following code example illustrates how to create an mind map layout.
+The following example creates a mind map layout.
 
 {% tabs %}
 {% highlight xaml %}
@@ -124,16 +124,16 @@ public partial class MainPage : ContentPage
 {% endtabs %}
 
 
-The following table outlines the various orientation types available:
+The following table describes the available orientation types:
 
-|Orientation Type |Description|
-| -------- | ----------- |
-|Horizontal|Aligns the tree layout from left to right|
-|Vertical|Aligns the tree layout from top to bottom|
+| Orientation | Description |
+| --- | --- |
+| Horizontal | Arranges the layout from left to right. |
+| Vertical | Arranges the layout from top to bottom. |
 
-## Mind Map branch
+## Mind map branch
 
-You can also decide the branch for mind map using [`GetBranch`]() method. The following code demonstrates how to set all branches on the right side for mind map layout using `GetBranch` method.
+Use `GetBranch` to assign a branch to each node. The following example assigns all branches to the left side of the mind map.
 
 {% tabs %}
 {% highlight xaml %}

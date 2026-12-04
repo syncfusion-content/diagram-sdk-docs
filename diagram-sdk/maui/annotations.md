@@ -15,8 +15,8 @@ Annotation is used to textually represent an object with a string that can be ed
 
 The Diagram control supports two annotation types:
 
-- **Node annotations** – Use [ShapeAnnotation](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Diagram.ShapeAnnotation.html) for nodes.
-- **Connector annotations** – Use [PathAnnotation](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Diagram.PathAnnotation.html) for connectors.
+- Node annotations: Use [ShapeAnnotation](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Diagram.ShapeAnnotation.html) for nodes.
+- Connector annotations: Use [PathAnnotation](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Diagram.PathAnnotation.html) for connectors.
 
 Annotations can be customized using the [TextStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Diagram.TextStyle.html) class and alignment options.
 
@@ -162,7 +162,7 @@ node.Annotations.Add(
 
 ## Positioning
 
-### Node annotation 
+### Node annotation
 
 For [ShapeAnnotation](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Diagram.ShapeAnnotation.html), the [Offset](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Diagram.ShapeAnnotation.html#Syncfusion_Maui_Diagram_ShapeAnnotation_Offset) value uses node-relative coordinates.
 
@@ -188,7 +188,7 @@ node.Annotations.Add(
 ```
 ![Node_annotation_positioning](diagram_images/Annotation_node_position.png)
 
-### Connector annotation 
+### Connector annotation
 
 For [PathAnnotation](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Diagram.PathAnnotation.html), the [Offset](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Diagram.PathAnnotation.html#Syncfusion_Maui_Diagram_PathAnnotation_Offset) value specifies the relative position of the annotation along the connector path. The value is normalized from `0` to `1`, where:
 
