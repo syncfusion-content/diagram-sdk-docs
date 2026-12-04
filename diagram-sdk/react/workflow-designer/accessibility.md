@@ -49,3 +49,5 @@ The announced text comes from the localization keys, so it follows the `locale` 
 
 * [Localization](./localization)
 * [Customize the user interface](./user-interface)
+
+
