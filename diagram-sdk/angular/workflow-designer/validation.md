@@ -39,6 +39,8 @@ The following example validates the loaded workflow when the **Validate workflow
 {% endhighlight %}
 {% endtabs %}
 
+{% previewsample "https://help.syncfusion.com/samples/diagram-sdk/angular/workflow-designer/validation/validation-cs1" %}
+
 ## Validation codes
 
 The following table lists the codes that validation reports, grouped by the area they check. All codes are errors except `UNREACHABLE_STEP` and `CREDENTIAL_LOOKS_LIKE_KEY`, which are warnings.

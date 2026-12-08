@@ -29,6 +29,8 @@ The following example sets one size for every step and colors the steps by categ
 {% endhighlight %}
 {% endtabs %}
 
+{% previewsample "https://help.syncfusion.com/samples/diagram-sdk/angular/workflow-designer/appearance/step-defaults-cs1" %}
+
 ### Appearance properties
 
 The `appearance` object (`WorkflowStepAppearance`) has the following properties. A property that isn't set keeps the built-in look of the step.
@@ -64,6 +66,8 @@ The following example draws curved connections with an arrowhead, colored green 
 {% include code-snippet/diagram-sdk/angular/workflow-designer/appearance/connection-defaults-cs1/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/samples/diagram-sdk/angular/workflow-designer/appearance/connection-defaults-cs1" %}
 
 N> During a run, the connections that the run follows are highlighted. This highlight takes priority while it's displayed, and the connection returns to its default style afterward.
 

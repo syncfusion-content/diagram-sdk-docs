@@ -86,6 +86,8 @@ The following example loads a workflow with a Manual Trigger, Delay, and End ste
 {% endhighlight %}
 {% endtabs %}
 
+{% previewsample "https://help.syncfusion.com/samples/diagram-sdk/angular/workflow-designer/execution/execution-cs1" %}
+
 ## Execution result
 
 The `WorkflowExecutionResult` object describes the outcome of a run. It's returned by `runWorkflow` and `triggerWebhook`, and it's passed to the `executionCompleted` event.
@@ -129,6 +131,8 @@ The following example logs failed steps and the final status of each run.
 {% include code-snippet/diagram-sdk/angular/workflow-designer/execution/execution-events-cs1/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/samples/diagram-sdk/angular/workflow-designer/execution/execution-events-cs1" %}
 
 ## Execution speed
 

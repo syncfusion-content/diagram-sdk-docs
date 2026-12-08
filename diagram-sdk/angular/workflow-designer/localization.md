@@ -21,6 +21,8 @@ The Workflow Designer can display all of its text in another language, including
 {% endhighlight %}
 {% endtabs %}
 
+{% previewsample "https://help.syncfusion.com/samples/diagram-sdk/angular/workflow-designer/localization/localization-cs1" %}
+
 Keys that aren't translated fall back to the default English text, so you can translate the designer gradually. Several designers on one page can use different locales.
 
 N> Set `locale` when you create the designer. Changing `locale` after the designer is rendered isn't fully supported yet: some text, such as messages already shown in the execution log or an open dialog, may stay in the previous language. To switch the language reliably, destroy the designer and create it again with the new locale, and use `saveWorkflow` and `loadWorkflow` to keep the current workflow.

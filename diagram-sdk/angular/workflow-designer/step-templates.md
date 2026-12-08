@@ -40,6 +40,8 @@ The following example shows the step label, its type, and a status line that cha
 {% endhighlight %}
 {% endtabs %}
 
+{% previewsample "https://help.syncfusion.com/samples/diagram-sdk/angular/workflow-designer/step-templates/step-template-cs1" %}
+
 The template content fills the step node. Style it with your own CSS classes, and set the step size with [`getStepDefaults`](./appearance#step-defaults) so that the content fits.
 
 N> Build the content with `textContent`, or escape values before you insert them into an HTML string. Step labels and settings are entered by users and can contain HTML.
@@ -61,6 +63,8 @@ The following example highlights the selected step by refreshing the previously 
 {% include code-snippet/diagram-sdk/angular/workflow-designer/step-templates/step-template-refresh-cs1/src/styles.css %}
 {% endhighlight %}
 {% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/samples/diagram-sdk/angular/workflow-designer/step-templates/step-template-refresh-cs1" %}
 
 ## Behavior and limitations
 
