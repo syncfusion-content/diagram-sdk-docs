@@ -25,6 +25,8 @@ Add custom step definitions to the `customSteps` property of `stepPaletteSetting
 {% endhighlight %}
 {% endtabs %}
 
+{% previewsample "https://help.syncfusion.com/samples/diagram-sdk/angular/workflow-designer/custom-steps/custom-step-definition-cs1" %}
+
 A custom step definition (`WorkflowCustomStepDefinition`) has the following properties.
 
 | Property | Type | Default | Description |
@@ -80,6 +82,8 @@ When a step created from a definition runs, the Workflow Designer triggers the `
 {% include code-snippet/diagram-sdk/angular/workflow-designer/custom-steps/custom-step-execution-cs1/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/samples/diagram-sdk/angular/workflow-designer/custom-steps/custom-step-execution-cs1" %}
 
 N> `args.step.props` contains the configured field values with expressions resolved before the event is raised.
 

@@ -129,6 +129,8 @@ The following example loads an order-check workflow that reads an order from an 
 {% endhighlight %}
 {% endtabs %}
 
+{% previewsample "https://help.syncfusion.com/samples/diagram-sdk/angular/workflow-designer/getting-started/getting-started-cs1" %}
+
 In this example:
 
 * `schemaVersion` identifies the format of the workflow JSON. Keep it set to `'1.0'`, the value that the **Export** command writes. A workflow without a supported schema version isn't imported.

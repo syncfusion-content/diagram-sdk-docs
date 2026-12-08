@@ -37,6 +37,8 @@ Handle the `notificationRequested` event to deliver the notifications that Notif
 {% endhighlight %}
 {% endtabs %}
 
+{% previewsample "https://help.syncfusion.com/samples/diagram-sdk/angular/workflow-designer/host-integration/notify-requested-cs1" %}
+
 In addition to `complete`, `fail`, and `signal`, the event arguments (`WorkflowNotificationRequestedEventArgs`) contain the following properties.
 
 | Property | Description |
@@ -68,6 +70,8 @@ The following example handles a built-in Custom step that creates an invoice and
 {% include code-snippet/diagram-sdk/angular/workflow-designer/host-integration/custom-execution-cs1/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/samples/diagram-sdk/angular/workflow-designer/host-integration/custom-execution-cs1" %}
 
 To offer custom steps with their own fields in the step palette, see [Custom steps](./custom-steps).
 
