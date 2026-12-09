@@ -13,12 +13,6 @@ An Entity Relationship (ER) diagram is a visual representation of a database str
 
 The component supports drawing, editing, selecting, and reordering entities, fields, and relationships. It does not generate SQL or database schemas, read a database, or connect to one. The `DataType` of a field is plain text, such as `INT` or `VARCHAR(100)`. No database checks it.
 
-## Preview
-
-The sample below shows an entity and a relationship. Replace this placeholder with the published ER sample before release.
-
-{% previewsample "https://blazorplayground.syncfusion.com/embed/REPLACE-WITH-ER-SAMPLE-ID?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" backgroundimage "[ER Diagram Example](./images/ErDiagram/ErDiagramPreview.webp)" %}
-
 ## ER diagram elements
 
 An ER diagram is built using the following main elements:
@@ -31,9 +25,9 @@ An ER diagram is built using the following main elements:
 
 An entity is built from three parts: the header, the fields, and the node that holds them.
 
-- The `ERHeader` holds the entity name. Set the name with `Header.Annotation.Content`. Use `Header.Height` (default `30`) to change the header height, and `Header.Style` to change its fill and stroke.
+- The `ERHeader` holds the entity name. Set the name with `Header.Annotation.Content`. Use `Header.Height` (default **30**) to change the header height, and `Header.Style` to change its fill and stroke.
 - Each `ERField` is one row. Fields are kept in the `Fields` collection of the `ERShape`, in display order.
-- The `Node` sets the position and the width. Its `ID` is the entity ID that relationships refer to.
+- The [Node](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.Node.html) sets the position and the width. Its [ID](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.NodeBase.html#Syncfusion_Blazor_Diagram_NodeBase_ID) is the entity ID that relationships refer to.
 
 ### Field properties
 
@@ -42,11 +36,11 @@ An entity is built from three parts: the header, the fields, and the node that h
 | `ID` | The field identifier. It must be unique within the entity. If it is empty, the component generates one when the field is added or loaded. |
 | `Name` | The field name. It is shown as plain text. |
 | `DataType` | The data type, such as `INT`. It is shown as plain text and is not checked. |
-| `IsPrimaryKey` | When `true`, the key cell shows `PK`. |
-| `IsForeignKey` | When `true`, the key cell shows `FK`. This flag is descriptive. It does not create a relationship. |
-| `Constraints` | An `ERFieldConstraints` value. `NotNull` shows `NN`, and `Unique` shows `UQ`. Combine them with `|`. The default is `None`. |
-| `Height` | The height of the row in pixels. The default is `25`. A value that is zero, negative, or not a finite number is drawn as `25`. |
-| `Style` | A `ShapeStyle` for the row. Its `Fill` sets the row background color. |
+| `IsPrimaryKey` | When **true**, the key cell shows `PK`. |
+| `IsForeignKey` | When **true**, the key cell shows `FK`. |
+| `Constraints` | An `ERFieldConstraints` value. `NotNull` shows `NN`, and `Unique` shows `UQ`. The default is `None`. |
+| `Height` | The height of the row in pixels. The default is **25**. A value that is zero, negative, or not a finite number is drawn as `25`. |
+| `Style` | A `ShapeStyle` for the row. |
 | `TextStyle` | A `TextStyle` for the text of the row, such as its color, font size, or bold setting. |
 
 ### Create an entity in code
@@ -108,9 +102,8 @@ The following example creates a `Customer` entity with three fields. The `Custom
 
 ### Entity layout
 
-- The entity height is calculated from the header height and the height of all field rows. The header is 30 px by default. Any value set on `Node.Height` is ignored.
-- The entity width is calculated from the content. `Node.Width` sets the minimum width. The entity is never narrower than its content, and it is never wider than `Node.MaxWidth`, when that is set.
-- Entity nodes cannot be rotated.
+- The entity height is calculated from the header height and the height of all field rows. The header is **30 px** by default. Any value set on `Node.Height` is ignored.
+- The entity width is calculated from the content. ny value set on `Node.Width` is ignored.
 - Entity nodes can be resized only from their left and right edges. Vertical resizing is not supported.
 
 ### Key and constraint indicators
@@ -134,52 +127,35 @@ Change the fields with the collection methods of `DiagramObjectCollection<ERFiel
 - `Remove` and `RemoveAt` delete a field.
 - `Move` changes the position of a field.
 
-The diagram measures and redraws the entity after each change. The relationships of the entity stay attached. Each change adds one undo step. The `CollectionChanging` and `CollectionChanged` events report each change. The next section explains them.
+The diagram measures and redraws the entity after each change. The relationships of the entity stay attached.
 
 ## Collection change events
 
-The `CollectionChanging` and `CollectionChanged` events of `SfDiagramComponent` report changes to the fields of an entity. For these changes, `args.Element` is the entity node. Test `args.Element` for a `Node` with an `ERShape` to confirm that the change came from an entity. The events do not report the field edits made in place, such as renaming a field.
+The [CollectionChanging](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.SfDiagramComponent.html#Syncfusion_Blazor_Diagram_SfDiagramComponent_CollectionChanging) event occurs before an item is added to or removed from a `ERShape` node collection. Use this event to validate or customize the item before the change is applied. Set `args.Cancel` to **true** to cancel the change.
 
-- [CollectionChanging](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.SfDiagramComponent.html#Syncfusion_Blazor_Diagram_SfDiagramComponent_CollectionChanging) runs before the change is kept. The field is already in the `Fields` collection when the event runs, so for an `Add` the new field is the last item. Set `args.Cancel` to `true` to undo the change.
-- [CollectionChanged](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.SfDiagramComponent.html#Syncfusion_Blazor_Diagram_SfDiagramComponent_CollectionChanged) runs after the entity has been redrawn. Use it to read the final state.
-
-The `Action` property of the arguments tells you the kind of change:
-
-| Action | When it is raised |
-|---|---|
-| `CollectionChangedAction.Add` | A field was added or inserted. |
-| `CollectionChangedAction.Remove` | A field was removed. |
-| `CollectionChangedAction.Move` | A field was moved to another position. |
-
-A bulk change to the collection, such as a `Reset`, redraws the entity but raises neither event and adds no undo step.
-
-### Cancel a change
-
-Setting `args.Cancel` to `true` in `CollectionChanging` stops the change. The component puts the field back where it was. The entity is not redrawn for the cancelled change, no undo step is recorded, and `CollectionChanged` is not raised. The following handler allows at most six fields in any entity:
+The [CollectionChanged](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.SfDiagramComponent.html#Syncfusion_Blazor_Diagram_SfDiagramComponent_CollectionChanged) event occurs after the collection has been updated.
 
 ```csharp
 private void OnChanging(CollectionChangingEventArgs args)
 {
-    if (args.Element is Node { Shape: ERShape shape } && args.Action == CollectionChangedAction.Add && shape.Fields.Count > 6)
+    if (args.Element is Node { Shape: ERShape shape })
     {
-        args.Cancel = true;
+        shape.Fields[shape.Fields.Count - 1].TextStyle = new TextStyle() { Color = "red", Bold = true };
+    }
+}
+
+private void OnCollectionChanged(CollectionChangedEventArgs args)
+{
+    if (args.Element is Node { Shape: ERShape shape})
+    {
+        Console.WriteLine($"Collection action: {args.Action}, Field count: {shape.Fields.Count}");
     }
 }
 ```
 
-Undo and redo do not raise `CollectionChanging`, so a handler cannot cancel them. Undo and redo do raise `CollectionChanged`.
-
-### Example: highlight the latest field in CollectionChanging
-
-The following handler checks whether `args.Element` is a `Node` with an `ERShape`. If it is, the handler sets the `TextStyle` of the latest field to red and bold. The latest field is the last item of `Fields`. For an `Add`, this is the new field.
-
-### Example: log the change in CollectionChanged
-
-The `CollectionChanged` handler runs after the entity is redrawn. It writes the action and the new field count to a log. Use it to update other parts of your page.
-
 ### Complete sample
 
-The sample below wires both events to `SfDiagramComponent`. It adds, removes, and moves fields. The `Undo` button reverts the last change. Watch the log: `CollectionChanging` runs before each change, and `CollectionChanged` runs after it. Undo raises only `CollectionChanged`.
+The sample below wires both events to [SfDiagramComponent](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.SfDiagramComponent.html). It adds, removes, and moves fields. Watch the log: `CollectionChanging` runs before each change, and `CollectionChanged` runs after it.
 
 ```cshtml
 @using Syncfusion.Blazor.Diagram
@@ -187,7 +163,6 @@ The sample below wires both events to `SfDiagramComponent`. It adds, removes, an
 <button class="e-btn" @onclick="AddField">Add field</button>
 <button class="e-btn" @onclick="RemoveLastField">Remove last field</button>
 <button class="e-btn" @onclick="MoveLastFieldToTop">Move last field to top</button>
-<button class="e-btn" @onclick="Undo">Undo</button>
 <p>Last event: @log</p>
 
 <SfDiagramComponent @ref="diagram" Height="560px" Width="100%" Nodes="@nodes"
@@ -237,8 +212,6 @@ The sample below wires both events to `SfDiagramComponent`. It adds, removes, an
         if (CustomerShape is { Fields.Count: > 1 } shape) shape.Fields.Move(shape.Fields.Count - 1, 0);
     }
 
-    private void Undo() => diagram?.Undo();
-
     private void OnChanging(CollectionChangingEventArgs args)
     {
         if (args.Element is Node { Shape: ERShape shape } && shape.Fields.Count > 0)
@@ -265,11 +238,9 @@ Users can edit the text of an entity in place. Double-click a cell to open an ed
 
 - The header (entity name).
 - The key, name, data type, and constraints cells of each field.
-- The empty cell of an entity without fields. Entering text there adds the first field.
+- The empty cell of an entity.
 
-Press Enter, or move the focus out of the editor, to save the text. Press Escape to cancel. Each saved edit is one undo step.
-
-Typing text in the key or constraints cell that is not a flag, such as `PK`, `NN`, or `UQ`, stores that text as the cell label. Typing `PK`, `FK`, `NN`, or `UQ` sets the matching property instead.
+Press Enter, or move the focus out of the editor, to save the text. Press Escape to cancel.
 
 To change a field in code, set its properties. The entity is redrawn and one undo step is recorded:
 
@@ -287,29 +258,33 @@ field.IsForeignKey = true;
 
 ## Reorder fields
 
-Users can change the order of fields with the mouse or the keyboard.
+Users can change the order of fields by dragging a field row or by using the `Move` method.
 
 ### Drag a field row
 
 1. Select the field row.
 2. Press a field row and move the pointer.
 3. A line shows where the row will be dropped.
+4. Release the pointer to move the field there.
 
-Release the pointer to move the field there.
+### Reorder fields programmatically
 
-### Reorder with the keyboard
+Use the `Move` method to move a field from its current index to a new index.
 
-1. Select the entity.
-2. Press Alt+Down or Alt+Up to move the focus to a field row. Press Alt+Home or Alt+End to move to the first or last row.
-3. Press Space to pick up the focused row.
-4. Press Down or Up to choose the drop position.
-5. Press Enter or Space to drop the row, or press Escape to cancel.
+The following example moves the last field of the CustomerShape entity to the first position:
 
-A dropped row is one `Move` change, so it raises `CollectionChanging` and `CollectionChanged` and adds one undo step.
-
+```csharp
+private void MoveLastFieldToTop()
+{
+    if (diagram.Nodes[0] is Node { Shape: ERShape shape })
+    {
+        shape.Fields.Move(shape.Fields.Count - 1, 0);
+    }
+}
+```
 ## Create relationships
 
-A relationship is a `Connector` with an `ERConnectorShape`. Set `SourceID` and `TargetID` to the IDs of the two entities. Set the kind and the multiplicity at each end on the shape.
+A relationship is a [Connector](https://help.syncfusion.com/diagram-sdk/blazor/connectors/connectors) with an `ERConnectorShape`. Set `SourceID` and `TargetID` to the IDs of the two entities. Set the `RelationshipType` and the `Multiplicity` at each end on the shape.
 
 | Property | Description |
 |---|---|
@@ -318,14 +293,14 @@ A relationship is a `Connector` with an `ERConnectorShape`. Set `SourceID` and `
 
 Each end is an `ERMultiplicityType`. The symbols use Crow's Foot notation. The two ends are independent, so any value can be used with any other value. The default type is `ERMultiplicityType.One`.
 
-| Type | Meaning | Example |
-|---|---|---|
-| `One` | A single participation marker | A customer has one primary account |
-| `OneAndOnlyOne` | Mandatory, exactly one | A user has exactly one profile |
-| `Many` | Multiple instances | A customer has many orders |
-| `ZeroOrOne` | Optional, at most one | An employee has zero or one badge |
-| `OneOrMany` | Mandatory, one or more | A department has one or more employees |
-| `ZeroOrMany` | Optional, any number | A customer has zero or more wish-list items |
+| Type | Meaning | Example | Images |
+|---|---|---|---|
+| `One` | A single participation marker | A customer has one primary account | ![one](/images/one.webp) |
+| `OneAndOnlyOne` | Mandatory, exactly one | A user has exactly one profile | ![OneAndOnlyOne](/images/one-and-only-one.webp) |
+| `Many` | Multiple instances | A customer has many orders | ![Many](/images/Many.webp) |
+| `ZeroOrOne` | Optional, at most one | An employee has zero or one badge | ![ZeroOrOne](/images/zero-or-one.webp) |
+| `OneOrMany` | Mandatory, one or more | A department has one or more employees | ![OneOrMany](/images/one-or-many.webp) |
+| `ZeroOrMany` | Optional, any number | A customer has zero or more wish-list items | ![ZeroOrMany](/images/zero-or-many.webp) |
 
 An `ERConnectorShape` replaces the source and target decorators of the connector. Set `Connector.Type` to choose the route, such as `ConnectorSegmentType.Orthogonal`.
 
@@ -363,7 +338,7 @@ The following example connects `Customer` and `Order`. A customer has zero or mo
         {
             ID = "Order",
             OffsetX = 600,
-            OffsetY = 200,
+            OffsetY = 350,
             Width = 240,
             Shape = new ERShape()
             {
@@ -404,12 +379,6 @@ relation.RelationshipType = ERRelationshipType.Identifying;
 relation.Multiplicity.Target = ERMultiplicityType.OneOrMany;
 ```
 
-Relationships follow the rules of other connectors. They stay attached when an entity moves, is resized, or is laid out.
-
-## Save and load an ER diagram
-
-The entity header, all fields with their keys and constraints, and the relationships with their kinds and multiplicities are part of the saved model. Load the model again to get the same entities and relationships. For the saving and loading methods, see [Serialization](./serialization.md).
-
 ## Add entities from a symbol palette
 
 A symbol palette can hold entity and relationship symbols. Drag a symbol onto the diagram to create a copy. The copy gets a new ID and its own fields. Changing the copy does not change the symbol in the palette. See the [symbol palette](./symbol-palette/symbol-palette.md) documentation for how to set up a palette.
@@ -422,4 +391,3 @@ A symbol palette can hold entity and relationship symbols. Drag a symbol onto th
 - An entity cannot be rotated.
 - An entity height cannot be set. The height comes from the header and the field rows.
 - An entity can be resized only from its left and right edges.
-- The collection events report field changes of an entity only.
