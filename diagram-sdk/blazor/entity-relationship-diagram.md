@@ -9,23 +9,24 @@ documentation: ug
 
 # Entity Relationship Diagram in Blazor Diagram Component
 
-An entity relationship (ER) diagram shows the tables of a database, their columns, and how the tables relate to each other. The [SfDiagramComponent](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.SfDiagramComponent.html) in the Syncfusion<sup style="font-size:70%">&reg;</sup> Blazor suite draws ER diagrams with Crow's Foot notation. The component draws the model it receives. It does not check that the model is a correct database design.
+An Entity Relationship (ER) diagram is a visual representation of a database structure. It displays entities (such as tables), their attributes (such as columns), and the relationships between those entities. The [SfDiagramComponent](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.SfDiagramComponent.html) in the Syncfusion<sup style="font-size:70%">&reg;</sup> Blazor suite draws ER diagrams.
 
 ER support covers drawing, editing, selecting and reordering entities, fields and relationships. The component does not generate SQL or database schemas, read a database, or connect to one. The `DataType` of a field is plain text, such as `INT` or `VARCHAR(100)`, and no database checks it.
 
-## ER Elements
+## ER diagram elements
 
-An ER diagram uses two kinds of elements.
+An ER diagram is built using the following main elements:
 
-- **Entity**: a table. An entity is a `Node` whose `Shape` is an [ErShape](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.ErShape.html). It has a header with the entity name and one row for each field.
-- **Relationship**: a link between two entities. A relationship is a `Connector` whose `Shape` is an [ErConnectorShape](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.ErConnectorShape.html). It has a source entity, a target entity, a kind, and a multiplicity at each end.
+* **Entities** - Represent database tables or objects, such as Customer, Order, or Product.
+* **Fields** - Represent columns or attributes inside an entity, such as CustomerID, Name, or Email.
+* **Relationships** - Represent how one entity is associated with another entity.
 
 ## Create an Entity
 
 An entity is built from three parts: the header, the fields, and the node that holds them.
 
-- The [ErHeader](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.ErHeader.html) holds the entity name. Set the name with `Header.Annotation.Content`. Use `Header.Height` (default `30`) to change the header height, and `Header.Style` to change its style.
-- Each [ErField](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.ErField.html) is one row. Fields are kept in the `Fields` collection, in display order.
+- The `ErHeader` holds the entity name. Set the name with `Header.Annotation.Content`. Use `Header.Height` (default `30`) to change the header height, and `Header.Style` to change its style.
+- Each `ErField` is one row. Fields are kept in the `Fields` collection, in display order.
 - The `Node` sets the position and width. Its `ID` is the entity ID that relationships refer to.
 
 ### Field Properties
@@ -35,14 +36,12 @@ An entity is built from three parts: the header, the fields, and the node that h
 | `ID` | The field identifier. It must be unique within the entity. If it is empty, the component generates one when the field is added or loaded. |
 | `Name` | The field name. It is shown as plain text. |
 | `DataType` | The data type, such as `INT`. It is shown as plain text and is not checked. |
-| `IsPrimaryKey` | When `true`, the key cell shows `PK`. An entity can have several primary keys (a composite key). |
-| `IsForeignKey` | When `true`, the key cell shows `FK`. This flag is descriptive only. It does not create or require a relationship. |
+| `IsPrimaryKey` | When `true`, the key cell shows `PK`. |
+| `IsForeignKey` | When `true`, the key cell shows `FK`. |
 | `Constraints` | An [ErFieldConstraints](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.ErFieldConstraints.html) value. `NotNull` shows `NN`, and `Unique` shows `UQ`. The default is `None`. |
 | `Height` | The height of the row in pixels. The default is `25`. A value that is zero, negative or not a finite number is drawn as `25`. |
-| `Style` | The row style. Its `Fill` sets the row background. If it is not set, the entity style is used. |
-| `Annotation` | The text style of the row. Only `Annotation.Style` is used. The content is ignored. |
+| `Style` | The row style. Supports standard shape style properties such as fill, stroke color, stroke width, opacity, and other supported diagram style values. |
 
-Use the `Style` property of each field to make a banded look. There is no setting that colors alternate rows for the whole entity.
 
 ### Create an Entity in Code
 
@@ -65,7 +64,6 @@ The following example creates a `Customer` entity with three fields. The `Custom
             ID = "Customer",
             OffsetX = 250,
             OffsetY = 200,
-            Width = 240,
             Shape = new ErShape()
             {
                 Header = new ErHeader()
@@ -104,45 +102,35 @@ The following example creates a `Customer` entity with three fields. The `Custom
 
 ### Entity Layout
 
-- The entity height is the header height plus the height of every field row. The default header height is `30`. Do not set `Node.Height` for an entity. The component computes it, and an explicit height is ignored.
-- The entity width starts from `Node.Width`. It grows when the text needs more room, and it never gets smaller than the minimum content width.
-- The used columns share any extra width in proportion to their content. A column that no field uses takes no width.
-- Long text is cut with an ellipsis (`...`). The full text is still available in the accessibility name.
-- An entity cannot be rotated. It can be resized only from its left and right edges.
-
-### Empty Entity
-
-An entity with no fields still shows one row, so the body is never empty. That row shows the placeholder name `Attribute` and has no data type, key, or constraint. The header of an entity without a name shows `Entity`.
+- The entity height is automatically calculated from the header height and the height of all field rows. The default header height is **30 px**. Any value specified for `Node.Height` is ignored.
+- The entity width is automatically determined based on its content. Any value specified for `Node.Width` is ignored.
+- Entity nodes cannot be rotated.
+- Entity nodes can be resized only from their left and right edges. Vertical resizing is not supported.
 
 ### Key and Constraint Indicators
 
 The key cell and the constraints cell show short text. The table below lists each indicator.
 
-| Field state | Key cell | Constraints cell |
-|---|---|---|
+| Field state | Indicators|
+|---|---|
 | Primary key only | `PK` | |
 | Foreign key only | `FK` | |
 | Primary key and foreign key | `PK, FK` | |
-| Not null | | `NN` |
-| Unique | | `UQ` |
-| Not null and unique | | `NN, UQ` |
-
-The indicators are plain text, not bold. Each column is separated from the next by a vertical line, so the indicators can be read without color.
+| Not null | `NN` |
+| Unique |`UQ` |
+| Not null and unique | `NN, UQ` |
 
 ## Add, Insert, Remove and Move Fields
 
 Change the fields with the normal collection methods of `DiagramObjectCollection<ErField>`:
 
-- `Add` adds a field at the end.
-- `Insert` adds a field at a position.
+- `Add` adds a field.
 - `Remove` and `RemoveAt` delete a field.
 - `Move` changes the position of a field.
 
-The diagram redraws the entity after each change. The relationships of the entity stay attached. You do not need to recreate the diagram.
+The diagram redraws the entity after each change. The relationships of the entity stay attached. 
 
-Each change is reported through the `CollectionChanging` and `CollectionChanged` events of `SfDiagramComponent`. The `Element` of the event arguments is the entity node. The `CollectionChanging` event runs before the change. Set `Cancel` to `true` in that event to stop the change. A cancelled change leaves the fields, the display and the undo history as they were.
-
-Each change is one undo step. Use `Undo` and `Redo` on the component to reverse it.
+Each change is reported through the `CollectionChanging` and `CollectionChanged` events of `SfDiagramComponent`. The `Element` of the event arguments is the entity node. The `CollectionChanging` event runs before the change. Set `Cancel` to `true` in that event to stop the change.
 
 ```cshtml
 @using Syncfusion.Blazor.Diagram
@@ -215,8 +203,6 @@ Each change is one undo step. Use `Undo` and `Redo` on the component to reverse 
 }
 ```
 
-To cancel a change, set `args.Cancel = true` in the `CollectionChanging` handler. The sample above only logs the change. A cancelled change is reverted, and no event or undo step is recorded for it.
-
 ## Edit an Entity
 
 Users can edit the text of an entity in place. Double-click a cell to open an editor over that cell. The editable cells are:
@@ -226,11 +212,6 @@ Users can edit the text of an entity in place. Double-click a cell to open an ed
 - The empty cell of an entity without fields. Entering text there adds the first field.
 
 Press Enter, or move the focus out of the editor, to save the text. Press Escape to cancel. Each saved edit is one undo step.
-
-The key and constraints cells accept these words:
-
-- In the key cell, `PK` and `FK` set the flags. Text that is not `PK` or `FK` is kept as the cell text. It is saved, copied and undone with the field.
-- In the constraints cell, `NN` or `NOT NULL` sets the Not Null constraint, and `UQ` sets the Unique constraint. Other text is kept as the cell text.
 
 To change a field in code, set its properties. The entity is redrawn and one undo step is recorded.
 
@@ -243,31 +224,20 @@ field.IsForeignKey = true;
 
 ## Select Entities and Fields
 
-- Click the header of an entity to select the whole entity.
-- When an entity is selected, click one of its field rows to select that row. The row gets a border. The entity is still the selected object, so commands and events work as before.
-- Selecting an entity or a row changes only the selection display. It does not add, remove, or resize columns, and it does not change the data.
+- Click the entity header to select the entire entity.
+- Click a field row to select that specific field.
 
 ## Reorder Fields
 
-Users can change the order of fields in two ways. Both ways are one undo step.
+Users can change the order of fields.
 
 ### Drag a Field Row
 
-1. Select the entity.
-2. Press a field row and move the pointer more than 4 pixels.
-3. A line shows where the row will be dropped. Release the pointer to move the field there.
+1. Select the field row.
+2. Press a field row and move the pointer.
+3. A line shows where the row will be dropped.
 
-Release the pointer on the same position, outside the rows, or press Escape to cancel the drag. Nothing changes when the drag is cancelled.
-
-### Use the Keyboard
-
-1. Select the entity.
-2. Press Alt+Down, Alt+Up, Home, or End to move the focus between field rows.
-3. Press Space to pick up the focused row.
-4. Press Up or Down to choose the new position.
-5. Press Enter or Space to drop the row. Press Escape to cancel.
-
-A keyboard command that the application registers for the same key takes precedence over the entity shortcuts. The entity shortcuts work only while an entity is selected.
+Release the pointer to move the field there.
 
 ## Create Relationships
 
