@@ -32,7 +32,7 @@ The diagram decides which elements to render from their stored position and size
 
 * **Viewport and buffer:** The diagram renders elements that intersect the viewport plus a buffer around it. The buffer lets elements appear before they scroll into view, which avoids visible pop-in during small pans.
 * **Out-of-view elements:** Elements outside the buffer remain in the model but have no wrapper and no DOM output.
-* **Connectors:** A connector is rendered when any part of its path crosses the viewport, even if both end nodes are off-screen.
+* **Connectors:** A connector is rendered when either its source or target node intersects the viewport, even if the other end node is outside the viewport.
 * **On-demand creation:** Operations that need an element's wrapper, such as export or print, create it temporarily.
 
 ### Groups and containers
@@ -96,41 +96,15 @@ When you use the [Overview](https://blazor.syncfusion.com/documentation/diagram/
 * Rendered elements appear as they do in the diagram.
 * Elements that are not rendered appear as simple outlines drawn from their stored position, size, and path. This keeps the whole diagram visible without creating wrappers.
 
-Outlines approximate the element's position and size. They do not show its fill, text, or other styling. Without virtualization, the Overview works as usual and ignores the outline settings.
-
-### Customize overview outlines
-
-Use `OutlineSettings.OutlineStyle` to change how the outlines look. The style applies only to the Overview. It does not change how the diagram renders elements.
-
-| Property | Description |
-| --- | --- |
-| `OutlineStyle` | A `ShapeStyle` that defines how non-rendered elements are drawn in the Overview. Supported properties are `StrokeColor`, `StrokeWidth`, `Opacity`, `StrokeDashArray`, and `Fill`. |
-
-```cshtml
-<SfDiagramComponent Constraints="DiagramConstraints.Default | DiagramConstraints.Virtualization">
-    <OutlineSettings OutlineStyle="@OutlineStyle"></OutlineSettings>
-</SfDiagramComponent>
-
-@code {
-    private ShapeStyle OutlineStyle = new ShapeStyle
-    {
-        StrokeColor = "#6BA5D7",
-        StrokeWidth = 1,
-        Fill = "transparent"
-    };
-}
-```
+Outlines approximate the element's position and size. They do not show its fill, text, or other styling. Without virtualization, the Overview works as usual.
 
 ## Best practices
 
 * Enable virtualization for diagrams with hundreds or thousands of elements. Small diagrams gain little from it.
 * Combine virtualization with data binding and layouts to reduce initial load time.
-* Use simple outline styles, such as a thin stroke and a transparent fill, so the Overview draws quickly.
-* Expect memory and DOM size to increase as users visit new regions, because wrappers are kept for reuse.
 
 ## Limitations
 
 * Virtualization affects rendering only. It does not remove elements from the model.
 * Wrappers are not released when elements scroll out of view.
-* Elements that are not rendered appear in the Overview only as outlines, styled through `OutlineSettings`.
 * Template content larger than its declared size can be measured late. An element may appear slightly late until the diagram measures it.
