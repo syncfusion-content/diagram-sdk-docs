@@ -18,11 +18,10 @@ The importer and exporter report unsupported or approximated content through res
 
 * Add the React Diagram component to your application. For setup instructions, see [Getting Started](./getting-started).
 * Importing requires the Diagram to be rendered before calling `importFromBpmn`.
-* Inject `BpmnDiagrams` to render BPMN shapes and `ImportAndExportBPMN` to use BPMN import and export.
 
 ## Inject BPMN modules
 
-Add both modules to the React Diagram's `Inject` services:
+Add `BpmnDiagrams` to render BPMN shapes and `ImportAndExportBPMN` to enable BPMN import and export to the React Diagram's `Inject` services:
 
 ```tsx
 import { DiagramComponent, Inject, BpmnDiagrams, ImportAndExportBPMN } from '@syncfusion/ej2-react-diagrams';
@@ -34,7 +33,7 @@ import { DiagramComponent, Inject, BpmnDiagrams, ImportAndExportBPMN } from '@sy
 
 ## Import a BPMN file
 
-The [`importFromBpmn`](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#importfrombpmn) method accepts BPMN XML as a string or `Blob`; a browser `File` object can be passed directly. It replaces the current Diagram content. Call it on the rendered Diagram component instance:
+The [`importFromBpmn`](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#importfrombpmn) method accepts BPMN XML as a string or `Blob`; a browser `File` object can be passed directly. It replaces the current Diagram content.
 
 ```tsx
 const result = await diagramInstance.importFromBpmn(file);
@@ -91,7 +90,7 @@ if (result.xml) {
 
 ## Complete runnable example
 
-The sample provides JavaScript and TypeScript React implementations. Both load sample BPMN when mounted, accept a BPMN file, and export the current Diagram.
+The following React examples provide JavaScript (JSX) and TypeScript (TSX) implementations. Both load sample BPMN when mounted, accept a BPMN file, and export the current Diagram.
 
 {% tabs %}
 {% highlight js tabtitle="index.jsx" %}
@@ -114,8 +113,8 @@ The sample provides JavaScript and TypeScript React implementations. Both load s
 | [`Diagram.exportToBpmn(options)`](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#exporttobpmn) | Exports the current Diagram as BPMN XML and returns a `Promise<BpmnExportResult>`. |
 | `BpmnExportOptions` | `mode` selects download or data output; `fileName` sets the downloaded file name. |
 | `BpmnExportResult` | Reports the export `status`, generated `xml`, `diagnostics`, and optional `downloadFailed` flag. |
-| [`diagramImporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramimporting) | Reports import lifecycle status and format. The `started` event can be cancelled before the import is committed. |
-| [`diagramExporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramexporting) | Reports export lifecycle status and format. The `started` event can be cancelled before the export proceeds. |
+| [`diagramImporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramimporting) | Reports import lifecycle status and format. To cancel an import before it is committed, set `args.cancel = true` in the event handler when `args.status` is `started`. |
+| [`diagramExporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramexporting) | Reports export lifecycle status and format. To cancel an export before it proceeds, set `args.cancel = true` in the event handler when `args.status` is `started`. |
 
 ## Notes and limitations
 

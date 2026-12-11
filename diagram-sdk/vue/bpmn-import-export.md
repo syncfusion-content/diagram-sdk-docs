@@ -18,11 +18,10 @@ The importer and exporter report unsupported or approximated content through res
 
 * Add the Vue Diagram component to your application. For setup instructions, see [Getting Started](./getting-started).
 * Importing requires the Diagram to be rendered before calling `importFromBpmn`.
-* Provide `BpmnDiagrams` and `ImportAndExportBPMN` to the Diagram component.
 
 ## Inject BPMN modules
 
-Provide both modules to the Diagram component. The following example uses Vue's Composition API:
+Provide `BpmnDiagrams` to render BPMN shapes and `ImportAndExportBPMN` to enable BPMN import and export through the Diagram component. The following example uses Vue's Composition API:
 
 ```vue
 <script setup>
@@ -45,7 +44,9 @@ provide: {
 
 The [`importFromBpmn`](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#importfrombpmn) method accepts BPMN XML as a string or `Blob`; a browser `File` object can be passed directly. It replaces the current Diagram content.
 
-For the Options API, access the Diagram instance through the wrapper's `ej2Instances` property:
+Pass the selected BPMN file to `importFromBpmn`:
+
+**Options API**
 
 ```javascript
 const file = event.target.files[0];
@@ -55,7 +56,7 @@ if (file) {
 }
 ```
 
-For the Composition API, use the Diagram component ref:
+**Composition API**
 
 ```javascript
 const result = await diagramObj.value.ej2Instances.importFromBpmn(file);
@@ -111,7 +112,7 @@ if (result.xml) {
 
 ## Complete runnable example
 
-The sample provides Options API and Composition API implementations. Both load sample BPMN when mounted, accept a BPMN file, and export the current Diagram.
+The following Vue examples provide Options API and Composition API implementations. Both load sample BPMN when mounted, accept a BPMN file, and export the current Diagram.
 
 {% tabs %}
 {% highlight html tabtitle="Options API (app.vue)" %}
@@ -134,8 +135,8 @@ The sample provides Options API and Composition API implementations. Both load s
 | [`Diagram.exportToBpmn(options)`](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#exporttobpmn) | Exports the current Diagram as BPMN XML and returns a `Promise<BpmnExportResult>`. |
 | `BpmnExportOptions` | `mode` selects download or data output; `fileName` sets the downloaded file name. |
 | `BpmnExportResult` | Reports the export `status`, generated `xml`, `diagnostics`, and optional `downloadFailed` flag. |
-| [`diagramImporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramimporting) | Reports import lifecycle status and format. The `started` event can be cancelled before the import is committed. |
-| [`diagramExporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramexporting) | Reports export lifecycle status and format. The `started` event can be cancelled before the export proceeds. |
+| [`diagramImporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramimporting) | Reports import lifecycle status and format. To cancel an import before it is committed, set `args.cancel = true` in the event handler when `args.status` is `started`. |
+| [`diagramExporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramexporting) | Reports export lifecycle status and format. To cancel an export before it proceeds, set `args.cancel = true` in the event handler when `args.status` is `started`. |
 
 ## Notes and limitations
 
