@@ -18,11 +18,10 @@ The importer and exporter report unsupported or approximated content through res
 
 * Add the JavaScript Diagram component to your application. For setup instructions, see [Getting Started](./getting-started).
 * Importing requires the Diagram to be rendered before calling `importFromBpmn`.
-* Inject the `BpmnDiagrams` module to render BPMN shapes and the `ImportAndExportBPMN` module to use BPMN import and export.
 
 ## Inject BPMN modules
 
-Import the required modules from `@syncfusion/ej2-diagrams` and inject them before creating the Diagram.
+Import and inject `BpmnDiagrams` to render BPMN shapes and `ImportAndExportBPMN` to enable BPMN import and export before creating the Diagram.
 
 ```javascript
 import { Diagram, BpmnDiagrams, ImportAndExportBPMN } from '@syncfusion/ej2-diagrams';
@@ -134,7 +133,7 @@ if (result.xml) {
 
 ## Complete runnable example
 
-The following example provides a file input for importing BPMN XML and a button for exporting the current diagram. It assumes the JavaScript Diagram package is installed in an application that supports ES module imports. For application setup, see [Getting Started](./getting-started).
+The following JavaScript example provides a file input for importing BPMN XML and a button for exporting the current diagram. It assumes the JavaScript Diagram package is installed in an application that supports ES module imports. For application setup, see [Getting Started](./getting-started).
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -157,8 +156,8 @@ The following example provides a file input for importing BPMN XML and a button 
 | [`Diagram.exportToBpmn(options)`](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#exporttobpmn) | Exports the current Diagram as BPMN XML and returns a `Promise<BpmnExportResult>`. |
 | `BpmnExportOptions` | `mode` selects download or data output; `fileName` sets the downloaded file name. |
 | `BpmnExportResult` | Reports the export `status`, generated `xml`, `diagnostics`, and optional `downloadFailed` flag. |
-| [`diagramImporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramimporting) | Reports import lifecycle status and format. The `started` event can be cancelled before the import is committed. |
-| [`diagramExporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramexporting) | Reports export lifecycle status and format. The `started` event can be cancelled before the export proceeds. |
+| [`diagramImporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramimporting) | Reports import lifecycle status and format. To cancel an import before it is committed, set `args.cancel = true` in the event handler when `args.status` is `started`. |
+| [`diagramExporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramexporting) | Reports export lifecycle status and format. To cancel an export before it proceeds, set `args.cancel = true` in the event handler when `args.status` is `started`. |
 
 ## Notes and limitations
 
