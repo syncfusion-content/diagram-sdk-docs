@@ -4,7 +4,6 @@ title: Import and Export BPMN 2.0 in TypeScript Diagram | Syncfusion®
 description: Learn how to import BPMN 2.0 XML files into the Syncfusion® TypeScript Diagram and export diagrams as BPMN XML.
 platform: diagram-sdk
 control: BPMN Import and Export
-publishingplatform: diagram-sdk
 documentation: ug
 domainurl: https://help.syncfusion.com/diagram-sdk
 ---
