@@ -18,11 +18,10 @@ The importer and exporter report unsupported or approximated content through res
 
 * Add the Angular Diagram component to your application. For setup instructions, see [Getting Started](./getting-started).
 * Importing requires the Diagram to be rendered before calling `importFromBpmn`.
-* Provide `BpmnDiagramsService` to render BPMN shapes and inject `ImportAndExportBPMN` to use BPMN import and export.
 
 ## Inject BPMN modules
 
-Provide the BPMN shape service and inject the import/export module before creating the Diagram.
+Provide `BpmnDiagramsService` to enable BPMN shape support in the Angular Diagram component, and inject `ImportAndExportBPMN` to enable BPMN XML import and export. Configure both before using the Diagram:
 
 ```typescript
 import { Diagram, BpmnDiagramsService, ImportAndExportBPMN } from '@syncfusion/ej2-angular-diagrams';
@@ -37,7 +36,7 @@ export class AppComponent { }
 
 ## Import a BPMN file
 
-The [`importFromBpmn`](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#importfrombpmn) method accepts BPMN XML as a string or `Blob`; a browser `File` object can be passed directly. It replaces the current Diagram content. Obtain the rendered Diagram through `ViewChild` and pass the selected file:
+The [`importFromBpmn`](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#importfrombpmn) method accepts BPMN XML as a string or `Blob`; a browser `File` object can be passed directly. It replaces the current Diagram content.
 
 ```typescript
 @ViewChild('diagram')
@@ -105,7 +104,7 @@ if (result.xml) {
 
 ## Complete runnable example
 
-This standalone Angular example shows a BPMN file picker, imports a sample BPMN document, and exports the current Diagram.
+The following Angular example shows a BPMN file picker, imports a sample BPMN document, and exports the current Diagram.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -128,8 +127,8 @@ This standalone Angular example shows a BPMN file picker, imports a sample BPMN 
 | [`Diagram.exportToBpmn(options)`](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#exporttobpmn) | Exports the current Diagram as BPMN XML and returns a `Promise<BpmnExportResult>`. |
 | `BpmnExportOptions` | `mode` selects download or data output; `fileName` sets the downloaded file name. |
 | `BpmnExportResult` | Reports the export `status`, generated `xml`, `diagnostics`, and optional `downloadFailed` flag. |
-| [`diagramImporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramimporting) | Reports import lifecycle status and format. The `started` event can be cancelled before the import is committed. |
-| [`diagramExporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramexporting) | Reports export lifecycle status and format. The `started` event can be cancelled before the export proceeds. |
+| [`diagramImporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramimporting) | Reports import lifecycle status and format. To cancel an import before it is committed, set `args.cancel = true` in the event handler when `args.status` is `started`. |
+| [`diagramExporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramexporting) | Reports export lifecycle status and format. To cancel an export before it proceeds, set `args.cancel = true` in the event handler when `args.status` is `started`. |
 
 ## Notes and limitations
 
