@@ -15,50 +15,47 @@ Virtualization is disabled by default. Enable it for diagrams containing a large
 
 ## Enable virtualization
 
-Add `DiagramConstraints.Virtualization` to the [Constraints](https://blazor.syncfusion.com/documentation/diagram/constraints) property. Since virtualization is not included in `DiagramConstraints.Default`, combine it with Default to preserve the default diagram behavior.
+To enable virtualization, add `DiagramConstraints.Virtualization` to the [Constraints](https://blazor.syncfusion.com/documentation/diagram/constraints) property. Since virtualization is not included in `DiagramConstraints.Default`, combine it with Default to preserve the default diagram behavior.
 
-```cshtml
-<SfDiagramComponent Width="100%"
-                    Height="600px"
-                    Constraints="DiagramConstraints.Default | DiagramConstraints.Virtualization">
-</SfDiagramComponent>
-```
+Virtualization can also be enabled or disabled dynamically at runtime by adding or removing the `DiagramConstraints.Virtualization` flag from the existing constraints.
 
-Remove the Virtualization flag to disable virtualization and restore normal rendering. Virtualization affects only element rendering and does not change diagram behavior or functionality.
-
-The diagram decides which elements to render from their stored position and size, not from rendered output. Only elements that need to be shown get a wrapper, which is the internal object the diagram uses to render an element.
-
-* **Viewport and buffer:** The diagram renders elements that intersect the viewport plus a buffer around it. The buffer lets elements appear before they scroll into view, which avoids visible pop-in during small pans.
-* **Out-of-view elements:** Elements outside the buffer remain in the model but have no wrapper and no DOM output.
-* **Connectors:** A connector is rendered when either its source or target node intersects the viewport, even if the other end node is outside the viewport.
-* **On-demand creation:** Operations that need an element's wrapper, such as export or print, create it temporarily.
-
-### Groups and containers
-
-Groups, nested groups, swimlanes, and container nodes are treated as a single unit during virtualization.
-
-* When a container is visible, all of its child elements are rendered, even if some children extend beyond the viewport.
-* When a container is outside the viewport, neither the container nor its child elements are rendered.
-
-### Large diagrams
-
-Virtualization helps improve performance in large diagrams by rendering only the elements within the viewport and a small buffer region. This reduces the number of elements rendered at a given time, enabling smoother navigation and faster initial loading.
-
-The following example creates 5,000 nodes. Even though all nodes are part of the diagram model, only the nodes near the viewport are rendered.
+The following example creates 5,000 nodes and provides buttons to enable or disable virtualization at runtime. Although all nodes are part of the diagram model, only the nodes near the viewport are rendered when virtualization is enabled.
 
 ```cshtml
 @using Syncfusion.Blazor.Diagram
+@using Syncfusion.Blazor.Buttons
 @using System.Collections.ObjectModel
 
-<SfDiagramComponent Width="100%"
+<SfButton @onclick="EnableVirtualization">Enable Virtualization</SfButton>
+<SfButton @onclick="DisableVirtualization">Disable Virtualization</SfButton>
+
+<SfDiagramComponent @ref="Diagram"
+                    Width="100%"
                     Height="600px"
                     Nodes="@Nodes"
-                    Constraints="DiagramConstraints.Default | DiagramConstraints.Virtualization">
+                    Constraints="@Constraints">
 </SfDiagramComponent>
 
 @code {
+    /// <summary>
+    /// Represents the diagram instance.
+    /// </summary>
+    private SfDiagramComponent Diagram;
+
+    /// <summary>
+    /// Defines the diagram constraints. Virtualization is enabled by default.
+    /// </summary>
+    private DiagramConstraints Constraints =
+        DiagramConstraints.Default | DiagramConstraints.Virtualization;
+
+    /// <summary>
+    /// Collection of nodes displayed in the diagram.
+    /// </summary>
     public ObservableCollection<Node> Nodes { get; set; } = new();
 
+    /// <summary>
+    /// Initializes the diagram with 5,000 nodes.
+    /// </summary>
     protected override void OnInitialized()
     {
         for (int i = 0; i < 5000; i++)
@@ -73,19 +70,26 @@ The following example creates 5,000 nodes. Even though all nodes are part of the
             });
         }
     }
+
+    /// <summary>
+    /// Enables virtualization by adding the Virtualization constraint.
+    /// </summary>
+    private void EnableVirtualization()
+    {
+        Constraints |= DiagramConstraints.Virtualization;
+    }
+
+    /// <summary>
+    /// Disables virtualization by removing the Virtualization constraint.
+    /// </summary>
+    private void DisableVirtualization()
+    {
+        Constraints &= ~DiagramConstraints.Virtualization;
+    }
 }
 ```
 
 ![Virtualization diagram interactions](images/Virtualization/Virtualization.webp)
-
-## Work with virtualized elements
-
-Virtualization affects only rendering. All diagram operations continue to work on the complete diagram model, including elements that are not currently rendered.
-
-* **Diagram operations:** Selection, movement, alignment, layout execution, and routing work for all elements.
-* **Export and print:** All diagram elements are included in the generated output.
-* **Save and load:** The complete diagram model is saved and restored. After loading, only elements within the viewport and buffer are rendered.
-* **Templates:** Template state is preserved when elements move in and out of the viewport.
 
 ## Virtualization in the Overview
 
