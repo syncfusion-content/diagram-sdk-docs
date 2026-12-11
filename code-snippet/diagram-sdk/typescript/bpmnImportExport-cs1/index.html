@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>BPMN Import and Export</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Import and export BPMN files in TypeScript Diagram" />
+    <meta name="author" content="Syncfusion" />
+    <link href="index.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.19.38/system.js"></script>
+    <link href="https://unpkg.com/@syncfusion/ej2-tailwind3-theme@35.1.43/styles/diagram/index.css" rel="stylesheet" />
+    <script src="systemjs.config.js"></script>
+</head>
+<body>
+    <div id="loader">Loading...</div>
+    <div id="container">
+        <div class="toolbar">
+            <button id="loadSample" type="button">Import sample BPMN</button>
+            <label for="bpmnFile">Import a BPMN file:</label>
+            <input id="bpmnFile" type="file" accept=".bpmn,.xml,application/xml,text/xml" />
+            <button id="exportBpmn" type="button">Export and download BPMN</button>
+        </div>
+        <p id="status" role="status"></p>
+        <div id="element"></div>
+        <label for="exportedXml">Exported BPMN XML</label>
+        <textarea id="exportedXml" rows="12" readonly></textarea>
+    </div>
+</body>
+</html>

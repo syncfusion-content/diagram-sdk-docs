@@ -1,0 +1,135 @@
+---
+layout: post
+title: Import and Export BPMN 2.0 in TypeScript Diagram | Syncfusion®
+description: Learn how to import BPMN 2.0 XML files into the Syncfusion® TypeScript Diagram and export diagrams as BPMN XML.
+platform: diagram-sdk
+control: BPMN Import and Export
+documentation: ug
+domainurl: https://help.syncfusion.com/diagram-sdk
+---
+
+# Import and Export BPMN 2.0 in TypeScript Diagram
+
+The TypeScript Diagram control supports importing BPMN 2.0 XML documents and exporting a diagram as BPMN 2.0 XML. Import converts supported BPMN elements into editable Diagram objects. Export converts the current Diagram model into a BPMN XML document.
+
+The importer and exporter report unsupported or approximated content through result diagnostics. Review these diagnostics when exchanging diagrams with other BPMN tools.
+
+## Prerequisites
+
+* Add the TypeScript Diagram component to your application. For setup instructions, see [Getting Started](./getting-started).
+* Importing requires the Diagram to be rendered before calling `importFromBpmn`.
+* Inject `BpmnDiagrams` to render BPMN shapes and `ImportAndExportBPMN` to use BPMN import and export.
+
+## Inject BPMN modules
+
+Import and inject both modules before creating the Diagram.
+
+```typescript
+import { Diagram, BpmnDiagrams, ImportAndExportBPMN } from '@syncfusion/ej2-diagrams';
+
+Diagram.Inject(BpmnDiagrams, ImportAndExportBPMN);
+```
+
+## Import a BPMN file
+
+The [`importFromBpmn`](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#importfrombpmn) method accepts BPMN XML as a string or `Blob`; a browser `File` object can be passed directly. It replaces the current Diagram content.
+
+```typescript
+const fileInput = document.getElementById('bpmnFile') as HTMLInputElement;
+fileInput.addEventListener('change', async (event: Event) => {
+    const file = (event.target as HTMLInputElement).files?.[0];
+    if (!file) {
+        return;
+    }
+
+    const result = await diagram.importFromBpmn(file);
+    console.log(result.status, result.diagnostics);
+});
+```
+
+The import result status indicates whether the document was fully imported, partially imported, failed, cancelled, or rejected. A `Partial` result means the Diagram imported supported content but reported one or more diagnostics.
+
+### Select a BPMN diagram
+
+A BPMN document can contain more than one `BPMNDiagram`. Use the zero-based `diagramIndex` option to choose which diagram to import. The default is `0`, which selects the first diagram in document order.
+
+```typescript
+const result = await diagram.importFromBpmn(bpmnXml, {
+    diagramIndex: 1
+});
+```
+
+### Preserve unsupported content
+
+The `preserveUnsupportedContent` option defaults to `true`. When enabled, BPMN content that is not represented by a drawn Diagram object is retained in the Diagram's BPMN metadata where supported, so it can be written again during BPMN export. This content is not necessarily rendered or editable as a Diagram object.
+
+```typescript
+const result = await diagram.importFromBpmn(bpmnXml, {
+    preserveUnsupportedContent: false
+});
+```
+
+## Export a BPMN file
+
+The [`exportToBpmn`](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#exporttobpmn) method converts the current Diagram into BPMN 2.0 XML. By default, it downloads `Diagram.bpmn`.
+
+```typescript
+const result = await diagram.exportToBpmn({
+    mode: 'Download',
+    fileName: 'business-process.bpmn'
+});
+
+console.log(result.status, result.xml, result.diagnostics);
+```
+
+Set `mode` to `Data` to return the BPMN XML without downloading a file:
+
+```typescript
+const result = await diagram.exportToBpmn({ mode: 'Data' });
+if (result.xml) {
+    console.log(result.xml);
+}
+```
+
+`BpmnExportResult.status` can be `Success`, `SuccessWithWarnings`, `Cancelled`, `Failed`, or `Rejected`. A download failure is reported through a diagnostic and the `downloadFailed` property; the generated XML can still be available.
+
+## Complete runnable example
+
+This example shows a BPMN file picker, imports a sample BPMN document, and exports the current Diagram.
+
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/diagram-sdk/typescript/bpmnImportExport-cs1/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/diagram-sdk/typescript/bpmnImportExport-cs1/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/diagram-sdk/typescript/bpmnImportExport-cs1" %}
+
+## API reference
+
+| API | Description |
+| -------- | -------- |
+| [`Diagram.importFromBpmn(source, options)`](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#importfrombpmn) | Imports BPMN XML from a string or `Blob` and replaces the current Diagram content. Returns a `Promise<BpmnImportResult>`. |
+| `BpmnImportOptions` | `diagramIndex` selects a BPMN diagram; `preserveUnsupportedContent` controls retention of content not drawn by the Diagram. |
+| `BpmnImportResult` | Reports the import `status`, `diagnostics`, and whether the Diagram was modified by a failed commit. |
+| [`Diagram.exportToBpmn(options)`](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#exporttobpmn) | Exports the current Diagram as BPMN XML and returns a `Promise<BpmnExportResult>`. |
+| `BpmnExportOptions` | `mode` selects download or data output; `fileName` sets the downloaded file name. |
+| `BpmnExportResult` | Reports the export `status`, generated `xml`, `diagnostics`, and optional `downloadFailed` flag. |
+| [`diagramImporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramimporting) | Reports import lifecycle status and format. The `started` event can be cancelled before the import is committed. |
+| [`diagramExporting` event](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#diagramexporting) | Reports export lifecycle status and format. The `started` event can be cancelled before the export proceeds. |
+
+## Notes and limitations
+
+* The importer expects a BPMN 2.0 XML `definitions` root in the BPMN Model namespace and at least one BPMN Diagram Interchange (`BPMNDiagram`). Documents without diagram interchange cannot be imported as a visual diagram.
+* Import requires a rendered Diagram and replaces its existing content. Use `diagramImporting` to cancel an import before the content is committed.
+* Supported BPMN tasks, events, gateways, sequence/message flows, associations, data objects/stores, pools, lanes, groups, and text annotations are mapped to Diagram objects. Other BPMN constructs may be skipped from the visual model or reported as partial/unsupported.
+* Import does not execute BPMN processes. The Diagram displays and edits the supported visual model.
+* A DOCTYPE declaration is rejected. Malformed XML, invalid BPMN roots, missing BPMN DI, invalid diagram indexes, and unsupported elements/attributes/extensions are reported through diagnostics.
+* Export mappings are not lossless for every BPMN construct. Some gateway, event, or condition details are approximated or omitted and reported as warnings. For example, a `None` gateway is exported as an exclusive gateway; multiple/parallel event definitions and condition bodies are not fully represented by the Diagram model.
+* Diagram-only or otherwise unsupported nodes may not be written to BPMN XML. Check export diagnostics before using the output in another BPMN tool.
+* Preserved unsupported content is metadata, not a fully modeled BPMN object. Changes to related Diagram elements may affect whether that content can be re-associated during export.
+
+For detailed BPMN shape modeling, see [BPMN Shapes](./bpmn-shapes/bpmn-shapes). For Diagram JSON serialization, see [Serialization](./serialization). For image and SVG export, see [Exporting](./export).
