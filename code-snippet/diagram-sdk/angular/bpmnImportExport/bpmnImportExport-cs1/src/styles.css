@@ -1,0 +1,23 @@
+@import 'node_modules/@syncfusion/ej2-tailwind3-theme/styles/diagram/index.css';
+
+body {
+    margin: 16px;
+}
+
+.toolbar {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#diagram {
+    display: block;
+}
+
+#exportedXml {
+    box-sizing: border-box;
+    display: block;
+    margin-top: 8px;
+    width: 100%;
+}

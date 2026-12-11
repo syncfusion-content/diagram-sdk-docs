@@ -1,0 +1,25 @@
+#container {
+    padding: 16px;
+}
+
+.toolbar {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#status {
+    min-height: 1.5em;
+}
+
+#element {
+    display: block;
+}
+
+#exportedXml {
+    box-sizing: border-box;
+    display: block;
+    margin-top: 8px;
+    width: 100%;
+}
