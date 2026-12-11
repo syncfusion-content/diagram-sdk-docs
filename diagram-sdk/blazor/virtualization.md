@@ -9,13 +9,13 @@ documentation: ug
 
 # Virtualization in Blazor Diagram
 
-Virtualization improves rendering performance in diagrams with thousands of nodes and connectors. The diagram creates and renders only the elements in the visible area (the viewport) plus a small buffer around it. Elements outside that region stay in the diagram model, so every API, layout, and save operation still works on the full diagram.
+Virtualization improves rendering performance in large diagrams by rendering only the nodes and connectors visible within the current viewport, along with a small buffer region. Elements outside this region remain in the diagram model, allowing all diagram operations, such as API interactions, layouts, and serialization to continue working on the complete diagram.
 
-Virtualization is off by default. Enable it when initial load time, memory use, or scrolling performance suffers because of the number of elements.
+Virtualization is disabled by default. Enable it for diagrams containing a large number of elements when rendering performance, initial load time, memory consumption, or viewport navigation responsiveness become concerns.
 
 ## Enable virtualization
 
-Add `DiagramConstraints.Virtualization` to the [Constraints](https://blazor.syncfusion.com/documentation/diagram/constraints) property. The flag is not part of `DiagramConstraints.Default`, so combine it with `Default` to keep the default behavior.
+Add `DiagramConstraints.Virtualization` to the [Constraints](https://blazor.syncfusion.com/documentation/diagram/constraints) property. Since virtualization is not included in `DiagramConstraints.Default`, combine it with Default to preserve the default diagram behavior.
 
 ```cshtml
 <SfDiagramComponent Width="100%"
@@ -24,9 +24,7 @@ Add `DiagramConstraints.Virtualization` to the [Constraints](https://blazor.sync
 </SfDiagramComponent>
 ```
 
-Remove the flag to return to normal rendering. Enabling or disabling virtualization does not change how the diagram behaves, only how many elements are rendered.
-
-## How virtualization works
+Remove the Virtualization flag to disable virtualization and restore normal rendering. Virtualization affects only element rendering and does not change diagram behavior or functionality.
 
 The diagram decides which elements to render from their stored position and size, not from rendered output. Only elements that need to be shown get a wrapper, which is the internal object the diagram uses to render an element.
 
@@ -37,18 +35,16 @@ The diagram decides which elements to render from their stored position and size
 
 ### Groups and containers
 
-Groups, nested groups, swimlanes, and container nodes are treated as a single unit:
+Groups, nested groups, swimlanes, and container nodes are treated as a single unit during virtualization.
 
-* When a container is visible, the diagram renders all of its children, even children outside the viewport.
-* When a container is not visible, none of its children are rendered.
+* When a container is visible, all of its child elements are rendered, even if some children extend beyond the viewport.
+* When a container is outside the viewport, neither the container nor its child elements are rendered.
 
 ### Large diagrams
 
-The number of wrappers grows with the number of elements shown, not with the size of the model. For example, a 10,000-node diagram with about 50 visible nodes creates wrappers for roughly those 50 nodes plus the buffer.
+Virtualization helps improve performance in large diagrams by rendering only the elements within the viewport and a small buffer region. This reduces the number of elements rendered at a given time, enabling smoother navigation and faster initial loading.
 
-Because wrappers are kept, memory use and DOM size grow as you move to new regions of the diagram. They do not shrink when you scroll away.
-
-The following example adds 5,000 nodes. Only the nodes near the viewport are rendered.
+The following example creates 5,000 nodes. Even though all nodes are part of the diagram model, only the nodes near the viewport are rendered.
 
 ```cshtml
 @using Syncfusion.Blazor.Diagram
@@ -80,14 +76,16 @@ The following example adds 5,000 nodes. Only the nodes near the viewport are ren
 }
 ```
 
+![Virtualization diagram interactions](images/Virtualization/Virtualization.webp)
+
 ## Work with virtualized elements
 
-Virtualized elements behave the same as rendered elements:
+Virtualization affects only rendering. All diagram operations continue to work on the complete diagram model, including elements that are not currently rendered.
 
-* **API calls:** Selecting, moving, aligning, laying out, and routing work on elements that are not rendered.
-* **Export and print:** The diagram temporarily creates wrappers for every element so the output is complete. It then restores virtualization.
-* **Save and load:** Saved data contains only the model. When you load a diagram, only elements in the viewport and buffer are rendered. Position and size data remain available for the rest.
-* **Templates:** State in Razor component templates is preserved when elements scroll out of and back into view.
+* **Diagram operations:** Selection, movement, alignment, layout execution, and routing work for all elements.
+* **Export and print:** All diagram elements are included in the generated output.
+* **Save and load:** The complete diagram model is saved and restored. After loading, only elements within the viewport and buffer are rendered.
+* **Templates:** Template state is preserved when elements move in and out of the viewport.
 
 ## Virtualization in the Overview
 
@@ -98,13 +96,16 @@ When you use the [Overview](https://blazor.syncfusion.com/documentation/diagram/
 
 Outlines approximate the element's position and size. They do not show its fill, text, or other styling. Without virtualization, the Overview works as usual.
 
+![Virtualization with overview panel](images/Virtualization/Virtualization_With_Overview.webp)
+
 ## Best practices
 
-* Enable virtualization for diagrams with hundreds or thousands of elements. Small diagrams gain little from it.
-* Combine virtualization with data binding and layouts to reduce initial load time.
+* Enable virtualization for diagrams containing hundreds or thousands of elements.
+* Combine virtualization with data binding and automatic layouts to improve loading performance.
+* Use appropriate node dimensions when working with templates to ensure accurate rendering.
 
 ## Limitations
 
-* Virtualization affects rendering only. It does not remove elements from the model.
-* Wrappers are not released when elements scroll out of view.
-* Template content larger than its declared size can be measured late. An element may appear slightly late until the diagram measures it.
+* Virtualization affects rendering only and does not remove elements from the diagram model.
+* Rendered elements that move out of the viewport are retained internally for performance.
+* Template content that exceeds its declared size may be measured after rendering, causing a slight delay before the element appears.
