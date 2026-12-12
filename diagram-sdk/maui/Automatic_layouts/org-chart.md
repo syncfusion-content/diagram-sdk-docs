@@ -8,9 +8,9 @@ documentation: ug
 appliesto: UI Component Suite, Diagram SDK
 ---
 
-# Organizational Chart in .NET MAUI Diagram
+# Organizational chart in .NET MAUI Diagram
 
-An organizational chart is a diagram that displays the structure of an organization and relationships. To create an organizational chart, the [`Type`]() of layout should be set as an `OrganizationalChart`.
+An organizational chart displays the structure of an organization and the relationships between employees or teams. To create an organizational chart, set the layout `Type` to `OrganizationalChart`.
 
 ## Prerequisites
 
@@ -18,9 +18,9 @@ Refer to the [Getting started](https://help.syncfusion.com/maui/diagram/getting-
 
 ---
 
-## Organizational chart with DataSource
+## Organizational chart with a data source
 
-The following code example illustrates how to create an organizational chart with DataSource.
+The following example creates an organizational chart with a data source.
 
 {% tabs %}
 {% highlight xaml %}
@@ -114,7 +114,7 @@ public partial class MainPage : ContentPage
 
 ## Organizational chart with nodes and connectors
 
-You can render an org-chart layout without using DataSource. The following code demonstrates how to render an org-chart layout without using data source.
+The following example renders an organizational chart with nodes and connectors instead of a data source.
 
 {% tabs %}
 {% highlight xaml %}
@@ -190,9 +190,9 @@ public partial class MainPage : ContentPage
 
 ![Organizational chart](../images//org-chart.png)
 
-## GetLayout info
+## Get layout information
 
-Organizational chart layout starts parsing from root and iterate through all its child elements. The [`GetLayoutInfo`]() method provides necessary information of a node’s children and the way to arrange (direction, orientation, offsets, etc.) them. The arrangements can be customized by overriding this function as explained.
+The organizational chart layout starts at the root and processes each child element. Use the `GetLayoutInfo` method to customize how child nodes are arranged by direction, orientation, and offset.
 
 Set chart orientations, chart types, and offset to be left between parent and child nodes by overriding the `GetLayoutInfo` method. The `GetLayoutInfo` method is called to configure every subtree of the organizational chart. It takes the following arguments.
 
@@ -225,7 +225,7 @@ The following table illustrates the different chart orientations and chart types
 |Vertical|Right|Arranges the children vertically at the right side of the parent.|![Vertical Right](../images//vright.JPG)|
 |Vertical|Alternate|Arranges the children vertically at both left and right sides of the parent.|![Vertical Alternate](../images//vAlternate.JPG)|
 
-### SubTree horizontal orientation
+### Subtree horizontal orientation
 
 The following example shows how to utilize the `GetLayoutInfo` function to customize the sub tree alignment in horizontal orientation.
 
@@ -308,7 +308,7 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-### SubTree vertical orientation 
+### Subtree vertical orientation
 
 The following code example illustrates how to set the vertical arrangement to the leaf level trees.
 

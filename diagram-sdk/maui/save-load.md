@@ -92,7 +92,7 @@ protected override async void OnAppearing()
 
     if (savedData is not null)
     {
-        await diagram.LoadDiagram(savedData);
+        diagram.LoadDiagram(savedData);
     }
 }
 ```

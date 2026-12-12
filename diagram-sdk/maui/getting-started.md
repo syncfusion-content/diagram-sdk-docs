@@ -8,7 +8,7 @@ documentation: ug
 appliesto: UI Component Suite, Diagram SDK
 ---
 
-# Getting Started with .NET MAUI Diagram
+# Getting started with .NET MAUI Diagram
 
 This guide shows how to add the Syncfusion .NET MAUI Diagram control to an application and create a simple diagram with two connected nodes.
 

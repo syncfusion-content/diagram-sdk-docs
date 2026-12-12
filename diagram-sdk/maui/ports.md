@@ -67,7 +67,7 @@ using Syncfusion.Maui.Diagram;
 
 ---
 
-## Port Position
+## Port position
 
 The `Offset` property defines the position of a port relative to its host node. The position is specified using normalized coordinates, where the values range from `0` to `1`.
 
@@ -168,7 +168,7 @@ node.Ports(port);
 
 ## Appearance
 
-Port appearance is customized using  the `Style` property of the [Port](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Diagram.Port.html) class.
+Port appearance is customized using the `Style` property of the [Port](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Diagram.Port.html) class.
 
 ```csharp
 

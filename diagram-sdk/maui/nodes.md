@@ -55,7 +55,7 @@ diagram.Nodes.Add(node);
 | `Style` | Visual style assigned through the `ShapeStyle` class. |
 | `Ports` | Collection of `PointPort` connection points. |
 | `Annotations` | Collection of `ShapeAnnotation` labels. |
-|`IsSelected`|Used to select or unselect the node at runtime.|
+| `IsSelected` | Selects or deselects the node at runtime. |
 
 ---
 
@@ -73,7 +73,7 @@ node.OffsetY = 200;
 > **Note**
 >
 > - Increasing `OffsetX` moves the node toward the right and decreasing the `OffsetX` moves the node toward the left.
-> - Increasing `OffsetY` moves the node downward and decreasing `OffsetY` moves the node downward.
+> - Increasing `OffsetY` moves the node downward; decreasing `OffsetY` moves the node upward.
 
 ![Position](diagram_images\Node_dragging.gif)
 
@@ -121,7 +121,7 @@ diagram.Nodes.Add(node);
 
 ## Appearance
 
-Use the [Style](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Diagram.Node.html#Syncfusion_Maui_Diagram_Node_Style) property to customize a node's appearance  like fill, border, opacity, and dash pattern. The conceptual styling properties are listed below.
+Use the [Style](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Diagram.Node.html#Syncfusion_Maui_Diagram_Node_Style) property to customize the node fill, border, opacity, and dash pattern.
 
 | Property | Description |
 | --- | --- |

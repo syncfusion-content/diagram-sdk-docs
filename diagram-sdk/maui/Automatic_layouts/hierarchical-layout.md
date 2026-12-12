@@ -8,9 +8,9 @@ documentation: ug
 appliesto: UI Component Suite, Diagram SDK
 ---
 
-# Hierarchical Tree in .NET MAUI Diagram
+# Hierarchical tree in .NET MAUI Diagram
 
-The hierarchical tree layout arranges nodes in a tree-like structure, where the nodes in the hierarchical layout may have multiple parents. There is no need to specify the layout root.
+The hierarchical tree layout arranges nodes in a tree structure. Nodes can have multiple parents, and a layout root does not need to be specified.
 
 ## Prerequisites
 
@@ -20,7 +20,7 @@ Refer to the [Getting started](https://help.syncfusion.com/maui/diagram/getting-
 
 ## Hierarchical tree layout with nodes and connectors
 
-To arrange the nodes in a hierarchical structure, specify the layout [`Type`]() as **HierarchicalTree**. The following example shows how to arrange the nodes in a hierarchical structure.
+To arrange the nodes in a hierarchical structure, set the layout `Type` to `HierarchicalTree`. The following example shows how to arrange the nodes in a hierarchical structure.
 
 {% tabs %}
 {% highlight xaml %}
@@ -99,9 +99,9 @@ public partial class Controlpage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-## Hierarchical layout with DataSource
+## Hierarchical layout with a data source
 
-You can create a hierarchical layout with data Source. The following code demonstrates how to render a Hierarchical layout using DataSource.
+The following example renders a hierarchical layout using a data source.
 
 {% tabs %}
 {% highlight xaml %}

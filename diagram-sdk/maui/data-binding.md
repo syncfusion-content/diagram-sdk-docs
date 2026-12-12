@@ -8,22 +8,14 @@ documentation: ug
 appliesto: UI Component Suite, Diagram SDK
 ---
 
-# Data Binding in .NET MAUI Diagram
+# Data binding in .NET MAUI Diagram
 
-* Diagram can be populated with the `nodes` and `connectors` based on the information provided from an external data source.
+The Diagram control can populate nodes and connectors from an external data source. Use `DataSourceSettings` to specify the data source and the fields that define node IDs and parent relationships.
 
-* Diagram exposes its specific data-related properties allowing you to specify the data source fields from where the node information has to be retrieved from.
+- `Id`: Specifies the unique field for each data item.
+- `ParentId`: Specifies the parent field that defines relationships between items.
+- `Root`: Specifies the root node for the data source.
 
-* The [`dataManager`]() property is used to define the data source either as a collection of objects or as an instance of `DataManager` that needs to be populated in the diagram.
-
-* The [`ID`]() property is used to define the unique field of each JSON data.
-
-* The [`parentId`]() property is used to defines the parent field which builds the relationship between ID and parent field.
-
-* The [`root`]() property is used to define the root node for the diagram populated from the data source.
-
-* To explore those properties, see [`DataSourceSettings`]().
-
-## See Also
+## See also
 
 * [How to arrange the diagram nodes and connectors using various layout](./automatic-layout)
