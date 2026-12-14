@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Entity Relationship Diagram in Blazor Diagram Component | Syncfusion®
-description: Create entities with fields, keys, constraints, and relationships in the Blazor Diagram component.
+description: Learn how to create and customize Entity Relationship Diagrams in Blazor Diagram using entities, fields, primary keys, constraints, and relationships.
 platform: diagram-sdk
 control: Blazor Diagram Component
 documentation: ug
@@ -225,7 +225,7 @@ ER diagrams support the following mouse interactions:
 
 ### Keyboard interactions
 
-ER diagrams support the standard keyboard commands available in the Diagram component. For more information, refer to the [Keyboard Interaction](https://help.syncfusion.com/diagram-sdk/blazor/commands?search=keyboard#how-to-nudge-elements-with-arrow-keys).
+ER diagrams support the standard keyboard commands available in the Diagram component. For more information, refer to the [Keyboard Interaction](https://help.syncfusion.com/diagram-sdk/blazor/commands#how-to-nudge-elements-with-arrow-keys).
 
 An entity header or field value can also be edited by double-clicking it or pressing the F2 key.
 
