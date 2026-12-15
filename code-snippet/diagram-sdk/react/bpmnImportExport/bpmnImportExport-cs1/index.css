@@ -1,0 +1,30 @@
+#loader {
+    color: #008cff;
+    height: 40px;
+    left: 45%;
+    position: absolute;
+    top: 45%;
+    width: 30%;
+}
+
+.toolbar {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#diagram {
+    display: block;
+}
+
+#status {
+    min-height: 1.5em;
+}
+
+#exportedXml {
+    box-sizing: border-box;
+    display: block;
+    margin-top: 8px;
+    width: 100%;
+}
