@@ -13,7 +13,7 @@ An Entity Relationship (ER) diagram visually represents database entities, their
 
 The component supports drawing, editing, selecting, and reordering entities, fields, and relationships.
 
-![Entity Relationship Diagram in Blazor Diagram](/images/ERDiagram.webp)
+![Entity Relationship Diagram in Blazor Diagram](./images/ERDiagram.webp)
 
 ## ER diagram elements
 
@@ -221,7 +221,7 @@ ER diagrams support the following mouse interactions:
 
 > **Note:** Resizing from the top, bottom edges and rotating an entity are not supported.
 
-![Interaction](/images/Interaction.webp)
+![Interaction](./images/Interaction.webp)
 
 ### Keyboard interactions
 
@@ -229,7 +229,7 @@ ER diagrams support the standard keyboard commands available in the Diagram comp
 
 An entity header or field value can also be edited by double-clicking it or pressing the F2 key.
 
-![Editing](/images/Editing.webp)
+![Editing](./images/Editing.webp)
 
 ## Customize entity appearance
 
@@ -687,4 +687,4 @@ The following example shows how to create entity and relationship symbols in pal
     }    
 }
 ```
-![Symbol Palette](/images/ERPalette.webp)
+![Symbol Palette](./images/ERPalette.webp)
