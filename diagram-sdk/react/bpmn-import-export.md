@@ -23,7 +23,7 @@ The importer and exporter report unsupported or approximated content through res
 
 Add `BpmnDiagrams` to render BPMN shapes and `ImportAndExportBPMN` to enable BPMN import and export to the React Diagram's `Inject` services:
 
-```tsx
+```
 import { DiagramComponent, Inject, BpmnDiagrams, ImportAndExportBPMN } from '@syncfusion/ej2-react-diagrams';
 
 <DiagramComponent>
@@ -35,7 +35,7 @@ import { DiagramComponent, Inject, BpmnDiagrams, ImportAndExportBPMN } from '@sy
 
 The [`importFromBpmn`](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#importfrombpmn) method accepts BPMN XML as a string or `Blob`; a browser `File` object can be passed directly. It replaces the current Diagram content.
 
-```tsx
+```
 const result = await diagramInstance.importFromBpmn(file);
 setStatus(`Import status: ${result.status}`);
 result.diagnostics.forEach((diagnostic) => console.warn(diagnostic.message));
@@ -67,7 +67,7 @@ const result = await diagramInstance.importFromBpmn(bpmnXml, {
 
 The [`exportToBpmn`](https://ej2.syncfusion.com/javascript/documentation/api/diagram/index-default#exporttobpmn) method converts the current Diagram into BPMN 2.0 XML. By default, it downloads `Diagram.bpmn`.
 
-```tsx
+```
 const result = await diagramInstance.exportToBpmn({
     mode: 'Download',
     fileName: 'business-process.bpmn'

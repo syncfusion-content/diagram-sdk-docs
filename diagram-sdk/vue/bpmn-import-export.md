@@ -23,7 +23,7 @@ The importer and exporter report unsupported or approximated content through res
 
 Provide `BpmnDiagrams` to render BPMN shapes and `ImportAndExportBPMN` to enable BPMN import and export through the Diagram component. The following example uses Vue's Composition API:
 
-```vue
+```
 <script setup>
 import { provide } from 'vue';
 import { BpmnDiagrams, ImportAndExportBPMN } from '@syncfusion/ej2-vue-diagrams';
