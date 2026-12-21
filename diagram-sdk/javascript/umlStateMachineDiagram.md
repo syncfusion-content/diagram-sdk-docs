@@ -41,8 +41,6 @@ The following example creates an initial pseudostate, two named states, a final 
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/code-snippet/diagram-sdk/javascript/umlstatemachinediagram-1" %}
-
 In the transition from **Idle** to **Playing**, `trigger`, `guard`, and `effect` describe the transition label. These strings are not executed by the Diagram. The note below **Playing** is linked to that state through `annotatedElementIds`.
 
 ## UML state machine palette
@@ -55,7 +53,7 @@ Entry and exit point symbols represent connection points on a composite, orthogo
 
 ### State types
 
-Use the `type` property of a state to choose its kind. If `type` is omitted, the implementation derives it from the number of regions.
+Use the `type` property to choose the state kind. If omitted, the Diagram infers the kind from the number of regions.
 
 | State type | Appearance and use |
 |---|---|
@@ -67,7 +65,7 @@ Use the `type` property of a state to choose its kind. If `type` is omitted, the
 
 ### Pseudostate types
 
-Most pseudostates are transition vertices. Entry and exit points are attached to a state boundary. Set a pseudostate's `type` with the `UmlStatePseudostateType` enum.
+Most pseudostates connect transitions. Entry and exit points attach to a state's boundary. Choose the pseudostate's `type` from the options below.
 
 | Pseudostate type | Appearance and use |
 |---|---|
@@ -94,7 +92,7 @@ The listed dimensions are the default rendered sizes. Initial, choice, junction,
 
 ### Region orientation
 
-`UmlStateRegionOrientation.Vertical` (the default) places regions side by side with vertical separators. `UmlStateRegionOrientation.Horizontal` stacks regions from top to bottom with horizontal separators.
+By default (`Vertical`), regions are arranged side by side. Set `regionOrientation` to `Horizontal` to stack them from top to bottom.
 
 ### Nest states in a region
 
@@ -133,7 +131,7 @@ Add `compositeState` to the root `states` array and `note` to `notes` in `umlSta
 
 ### Transition label options
 
-The `UmlStateLabelDisplay` enum controls which parts of a transition label are visible:
+The `labelDisplay` setting controls which parts of a transition label are visible:
 
 | Value | Display |
 |---|---|
@@ -142,146 +140,92 @@ The `UmlStateLabelDisplay` enum controls which parts of a transition label are v
 | `TriggerOnly` | Trigger only. |
 | `None` | No label. |
 
-The `UmlStateEventType` enum supports `Call`, `Change`, `Signal`, `Time`, and `AnyReceive`. For `Change`, set `specification` to the condition text; for `Time`, set it to the time expression. These values are displayed as model information and do not run behavior.
+The `eventType` setting supports `Call`, `Change`, `Signal`, `Time`, and `AnyReceive`. For `Change`, set `specification` to the condition text; for `Time`, set it to the time expression. These values are displayed as model information and do not run behavior.
 
-The `UmlStateTransitionKind` enum supports `External`, `Local`, and `Internal`. Internal transitions are represented in a state's `internalTransitions` collection and displayed in the state compartment.
+The `kind` setting supports `External`, `Local`, and `Internal`. Internal transitions are represented in a state's `internalTransitions` collection and displayed in the state compartment.
 
-## Model properties
+## Customize the diagram
 
-The state machine model is provided through the Diagram's `umlStateMachineDiagramModel` property. The fields below are available on the corresponding model objects.
+The `umlStateMachineDiagramModel` in the first example holds the diagram data. Put top-level elements in the matching collections. Place elements that belong inside a composite or orthogonal state in that state's `regions` collection. Give every element a unique ID so transitions and notes can refer to it.
 
-The public model interfaces are `UmlStateMachineDiagramModel`, `UmlStateModel`, `UmlStateRegionModel`, `UmlStatePseudostateModel`, `UmlStateTransitionModel`, `UmlStateInternalTransitionModel`, `UmlStateBehaviorModel`, and `UmlStateNoteModel`. Their EJ2 child-property classes are `UmlStateMachineDiagram`, `UmlState`, `UmlStateRegion`, `UmlStatePseudostate`, `UmlStateTransition`, `UmlStateInternalTransition`, `UmlStateBehavior`, and `UmlStateNote`; configure the Diagram with the model interfaces.
+### Diagram-wide settings
 
-### UmlStateMachineDiagramModel
+| Setting | Purpose |
+|---|---|
+| `states`, `pseudostates`, `transitions`, `notes` | Store the diagram's top-level elements. Nested elements belong in a region. |
+| `submachines` | Store machine definitions used by a Submachine state. |
+| `validationMode` | Choose `Strict` (default), `Warn`, or `None`. See [Validation and events](#validation-and-events). |
+| `labelDisplay` | Choose which parts of transition labels are shown by default. |
+| `showBehaviors` | Show or hide behavior compartments by default. A state can override this setting. |
 
-| Property | Type | Description |
-|---|---|---|
-| `id` | `string` | Machine identifier. Stored in the model but not drawn. |
-| `name` | `string` | Machine name. Stored in the model but not drawn. |
-| `states` | `UmlState[]` | States at the root of the machine. Nested states are stored in regions. |
-| `pseudostates` | `UmlStatePseudostate[]` | Pseudostates at the root of the machine. |
-| `transitions` | `UmlStateTransition[]` | Root transitions, including transitions that cross a state border. |
-| `notes` | `UmlStateNote[]` | Notes in the diagram. |
-| `submachines` | `UmlStateMachineDiagram[]` | State machine definitions referenced by a state's `submachineId`. |
-| `validationMode` | `UmlStateValidationMode` | Validation behavior. The default is `Strict`. |
-| `labelDisplay` | `UmlStateLabelDisplay` | Default transition label content. The default is `Full`. |
-| `showBehaviors` | `boolean` | Whether state behavior compartments are shown by default. The default is `true`. |
-| `addInfo` | `Object` | Application data stored with the model; it is not rendered or interpreted by the feature. |
+### States and regions
 
-### UmlStateModel
+| Properties | Purpose |
+|---|---|
+| `id`, `name`, `type` | Identify the state, set its displayed name, and choose its kind. Names are not required for final states. If `type` is omitted, it is inferred from the number of regions. |
+| `offsetX`, `offsetY` | Set the state's position. For a state inside a region, the position is relative to that region. |
+| `width`, `height` | Set the state size. If omitted, the state is sized to fit its content. |
+| `regions`, `regionOrientation`, `isExpanded` | Add nested regions, arrange them side by side (`Vertical`, the default) or stacked (`Horizontal`), and choose whether a composite or orthogonal state is expanded. |
+| `behaviors`, `internalTransitions` | Show entry, do, or exit descriptions and transitions inside the state's compartment. These descriptions are not executed. |
+| `connectionPoints`, `submachineId` | Attach entry and exit points to a state boundary, or reference a machine in `submachines`. |
+| `style`, `textStyle`, `showBehaviors` | Customize the state's fill and outline, text, and behavior-compartment visibility. |
 
-| Property | Type | Description |
-|---|---|---|
-| `id` | `string` | Unique state ID used by transitions. IDs beginning with the reserved `sm_` prefix are not allowed. |
-| `name` | `string` | Text shown inside the state. Required except for final states. |
-| `type` | `UmlStateType` | State kind. If omitted, the kind is derived from the region count. |
-| `behaviors` | `UmlStateBehavior[]` | Entry, do, or exit behavior descriptions. |
-| `internalTransitions` | `UmlStateInternalTransition[]` | Transitions shown inside the state compartment, not as external connectors. |
-| `regions` | `UmlStateRegion[]` | Nested state regions. |
-| `regionOrientation` | `UmlStateRegionOrientation` | Region division. `Vertical` places regions side by side; `Horizontal` stacks them. The default is `Vertical`. |
-| `connectionPoints` | `UmlStatePseudostate[]` | Entry and exit points attached to the state boundary. |
-| `submachineId` | `string` | ID of the referenced machine when `type` is `Submachine`. |
-| `offsetX`, `offsetY` | `number` | State position. For states inside regions, the position is relative to the region. Root states without explicit positions use default slots. |
-| `width`, `height` | `number` | State dimensions. If omitted, the state is sized to fit its content. |
-| `style` | `ShapeStyle` | Fill and outline style of the rendered state. |
-| `isExpanded` | `boolean` | Whether a composite or orthogonal state is expanded. The default is `true`. |
-| `showBehaviors` | `boolean` | Whether this state's behavior compartment is shown. When set, it overrides the root model setting. |
-| `textStyle` | `TextStyle` | Font style for the state name, behaviors, and internal transitions. |
-| `addInfo` | `Object` | Application data stored with the state; it is not rendered or interpreted by the feature. |
+Each region has an ID (unique within its owning state) and optional `name`, with its own `states`, `pseudostates`, and `transitions`. Use `textStyle` to format the region title.
 
-### UmlStateRegionModel
+To customize the `Playing` state from the first example, change its size and fill before creating the Diagram:
 
-| Property | Type | Description |
-|---|---|---|
-| `id` | `string` | Region ID, unique within its owning state. |
-| `name` | `string` | Region title shown in the container. |
-| `states` | `UmlState[]` | States in this region. |
-| `pseudostates` | `UmlStatePseudostate[]` | Pseudostates in this region. Entry and exit points belong in a state's `connectionPoints`, not here. |
-| `transitions` | `UmlStateTransition[]` | Transitions whose endpoints are within this region. |
-| `textStyle` | `TextStyle` | Font style for the region title. |
-| `addInfo` | `Object` | Application data stored with the region; it is not rendered or interpreted by the feature. |
+```javascript
+const playing = model.states.find((state) => state.id === 'playing');
+if (playing) {
+    playing.width = 160;
+    playing.height = 90;
+    playing.style = { fill: '#E8F5E9', strokeColor: '#2E7D32' };
+    playing.textStyle = { color: '#1F2937', fontSize: 14, bold: true };
+}
+```
 
-### UmlStatePseudostateModel
+### Pseudostates
 
-| Property | Type | Description |
-|---|---|---|
-| `id` | `string` | Unique pseudostate ID used by transitions. |
-| `type` | `UmlStatePseudostateType` | Pseudostate kind. The default is `Initial`. |
-| `name` | `string` | Name shown beside an entry or exit point. Other pseudostate names are not generally rendered. |
-| `offsetX`, `offsetY` | `number` | Pseudostate position. Root pseudostates without explicit positions use default slots. |
-| `orientation` | `Orientation` | `Horizontal` draws a horizontal fork or join bar; `Vertical` draws a vertical bar. If omitted, orientation can be inferred from connected transitions. |
-| `width`, `height` | `number` | Length of a resized fork or join bar. Other pseudostates ignore these values. |
-| `style` | `ShapeStyle` | Style of the rendered pseudostate. |
-| `textStyle` | `TextStyle` | Text style where the pseudostate displays a name. |
-| `addInfo` | `Object` | Application data stored with the pseudostate; it is not rendered or interpreted by the feature. |
+| Properties | Purpose |
+|---|---|
+| `id`, `type`, `offsetX`, `offsetY` | Identify the pseudostate, choose its shape, and set its position. The default type is `Initial`. |
+| `orientation`, `width`, `height` | Set a Fork or Join bar's direction and length. Other pseudostates have fixed sizes; EntryPoint and ExitPoint are attached to a state's `connectionPoints`. If omitted, bar orientation can be inferred from connected transitions. |
+| `name`, `style`, `textStyle` | Set a name for an entry or exit point, or customize the shape and its text. Other pseudostate names are not generally displayed. |
 
-### UmlStateTransitionModel
+### Transitions
 
-| Property | Type | Description |
-|---|---|---|
-| `id` | `string` | Unique transition ID. |
-| `sourceId`, `targetId` | `string` | IDs of the source and target state or pseudostate. |
-| `trigger` | `string` | Single trigger label. Omit it for a completion transition. |
-| `triggers` | `string[]` | Multiple trigger labels, shown separated by commas. Takes precedence over `trigger`. |
-| `guard` | `string` | Guard text displayed in brackets. Use `else` for a choice's default branch. |
-| `effect` | `string` | Effect text displayed after a slash. It is not executed. |
-| `eventType` | `UmlStateEventType` | Classification of the trigger event. |
-| `specification` | `string` | Specification for a `Time` event (`after(...)`) or `Change` event (`when(...)`). |
-| `kind` | `UmlStateTransitionKind` | Transition kind. The default is `External`. |
-| `sourcePortId`, `targetPortId` | `string` | Optional source and target port overrides. |
-| `connectorType` | `Segments` | Connector routing type. The default is `Orthogonal`. |
-| `labelDisplay` | `UmlStateLabelDisplay` | Label content for this transition. When set, it overrides the model's `labelDisplay`. |
-| `style` | `StrokeStyle` | Connector line style. |
-| `textStyle` | `TextStyle` | Transition label font style. |
-| `addInfo` | `Object` | Application data stored with the transition; it is not rendered or interpreted by the feature. |
+| Properties | Purpose |
+|---|---|
+| `id`, `sourceId`, `targetId` | Identify the transition and connect it to existing states or pseudostates. |
+| `trigger` or `triggers`, `guard`, `effect` | Describe the transition label. Multiple `triggers` appear separated by commas and take precedence over `trigger`. Omit a trigger for a completion transition. Use `else` as a choice's default guard. |
+| `eventType`, `specification` | Describe a Call, Change, Signal, Time, or AnyReceive event. Use `when(...)` for a Change condition and `after(...)` for a Time expression. The Diagram displays this information; it does not execute it. |
+| `kind`, `labelDisplay` | Choose External, Local, or Internal behavior and override the default label display for this transition. Model an internal transition in the state's `internalTransitions` collection. |
+| `sourcePortId`, `targetPortId`, `connectorType` | Choose connection points and connector routing when you need more control over the transition path. Orthogonal routing is the default. |
+| `style`, `textStyle` | Customize the transition line and its label. |
 
-The label format is `trigger [guard] / effect`. The event type and specification describe the event; they do not execute or schedule it.
+### Behaviors and notes
 
-### UmlStateInternalTransitionModel
+| Properties | Purpose |
+|---|---|
+| `behaviors` (`type`, `behavior`) | Add Entry, Do, or Exit descriptions to a state. They are displayed as text, not executed. |
+| `internalTransitions` (`id`, `trigger` or `triggers`, `guard`, `effect`, `eventType`, `specification`) | Describe transitions shown inside a state's compartment rather than as connector lines. |
+| `notes` (`id`, `text`, `annotatedElementIds`, `offsetX`, `offsetY`, `width`, `height`, `style`) | Add a note, position and size it, and draw dashed links to the listed element IDs. |
 
-| Property | Type | Description |
-|---|---|---|
-| `id` | `string` | ID unique within the owning state. |
-| `trigger` | `string` | Single trigger label. |
-| `triggers` | `string[]` | Multiple comma-separated trigger labels. Takes precedence over `trigger`. |
-| `guard` | `string` | Guard text shown in the state's compartment. |
-| `effect` | `string` | Effect text shown in the state's compartment. It is not executed. |
-| `eventType` | `UmlStateEventType` | Classification of the trigger event. |
-| `specification` | `string` | Specification for a `Time` or `Change` event. |
-| `addInfo` | `Object` | Application data stored with the transition; it is not rendered or interpreted by the feature. |
+## Update a rendered diagram
 
-### UmlStateBehaviorModel
+After the Diagram is rendered, use these methods to make changes. For an element inside a state or region, provide its owner when adding it.
 
-| Property | Type | Description |
-|---|---|---|
-| `type` | `UmlStateBehaviorType` | Behavior kind: `Entry`, `Do`, or `Exit`. The default is `Entry`. |
-| `behavior` | `string` | Descriptive text shown after the behavior keyword. It is not executed. |
+| Method | Use it to |
+|---|---|
+| `addStateMachineElement` | Add a state, pseudostate, transition, region, internal transition, or note. |
+| `updateStateMachineElement` | Change an existing element by ID. An element's ID cannot be changed. |
+| `removeStateMachineElement` | Remove an element and any children or transitions that depend on it. |
+| `getStateMachineElement` | Read an element and its owner. |
+| `validateStateMachine` | Check the model and get a list of violations. |
 
-### UmlStateNoteModel
+The add, update, remove, and get methods take an element category: `State`, `Pseudostate`, `Transition`, `Region`, `InternalTransition`, or `Note`.
 
-| Property | Type | Description |
-|---|---|---|
-| `id` | `string` | Unique note ID. |
-| `text` | `string` | Text displayed in the note. |
-| `annotatedElementIds` | `string[]` | IDs of elements linked to the note with dashed lines. |
-| `offsetX`, `offsetY` | `number` | Note position. The default position is `(100, 100)`. |
-| `width`, `height` | `number` | Note dimensions. The default size is 140 by 60 pixels. |
-| `style` | `ShapeStyle` | Note fill and outline style. |
-| `addInfo` | `Object` | Application data stored with the note; it is not rendered or interpreted by the feature. |
-
-## Manage state machine elements programmatically
-
-The following methods are available on the Diagram component after injecting `UmlStateMachine`.
-
-| Method | Signature | Description |
-|---|---|---|
-| `addStateMachineElement` | `(elementType: UmlStateMachineElementType, element: UmlStateMachineElement, owner?: UmlStateMachineOwner): void` | Adds a model element and renders it. If `owner` is omitted, the element is added at the root. |
-| `updateStateMachineElement` | `(elementType: UmlStateMachineElementType, id: string, changes: Partial<UmlStateMachineElement>): void` | Updates an element and refreshes the rendered Diagram. An element's ID cannot be changed. |
-| `removeStateMachineElement` | `(elementType: UmlStateMachineElementType, id: string): void` | Removes an element, its children, and transitions that would be left without an endpoint. |
-| `getStateMachineElement` | `(elementType: UmlStateMachineElementType, id: string): UmlStateMachineElementInfo \| undefined` | Returns a copy of the element and its owner, or `undefined` if it is not found. |
-| `validateStateMachine` | `(): UmlStateMachineValidationResult[]` | Checks the entire model without changing it and returns a list of violations. |
-
-Use `UmlStateMachineElementType` to specify `State`, `Pseudostate`, `Transition`, `Region`, `InternalTransition`, or `Note`. `UmlStateMachineOwner` can contain a `stateId`, a `regionId`, or both to identify where a new element belongs.
+Example: add a state, rename it, check the model, and remove it:
 
 ```javascript
 var UmlStateMachineElementType = ej.diagrams.UmlStateMachineElementType;
@@ -305,114 +249,23 @@ console.log(paused, violations);
 diagramInstance.removeStateMachineElement(UmlStateMachineElementType.State, 'paused');
 ```
 
-### Supporting types
-
-`UmlStateMachineElement` is a union of the state, pseudostate, transition, region, internal-transition, and note model types.
-
-#### UmlStateMachineOwner
-
-| Property | Type | Description |
-|---|---|---|
-| `stateId?` | `string` | ID of the owning state, for a region or connection point. |
-| `regionId?` | `string` | ID of the owning region. Omit both owner IDs for the root. |
-
-#### UmlStateMachineElementInfo
-
-| Property | Type | Description |
-|---|---|---|
-| `element` | `UmlStateMachineElement` | Copy of the model element. |
-| `owner` | `UmlStateMachineOwner` | Owner of the element. |
-
-#### UmlStateMachineValidationResult
-
-| Property | Type | Description |
-|---|---|---|
-| `rule` | `UmlStateMachineRule` | Rule that was violated. |
-| `severity` | `'Error' \| 'Warning'` | Severity of the violation. |
-| `message` | `string` | Localized validation message. |
-| `elementType` | `UmlStateMachineElementType` | Type of the element related to the violation. |
-| `elementId` | `string` | ID of the element related to the violation. |
-| `relatedElementIds` | `string[]` | IDs of other related elements. |
-
 ## Validation and events
 
 ### Validation modes
 
-Set `validationMode` on the root model to choose how rule violations are handled:
+Choose `validationMode` on the model to decide how the Diagram handles invalid changes:
 
-| Value | Behavior |
+| Mode | Result |
 |---|---|
-| `Strict` | Blocks actions that violate error-level rules. This is the default. |
-| `Warn` | Reports violations and allows the action. |
-| `None` | Disables validation. |
+| `Strict` | Blocks changes that break error-level rules. This is the default. |
+| `Warn` | Reports violations and allows the change. |
+| `None` | Turns validation off. |
 
-Some completeness checks are reported when the model is loaded or when `validateStateMachine()` is called; they do not necessarily block intermediate editing.
+The Diagram checks IDs, transition endpoints, state structure, pseudostates, and regions. Call `validateStateMachine()` to check the current model and get a list of violations without changing the Diagram.
 
-### Validation rules
+### Events
 
-`UmlStateMachineRule` identifies a validation result or event. The following values are supported:
-
-| Rule group | `UmlStateMachineRule` values |
+| Event | Use it to |
 |---|---|
-| IDs and references | `DuplicateId`, `UnresolvedEndpoint`, `InvalidOwner`, `ElementNotFound`, `IdImmutable` |
-| State structure | `StateNameMissing`, `RegionCountMismatch`, `BehaviorDuplicate`, `FinalOutgoing`, `FinalHasBehavior`, `SubmachineUnresolved`, `SubmachineHasRegions` |
-| Transitions and pseudostates | `InitialInvalid`, `TerminateOutgoing`, `ChoiceInvalid`, `ChoiceElseCount`, `ChoiceGuardMissing`, `JunctionInvalid`, `ForkInvalid`, `JoinInvalid`, `PseudostateTrigger`, `OverlappingGuards`, `LabelParse` |
-| Regions and history | `ChildOffsetMissing`, `InvalidInternalTransition`, `CrossRegionTransition`, `ForkSameRegion`, `JoinSameRegion`, `HistoryOwner`, `HistoryDuplicate`, `HistoryOutgoing` |
-| Connection points | `ConnectionPointOwner`, `ConnectionPointDirection` |
-
-### Diagram events
-
-| Event | Description |
-|---|---|
-| `stateMachineElementChange` | Fires before and after a state machine element changes. Set `cancel = true` while `state` is `Changing` to cancel the change. |
-| `stateMachineValidation` | Fires when validation finds a violation. Its `cancel` flag can block error-level violations during API, interaction, or load operations; it is ignored for `source: 'Validate'`. |
-
-The event argument interfaces are `IUmlStateMachineElementChangeEventArgs` and `IUmlStateMachineValidationEventArgs`.
-
-In an element-change callback, inspect `args.state`, `args.action`, and `args.elementId`. Set `args.cancel = true` while `args.state` is `Changing` to reject the operation.
-
-`stateMachineValidation` has no `state` property. For an error-level violation from an API action, interaction, or model load, `cancel` can block the operation. When you call `validateStateMachine()` (`source: 'Validate'`), the event reports violations but `cancel` cannot stop the validation call. Warning-level violations in `Warn` mode do not block operations, and some invalid operations are always rejected. The `Changing` and `Changed` states belong to `stateMachineElementChange`; only its `Changing` event can be cancelled.
-
-#### IUmlStateMachineElementChangeEventArgs
-
-| Property | Type | Description |
-|---|---|---|
-| `elementType` | `UmlStateMachineElementType` | Type of the changed element. |
-| `elementId` | `string` | ID of the changed element. |
-| `action` | `'Add' \| 'Update' \| 'Remove' \| 'Reparent'` | Change operation. |
-| `element` | `UmlStateMachineElement` | Element after the change, or before it for a removal. |
-| `oldValue?`, `newValue?` | `Partial<UmlStateMachineElement>` | Properties before and after the change, when available. |
-| `oldOwner?` | `UmlStateMachineOwner` | Previous owner for a `Reparent` operation. |
-| `owner` | `UmlStateMachineOwner` | Owner of the element. |
-| `source` | `'Api' \| 'Interaction' \| 'Load'` | Origin of the change. |
-| `interaction?` | `'Draw' \| 'Reconnect' \| 'TextEdit' \| 'Drag' \| 'Delete' \| 'Paste' \| 'Expand'` | Interaction that caused the change, when `source` is `Interaction`. |
-| `textPart?` | `'StateName' \| 'Behavior' \| 'InternalTransition' \| 'TransitionLabel' \| 'PseudostateName' \| 'RegionName'` | Text part that was edited, when applicable. |
-| `cause` | `DiagramAction` | Diagram action that caused the change. |
-| `state` | `EventState` | Whether the event is `Changing` or `Changed`. |
-| `generatedIds?` | `string[]` | IDs of generated Diagram primitives, available in the `Changed` state. |
-| `cancel` | `boolean` | Set to `true` during `Changing` to cancel the operation. |
-
-#### IUmlStateMachineValidationEventArgs
-
-| Property | Type | Description |
-|---|---|---|
-| `rule` | `UmlStateMachineRule` | Rule that was violated. |
-| `severity` | `'Error' \| 'Warning'` | Violation severity. |
-| `message` | `string` | Localized validation message. |
-| `elementType` | `UmlStateMachineElementType` | Type of the element related to the violation. |
-| `elementId` | `string` | ID of the element related to the violation. |
-| `relatedElementIds` | `string[]` | IDs of other related elements. |
-| `attemptedAction?` | `'Add' \| 'Update' \| 'Remove' \| 'Reparent'` | Action that was attempted, when applicable. |
-| `source` | `'Api' \| 'Interaction' \| 'Load' \| 'Validate'` | Where the violation was found. |
-| `cancel` | `boolean` | Whether an error-level violation blocks the operation. Defaults to `true` in `Strict` mode and `false` in `Warn` mode; it cannot cancel `validateStateMachine()`. |
-
-`UmlStateMachineValidationResult` returned by `validateStateMachine()` contains `rule`, `severity`, `message`, `elementType`, `elementId`, and `relatedElementIds`.
-
-## Notes
-
-* Entry and exit points are fixed-size ports and cannot be resized independently.
-* Elements need unique IDs. The generated `sm_` prefix is reserved, and IDs cannot be changed through `updateStateMachineElement`.
-* A transition must connect valid state machine elements. Palette transition symbols are placeholders and are not added as unconnected transitions.
-* Entry and exit points belong in a state's `connectionPoints` collection. Region `pseudostates` cannot contain entry or exit points.
-* Transition triggers, guards, effects, behaviors, and event specifications are displayed as text only. The Diagram does not execute state machine logic.
-* In an expanded composite or orthogonal state, regions are containers rather than independent draggable Diagram elements.
+| `stateMachineElementChange` | Monitor elements being added, updated, removed, or moved to another state or region. Inspect the action and element ID; set `args.cancel = true` during `Changing` to reject a change. |
+| `stateMachineValidation` | Read the validation message and severity. Set `args.cancel = true` to block an error-level attempted change. Warnings in `Warn` mode are allowed; `validateStateMachine()` reports violations but cannot be cancelled. |
