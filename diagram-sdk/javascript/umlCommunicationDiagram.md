@@ -24,13 +24,7 @@ A communication diagram model has three collections that refer to each other by 
 | links | [UmlCommunicationLinkModel](https://ej2.syncfusion.com/documentation/api/diagram/umlCommunicationLinkModel) | The connections between two participants. Each link is rendered as a connector. |
 | messages | [UmlCommunicationMessageModel](https://ej2.syncfusion.com/documentation/api/diagram/umlCommunicationMessageModel) | The numbered messages sent over a link. Each message is rendered as text next to its link, with a direction arrow. |
 
-The following diagram shows how the items refer to each other.
-
-```
-participants (id) <-- sourceID / targetID -- links (id) <-- linkID -- messages (id)
-```
-
-Every `id` must be unique across participants, links and messages.
+N> Every `id` must be unique across participants, links and messages.
 
 ## Getting started
 
@@ -55,47 +49,35 @@ A participant represents an object of the interaction. Participants can be posit
 
 #### UmlCommunicationParticipantModel properties
 
-| Property | Type | Default | Description |
-|---|---|---|---|
-| id | string | undefined | A unique identifier of the participant. It is also the `id` of the generated node. |
-| content | string | '' | The label of the participant. When it is empty, the label is built from `instanceName` and `classifierName`. |
-| instanceName | string | '' | The instance name, for example `bank`. |
-| classifierName | string | '' | The classifier name, for example `BankServer`. |
-| stereotype | UmlCommunicationParticipantStereotype | 'Object' | The stereotype that decides the shape of the participant. |
-| offsetX | number | undefined | The horizontal position of the center of the participant. |
-| offsetY | number | undefined | The vertical position of the center of the participant. |
-| width | number | 120 | The width of the participant. |
-| height | number | 50 | The height of the participant. |
-| style | ShapeStyleModel | {} | The fill and stroke of the participant. |
-| ports | PointPortModel[] | [] | Optional fixed connection points that links can use through `sourcePortID` and `targetPortID`. |
-| addInfo | Object | undefined | Application data. It does not affect the rendering. |
-
-The label is chosen in this order:
-
-| Properties set | Label |
-|---|---|
-| content | The `content` text. |
-| instanceName and classifierName | `instanceName : classifierName` |
-| classifierName only | `:classifierName` |
-| instanceName only | The `instanceName` text. |
-| none | The participant `id`. |
+| Property | Type | Description |
+|---|---|---|
+| id | string | A unique identifier of the participant. It is also the `id` of the generated node. |
+| content | string | The label of the participant. When it is empty, the label is built from `instanceName` and `classifierName`. |
+| instanceName | string | The instance name, for example `bank`. |
+| classifierName | string | The classifier name, for example `BankServer`. |
+| stereotype | UmlCommunicationParticipantStereotype | The stereotype that decides the shape of the participant. |
+| offsetX | number | The horizontal position of the center of the participant. |
+| offsetY | number | The vertical position of the center of the participant. |
+| width | number | The width of the participant. The default value is 120. |
+| height | number | The height of the participant. The default value is 50. |
+| style | ShapeStyleModel | The fill and stroke of the participant. |
+| ports | PointPortModel[] | Optional fixed connection points that links can use through `sourcePortID` and `targetPortID`. |
+| addInfo | Object | Application data. It does not affect the rendering. |
 
 #### Participant stereotypes
 
-The [UmlCommunicationParticipantStereotype](https://ej2.syncfusion.com/documentation/api/diagram/umlCommunicationParticipantStereotype) enum defines the shape of a participant. The shapes are the same as the stereotypes of the UML sequence diagram.
+The [UmlCommunicationParticipantStereotype](https://ej2.syncfusion.com/documentation/api/diagram/umlCommunicationParticipantStereotype) enum defines the shape of a participant.
 
-| Stereotype | Description |
-|---|---|
-| Object | A labelled rectangle. This is the default. |
-| Actor | An external person or system. |
-| Boundary | An interface or entry point, such as a user interface or an API gateway. |
-| Control | An object that manages the flow, such as a controller. |
-| Entity | An object that represents data or stored information. |
-| Database | A database, drawn as a cylinder. |
-| Collections | A collection of objects. |
-| Queue | A queue. |
-
-N> To see how the shapes look, refer to the participant stereotypes in the [UML Sequence Diagram](./umlSequenceDiagram#participant-stereotypes) page.
+| Stereotype | Description | Shape |
+|---|---|---|
+| Object | A labelled rectangle. This is the default. | ![Object stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-object.png) |
+| Actor | An external person or system. | ![Actor stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-actor.png) |
+| Boundary | An interface or entry point, such as a user interface or an API gateway. | ![Boundary stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-boundary.png) |
+| Control | An object that manages the flow, such as a controller. | ![Control stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-control.png) |
+| Entity | An object that represents data or stored information. | ![Entity stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-entity.png) |
+| Database | A database, drawn as a cylinder. | ![Database stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-database.png) |
+| Collections | A collection of objects. | ![Collections stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-collections.png) |
+| Queue | A queue. | ![Queue stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-queue.png) |
 
 ```javascript
 var participants = [
@@ -122,9 +104,9 @@ A link connects a source participant with a target participant. A link carries m
 | arrowStyle | TextStyleModel | {} | The text style of the direction arrows, for example `color` and `fontSize`. It applies to the arrows of both directions. |
 | addInfo | Object | undefined | Application data. It does not affect the rendering. |
 
-N> A link whose `sourceID` and `targetID` name the same participant is a self-link. It is drawn as a loop and is always orthogonal, whatever `type` is set to. This is an implementation behavior.
-
-N> When several links join the same two participants, the diagram generates separate connection points so that the links do not overlap. A port that is not defined on the participant is ignored and the link docks to the participant.
+N> The following applies to links,
+<br/>* A link whose `sourceID` and `targetID` name the same participant is a self-link. It is drawn as a loop and is always orthogonal, whatever `type` is set to.
+<br/>* When several links join the same two participants, the diagram generates separate connection points so that the links do not overlap.
 
 ### Messages
 
@@ -142,11 +124,9 @@ A message is shown as text with a sequence number, such as `1.1: Read card`, nex
 | type | UmlCommunicationMessageType | 'Synchronous' | The type of the message. It decides the arrow character. |
 | style | TextStyleModel | {} | The text style of the message, for example `color`, `fontSize`, `bold` and `fontFamily`. |
 
-#### Sequence numbers
+N> The diagram does not generate or renumber sequence numbers. You provide them in `sequenceNumber`.
 
-The sequence number gives the order of the messages in the interaction. A number is a series of integers separated by dots, for example `1`, `2.1` or `2.1.3`. A trailing letter, such as `3a`, marks a message that runs in parallel with other messages of the same number.
-
-N> The diagram does not generate or renumber sequence numbers. You provide them in `sequenceNumber`. Using the same number for two messages is reported as a warning.
+N> A message can also be edited at runtime with the text editor. The text must follow the syntax `seq_no: content`, for example `1.1: Validate card`. The model is updated only when the syntax is valid. If the syntax is invalid, the edit is reverted.
 
 #### Message direction
 
@@ -201,15 +181,6 @@ var messages = [{ id: 'm3', linkID: 'atmSelf', sequenceNumber: '1.1', content: '
 
 N> More than one self-link on a participant uses a different corner of the participant for each loop.
 
-### Automatic message positioning
-
-The diagram places the arrows and the messages of each link. You do not set a position for a message.
-
-* The side of the link follows the way the message travels on the screen: messages that go right are placed above a horizontal link, and messages that go left are placed below it.
-* The messages are stacked behind the arrow, in the order of their sequence numbers.
-* The positions are calculated again when a participant is moved or edited, and when an element is added, updated or removed.
-* [baseDistance](#customization) changes the distance between a link and its arrows.
-
 ## Runtime operations
 
 After the diagram is created, change the model with these methods of the Diagram. They validate the change, update the affected nodes and connectors, and add one entry to the undo and redo history for each call.
@@ -238,12 +209,6 @@ The `type` argument is `'participant'`, `'link'` or `'message'`.
 
 {% previewsample "https://help.syncfusion.com/code-snippet/diagram-sdk/javascript/umlcommunicationdiagram-2" %}
 
-### Interactive editing
-
-* Drag a participant to move it. The new position is written back to `offsetX` and `offsetY` of the participant, and the messages are placed again.
-* Edit the text of a message with the text editor. Use the format `seq_no: content`, for example `1.1: Validate card`. A text in a different format is rejected.
-* Edit the label of a participant. When the participant has `content`, any text that is not empty is accepted. Otherwise the text must follow the label of the participant: `instance : Classifier`, `:Classifier` or `instance`.
-
 ## Customization
 
 Use the `style` properties and `baseDistance` to change the appearance of the diagram.
@@ -270,44 +235,14 @@ Use the `style` properties and `baseDistance` to change the appearance of the di
 
 ![Customized communication diagram](./images/umlCommunicationDiagram-images/uml-communication-customization.png)
 
-## Validation and restrictions
+## Validation
 
-The diagram validates the model when it renders and when you call a runtime method. An item that cannot be rendered is skipped, and the other items are still drawn. Each problem is written to the browser console and added to the `validationMessages` array of the model, with the `id` of the item.
-
-| Problem | Result |
-|---|---|
-| A participant, link or message has no `id`, or the `id` is used twice. | Error. The item is skipped. |
-| A link refers to a participant that does not exist. | Error. The link is skipped. |
-| A message refers to a link that does not exist. | Error. The message is skipped. |
-| A message has no `sequenceNumber`. | Error. The message is skipped. |
-| A message has an invalid `direction`. | Warning. `SourceToTarget` is used. |
-| Two messages have the same `sequenceNumber`. | Warning. Both are drawn. |
-| A message has no `content`. | Warning. |
-| Two messages that go the same way on a link have different types. | Warning. The arrow shows the type of the first message. |
-| A link refers to a port that the participant does not have. | Warning. The link docks to the participant. |
+The diagram validates the model when it renders and when a runtime method is called. Items that cannot be rendered are skipped, and the problems found are collected in the `validationMessages` property of the model, where each entry names the `id` of the item.
 
 ```javascript
 // Read the messages of the last validation
 console.log(diagram.umlCommunicationDiagramModel.validationMessages);
 ```
-
-The restrictions and limitations of the communication diagram are of three kinds.
-
-| Kind | Statement |
-|---|---|
-| UML rule | A message is identified by its sequence number, and a number such as `1.1` shows that the message is nested in message `1`. |
-| UML rule | A message flows over a link between two objects, and a link may carry many messages. |
-| Implementation limitation | The sequence numbers are not generated. The diagram only validates and displays the numbers that you provide. |
-| Implementation limitation | The diagram needs at least one participant to render. |
-| Implementation limitation | The model is read when the diagram is created. Use the runtime methods to change it afterwards. |
-| Implementation limitation | Automatic layout is not supported. A participant without `offsetX` and `offsetY` gets a default position on a simple grid. |
-| Implementation limitation | One arrow is drawn for each link and direction, and its type is the type of the first message, so it may not match the other messages. |
-| Implementation limitation | A self-link is always orthogonal. |
-| Implementation limitation | The communication diagram and the UML sequence diagram cannot be converted to each other. |
-| Recommended practice | Use the numbering scheme of your design, such as `1`, `1.1`, `1.2`, `2`, so that the order is easy to follow. |
-| Recommended practice | Give every message a short `content` text. |
-| Recommended practice | Use one link for each pair of participants, and put all the messages of that pair on it. |
-| Recommended practice | Set `offsetX` and `offsetY` for every participant and leave enough space for the messages. |
 
 ## See also
 
