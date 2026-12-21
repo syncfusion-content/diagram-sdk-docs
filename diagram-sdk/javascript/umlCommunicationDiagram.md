@@ -12,8 +12,6 @@ domainurl: https://help.syncfusion.com/diagram-sdk
 
 A UML communication diagram is an interaction diagram that shows how objects work together to complete a task. It focuses on the structure of the collaboration: which objects are connected and which numbered messages travel between them. The Syncfusion® JavaScript Diagram control creates communication diagrams from a [UmlCommunicationDiagramModel](https://ej2.syncfusion.com/documentation/api/diagram/umlCommunicationDiagramModel). To use it, assign the model to the [umlCommunicationDiagramModel](https://ej2.syncfusion.com/documentation/api/diagram#umlcommunicationdiagrammodel) property of the Diagram control.
 
-![UML communication diagram overview](./images/umlCommunicationDiagram-images/uml-communication-diagram-overview.png)
-
 ## Structure of a communication diagram
 
 A communication diagram model has three collections that refer to each other by `id`:
@@ -32,14 +30,72 @@ The following example creates a communication diagram with four participants, fo
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
-{% include code-snippet/diagram-sdk/javascript/umlcommunicationdiagram-1/index.js %}
+// Define the model for the UML Communication Diagram
+var umlCommunicationDiagramModel = {
+  // Participants are the objects that take part in the interaction
+  participants: [
+    {
+      id: 'customer', // Unique identifier of the participant
+      content: 'Customer', // Label of the participant
+      stereotype: ej.diagrams.UmlCommunicationParticipantStereotype.Actor, // Shape of the participant
+      offsetX: 120, offsetY: 150, width: 60, height: 90
+    },
+    { id: 'atm', content: 'ATM', offsetX: 450, offsetY: 150, width: 140, height: 50 },
+    {
+      id: 'bank',
+      instanceName: 'bank', // Label is built as "instanceName : classifierName" when content is empty
+      classifierName: 'BankServer',
+      offsetX: 800, offsetY: 150, width: 200, height: 50
+    },
+    {
+      id: 'accounts', content: 'Accounts',
+      stereotype: ej.diagrams.UmlCommunicationParticipantStereotype.Database,
+      offsetX: 800, offsetY: 380, width: 80, height: 70
+    }
+  ],
+  // Links connect two participants. A link from a participant to itself draws a loop
+  links: [
+    { id: 'customerAtm', sourceID: 'customer', targetID: 'atm' },
+    { id: 'atmBank', sourceID: 'atm', targetID: 'bank' },
+    { id: 'bankAccounts', sourceID: 'bank', targetID: 'accounts' },
+    { id: 'atmSelf', sourceID: 'atm', targetID: 'atm' }
+  ],
+  // Messages travel over links. Each message has a sequence number
+  messages: [
+    { id: 'm1', linkID: 'customerAtm', sequenceNumber: '1', content: 'Insert card' },
+    {
+      id: 'm2', linkID: 'customerAtm', sequenceNumber: '4', content: 'Cash',
+      direction: ej.diagrams.UmlCommunicationMessageDirection.TargetToSource, // Flows from the link target to its source
+      type: ej.diagrams.UmlCommunicationMessageType.Reply
+    },
+    { id: 'm3', linkID: 'atmSelf', sequenceNumber: '1.1', content: 'Read card' },
+    { id: 'm4', linkID: 'atmBank', sequenceNumber: '2', content: 'Check PIN' },
+    {
+      id: 'm5', linkID: 'atmBank', sequenceNumber: '3', content: 'Approved',
+      direction: ej.diagrams.UmlCommunicationMessageDirection.TargetToSource,
+      type: ej.diagrams.UmlCommunicationMessageType.Reply
+    },
+    {
+      id: 'm6', linkID: 'bankAccounts', sequenceNumber: '2.1', content: 'Load account',
+      type: ej.diagrams.UmlCommunicationMessageType.Asynchronous
+    }
+  ]
+};
+
+var diagram = new ej.diagrams.Diagram(
+  {
+    width: '100%',
+    height: '550px',
+    // Specifies the model of the UML communication diagram
+    umlCommunicationDiagramModel: umlCommunicationDiagramModel
+  },
+  '#element'
+);
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-{% include code-snippet/diagram-sdk/javascript/umlcommunicationdiagram-1/index.html %}
+<div id="element"></div>
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/code-snippet/diagram-sdk/javascript/umlcommunicationdiagram-1" %}
 
 ## UML Communication Diagram elements
 
@@ -70,14 +126,14 @@ The [UmlCommunicationParticipantStereotype](https://ej2.syncfusion.com/documenta
 
 | Stereotype | Description | Shape |
 |---|---|---|
-| Object | A labelled rectangle. This is the default. | ![Object stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-object.png) |
-| Actor | An external person or system. | ![Actor stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-actor.png) |
-| Boundary | An interface or entry point, such as a user interface or an API gateway. | ![Boundary stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-boundary.png) |
-| Control | An object that manages the flow, such as a controller. | ![Control stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-control.png) |
-| Entity | An object that represents data or stored information. | ![Entity stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-entity.png) |
-| Database | A database, drawn as a cylinder. | ![Database stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-database.png) |
-| Collections | A collection of objects. | ![Collections stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-collections.png) |
-| Queue | A queue. | ![Queue stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-queue.png) |
+| Object | A labelled rectangle. This is the default. | ![Object stereotype](../images/umlCommunicationDiagram-images/uml-communication-stereotype-object.png) |
+| Actor | An external person or system. | ![Actor stereotype](../images/umlCommunicationDiagram-images/uml-communication-stereotype-actor.png) |
+| Boundary | An interface or entry point, such as a user interface or an API gateway. | ![Boundary stereotype](../images/umlCommunicationDiagram-images/uml-communication-stereotype-boundary.png) |
+| Control | An object that manages the flow, such as a controller. | ![Control stereotype](../images/umlCommunicationDiagram-images/uml-communication-stereotype-control.png) |
+| Entity | An object that represents data or stored information. | ![Entity stereotype](../images/umlCommunicationDiagram-images/uml-communication-stereotype-entity.png) |
+| Database | A database, drawn as a cylinder. | ![Database stereotype](../images/umlCommunicationDiagram-images/uml-communication-stereotype-database.png) |
+| Collections | A collection of objects. | ![Collections stereotype](../images/umlCommunicationDiagram-images/uml-communication-stereotype-collections.png) |
+| Queue | A queue. | ![Queue stereotype](../images/umlCommunicationDiagram-images/uml-communication-stereotype-queue.png) |
 
 ```javascript
 var participants = [
@@ -137,7 +193,7 @@ The [UmlCommunicationMessageDirection](https://ej2.syncfusion.com/documentation/
 | SourceToTarget | The message flows from the link source to the link target. This is the default. |
 | TargetToSource | The message flows from the link target to the link source. |
 
-![Message direction](./images/umlCommunicationDiagram-images/uml-communication-message-direction.png)
+![Message direction](../images/umlCommunicationDiagram-images/uml-communication-message-direction.png)
 
 #### Message types
 
@@ -145,9 +201,9 @@ The [UmlCommunicationMessageType](https://ej2.syncfusion.com/documentation/api/d
 
 | Value | Description | Example |
 |---|---|---|
-| Synchronous | A call where the sender waits for the result. This is the default. | ![Synchronous message](./images/umlCommunicationDiagram-images/uml-communication-message-synchronous.png) |
-| Asynchronous | A signal where the sender continues without waiting. | ![Asynchronous message](./images/umlCommunicationDiagram-images/uml-communication-message-asynchronous.png) |
-| Reply | A reply to an earlier call. | ![Reply message](./images/umlCommunicationDiagram-images/uml-communication-message-reply.png) |
+| Synchronous | A call where the sender waits for the result. This is the default. | ![Synchronous message](../images/umlCommunicationDiagram-images/uml-communication-message-synchronous.png) |
+| Asynchronous | A signal where the sender continues without waiting. | ![Asynchronous message](../images/umlCommunicationDiagram-images/uml-communication-message-asynchronous.png) |
+| Reply | A reply to an earlier call. | ![Reply message](../images/umlCommunicationDiagram-images/uml-communication-message-reply.png) |
 
 #### Several messages on one link
 
@@ -164,7 +220,7 @@ var messages = [
 ];
 ```
 
-![Several messages on one link](./images/umlCommunicationDiagram-images/uml-communication-multiple-messages.png)
+![Several messages on one link](../images/umlCommunicationDiagram-images/uml-communication-multiple-messages.png)
 
 N> When multiple messages with different types share the same link and direction, the component displays a single direction arrow based on the first message (the one with the lowest sequence number), and a warning is reported. Therefore, the arrow may not represent the type of every message. To display message types accurately, avoid mixing synchronous, asynchronous, and reply messages in the same direction on a single link. This is an implementation limitation.
 
@@ -177,7 +233,7 @@ var links = [{ id: 'atmSelf', sourceID: 'atm', targetID: 'atm' }];
 var messages = [{ id: 'm3', linkID: 'atmSelf', sequenceNumber: '1.1', content: 'Read card' }];
 ```
 
-![Self-message](./images/umlCommunicationDiagram-images/uml-communication-self-message.png)
+![Self-message](../images/umlCommunicationDiagram-images/uml-communication-self-message.png)
 
 N> More than one self-link on a participant uses a different corner of the participant for each loop.
 
@@ -200,14 +256,55 @@ The `type` argument is `'participant'`, `'link'` or `'message'`.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
-{% include code-snippet/diagram-sdk/javascript/umlcommunicationdiagram-2/index.js %}
+var umlCommunicationDiagramModel = {
+  participants: [
+    { id: 'user', content: 'User', stereotype: ej.diagrams.UmlCommunicationParticipantStereotype.Actor, offsetX: 120, offsetY: 150, width: 60, height: 90 },
+    { id: 'app', content: 'Application', offsetX: 450, offsetY: 150, width: 140, height: 50 },
+    { id: 'service', content: 'Service', offsetX: 780, offsetY: 150, width: 140, height: 50 }
+  ],
+  links: [
+    { id: 'userApp', sourceID: 'user', targetID: 'app' },
+    { id: 'appService', sourceID: 'app', targetID: 'service' }
+  ],
+  messages: [
+    { id: 'm1', linkID: 'userApp', sequenceNumber: '1', content: 'Request' },
+    { id: 'm2', linkID: 'appService', sequenceNumber: '2', content: 'Fetch data' }
+  ]
+};
+
+var diagram = new ej.diagrams.Diagram(
+  {
+    width: '100%',
+    height: '450px',
+    umlCommunicationDiagramModel: umlCommunicationDiagramModel
+  },
+  '#element'
+);
+
+var count = 0;
+// Adds a participant, the link to it and a message. Each call returns true when the element is accepted
+document.getElementById('add').onclick = function () {
+  count++;
+  diagram.addCommunicationElement('participant', { id: 'audit' + count, content: 'Audit ' + count, offsetX: 450, offsetY: 350, width: 140, height: 50 });
+  diagram.addCommunicationElement('link', { id: 'auditLink' + count, sourceID: 'app', targetID: 'audit' + count });
+  diagram.addCommunicationElement('message', { id: 'auditMsg' + count, linkID: 'auditLink' + count, sequenceNumber: '3.' + count, content: 'Log request' });
+};
+// Updates the changed properties of the element selected by its id
+document.getElementById('update').onclick = function () {
+  diagram.updateCommunicationElement('message', { id: 'm1', content: 'Request (updated)' });
+};
+// Removes a participant together with its links and messages
+document.getElementById('remove').onclick = function () {
+  diagram.removeCommunicationElement('participant', 'service');
+};
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-{% include code-snippet/diagram-sdk/javascript/umlcommunicationdiagram-2/index.html %}
+<button id="add">Add participant</button>
+<button id="update">Update message</button>
+<button id="remove">Remove participant</button>
+<div id="element"></div>
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/code-snippet/diagram-sdk/javascript/umlcommunicationdiagram-2" %}
 
 ## Customization
 
@@ -224,16 +321,58 @@ Use the `style` properties and `baseDistance` to change the appearance of the di
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
-{% include code-snippet/diagram-sdk/javascript/umlcommunicationdiagram-3/index.js %}
+var umlCommunicationDiagramModel = {
+  // Distance in pixels between a link and its direction arrows
+  baseDistance: 8,
+  participants: [
+    {
+      id: 'client', content: 'Client', offsetX: 150, offsetY: 150, width: 140, height: 50,
+      // Fill and stroke of the participant
+      style: { fill: '#E3F2FD', strokeColor: '#1976D2', strokeWidth: 2 }
+    },
+    {
+      id: 'server', content: 'Server', offsetX: 600, offsetY: 150, width: 140, height: 50,
+      style: { fill: '#E8F5E9', strokeColor: '#388E3C', strokeWidth: 2 }
+    },
+    { id: 'store', content: 'Store', offsetX: 600, offsetY: 380, width: 140, height: 50 }
+  ],
+  links: [
+    {
+      id: 'clientServer', sourceID: 'client', targetID: 'server',
+      style: { strokeColor: '#1976D2', strokeWidth: 3 }, // Stroke of the link
+      arrowStyle: { color: '#1976D2', fontSize: 28 } // Text style of the direction arrows
+    },
+    // The routing type of the link
+    { id: 'serverStore', sourceID: 'server', targetID: 'store', type: 'Orthogonal' }
+  ],
+  messages: [
+    {
+      id: 'm1', linkID: 'clientServer', sequenceNumber: '1', content: 'Login',
+      style: { color: '#1976D2', bold: true, fontSize: 14 } // Text style of the message
+    },
+    {
+      id: 'm2', linkID: 'clientServer', sequenceNumber: '2', content: 'Token',
+      direction: ej.diagrams.UmlCommunicationMessageDirection.TargetToSource,
+      type: ej.diagrams.UmlCommunicationMessageType.Reply,
+      style: { color: '#388E3C', fontFamily: 'Georgia' }
+    },
+    { id: 'm3', linkID: 'serverStore', sequenceNumber: '1.1', content: 'Save session' }
+  ]
+};
+
+var diagram = new ej.diagrams.Diagram(
+  {
+    width: '100%',
+    height: '500px',
+    umlCommunicationDiagramModel: umlCommunicationDiagramModel
+  },
+  '#element'
+);
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-{% include code-snippet/diagram-sdk/javascript/umlcommunicationdiagram-3/index.html %}
+<div id="element"></div>
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/code-snippet/diagram-sdk/javascript/umlcommunicationdiagram-3" %}
-
-![Customized communication diagram](./images/umlCommunicationDiagram-images/uml-communication-customization.png)
 
 ## Validation
 
