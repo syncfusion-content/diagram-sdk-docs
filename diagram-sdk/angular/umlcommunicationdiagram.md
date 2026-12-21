@@ -197,8 +197,6 @@ The [UmlCommunicationMessageDirection](https://ej2.syncfusion.com/angular/docume
 | SourceToTarget | The message flows from the link source to the link target. This is the default. |
 | TargetToSource | The message flows from the link target to the link source. |
 
-![Message direction](../images/umlCommunicationDiagram-images/uml-communication-message-direction.png)
-
 #### Message types
 
 The [UmlCommunicationMessageType](https://ej2.syncfusion.com/angular/documentation/api/diagram/umlCommunicationMessageType) enum sets the type of a message. Each type has its own arrow character.
