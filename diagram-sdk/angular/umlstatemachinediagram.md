@@ -17,7 +17,6 @@ The Angular Diagram component draws a state machine from a model of states, pseu
 ## Prerequisites
 
 * Add the Angular Diagram component to your application. For setup instructions, see [Getting Started](./getting-started).
-* Inject the `UmlStateMachine` module before using the UML state machine model, APIs, or palette symbols.
 
 ## Inject the UML state machine module
 
@@ -47,7 +46,7 @@ The following example creates an initial pseudostate, two named states, a final 
 
 In the transition from **Idle** to **Playing**, `trigger`, `guard`, and `effect` describe the transition label. These strings are not executed by the Diagram. The note below **Playing** is linked to that state through `annotatedElementIds`.
 
-## Use the UML state machine palette
+## UML state machine palette
 
 The `getUmlStateMachineSymbols()` function returns `(NodeModel | ConnectorModel)[]` palette symbols for the five state types, all ten pseudostate types, and a transition. Add the returned symbols to a SymbolPalette control. When you drop a state or pseudostate symbol onto the Diagram, the state machine module adds the corresponding model element.
 
@@ -84,15 +83,15 @@ Most pseudostates are transition vertices. Entry and exit points are attached to
 | `ExitPoint` | A 12-by-12 X-marked connection point on the right border of its owning state. Add it to the state's `connectionPoints` collection. |
 | `Terminate` | A 20-by-20 crossed shape that terminates the flow. It cannot have outgoing transitions. |
 
-The listed dimensions are the default rendered sizes. Entry and exit points are fixed-size ports attached to their owner. Other pseudostates use their rendered sizes; fork and join bars can be resized along their length, which is stored in `width` or `height`.
+The listed dimensions are the default rendered sizes. Initial, choice, junction, history, and terminate pseudostates have fixed sizes. Entry and exit points are fixed-size ports attached to their owner. Fork and join bars can be resized only along their length: horizontal bars change `width`, and vertical bars change `height`.
 
-### Regions, transitions, and notes
+## Regions, transitions, and notes
 
 | Element | Description |
 |---|---|
-| Region | A transparent container inside an expanded composite or orthogonal state. It owns states, pseudostates, and transitions and can display a `name` as its title. Regions are not independently draggable or selectable. |
-| Transition | An orthogonal connector by default, with an open arrow at its target. Its label can show a trigger, guard, and effect. |
-| Note | A folded-corner note with text. `annotatedElementIds` adds dashed links from the note to the referenced elements. |
+| `Region` | A transparent container inside an expanded composite or orthogonal state. It owns states, pseudostates, and transitions and can display a `name` as its title. Regions are not independently draggable or selectable. |
+| `Transition` | An orthogonal connector by default, with an open arrow at its target. Its label can show a trigger, guard, and effect. |
+| `Note` | A folded-corner note with text. `annotatedElementIds` adds dashed links from the note to the referenced elements. |
 
 ### Nest states in a region
 
@@ -367,11 +366,13 @@ Some completeness checks are reported when the model is loaded or when `validate
 | Event | Description |
 |---|---|
 | `stateMachineElementChange` | Fires before and after a state machine element changes. Set `cancel = true` while `state` is `Changing` to cancel the change. |
-| `stateMachineValidation` | Fires for validation violations. Set `cancel` to override whether the attempted action is blocked. |
+| `stateMachineValidation` | Fires when validation finds a violation. Its `cancel` flag can block error-level violations during API, interaction, or load operations; it is ignored for `source: 'Validate'`. |
 
 The event argument interfaces are `IUmlStateMachineElementChangeEventArgs` and `IUmlStateMachineValidationEventArgs`.
 
 In an element-change callback, inspect `args.state`, `args.action`, and `args.elementId`. Set `args.cancel = true` while `args.state` is `Changing` to reject the operation.
+
+`stateMachineValidation` has no `state` property. For an error-level violation from an API action, interaction, or model load, `cancel` can block the operation. When you call `validateStateMachine()` (`source: 'Validate'`), the event reports violations but `cancel` cannot stop the validation call. Warning-level violations in `Warn` mode do not block operations, and some invalid operations are always rejected. The `Changing` and `Changed` states belong to `stateMachineElementChange`; only its `Changing` event can be cancelled.
 
 #### `IUmlStateMachineElementChangeEventArgs`
 
@@ -404,13 +405,13 @@ In an element-change callback, inspect `args.state`, `args.action`, and `args.el
 | `relatedElementIds` | `string[]` | IDs of other related elements. |
 | `attemptedAction?` | `'Add' \| 'Update' \| 'Remove' \| 'Reparent'` | Action that was attempted, when applicable. |
 | `source` | `'Api' \| 'Interaction' \| 'Load' \| 'Validate'` | Where the violation was found. |
-| `cancel` | `boolean` | Whether the action is blocked. Defaults to `true` in `Strict` mode and `false` in `Warn` mode. |
+| `cancel` | `boolean` | Whether an error-level violation blocks the operation. Defaults to `true` in `Strict` mode and `false` in `Warn` mode; it cannot cancel `validateStateMachine()`. |
 
 `UmlStateMachineValidationResult` returned by `validateStateMachine()` contains `rule`, `severity`, `message`, `elementType`, `elementId`, and `relatedElementIds`.
 
-## Notes and limitations
+## Notes
 
-* State, pseudostate, and note nodes do not support rotation. Entry and exit points are fixed-size ports and cannot be resized independently.
+* Entry and exit points are fixed-size ports and cannot be resized independently.
 * Elements need unique IDs. The generated `sm_` prefix is reserved, and IDs cannot be changed through `updateStateMachineElement`.
 * A transition must connect valid state machine elements. Palette transition symbols are placeholders and are not added as unconnected transitions.
 * Entry and exit points belong in a state's `connectionPoints` collection. Region `pseudostates` cannot contain entry or exit points.
