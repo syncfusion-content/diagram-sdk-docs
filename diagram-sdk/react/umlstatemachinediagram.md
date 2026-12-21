@@ -97,6 +97,10 @@ The listed dimensions are the default rendered sizes. Initial, choice, junction,
 | `Transition` | An orthogonal connector by default, with an open arrow at its target. Its label can show a trigger, guard, and effect. |
 | `Note` | A folded-corner note with text. `annotatedElementIds` adds dashed links from the note to the referenced elements. |
 
+### Region orientation
+
+`UmlStateRegionOrientation.Vertical` (the default) places regions side by side with vertical separators. `UmlStateRegionOrientation.Horizontal` stacks regions from top to bottom with horizontal separators.
+
 ### Nest states in a region
 
 A composite state contains one region. An orthogonal state contains two or more regions. Add each region's states, pseudostates, and transitions to its `regions` collection:
@@ -130,13 +134,30 @@ const note = {
 
 Add `compositeState` to the root `states` array and `note` to `notes` in `umlStateMachineDiagramModel`. Set the state type to `UmlStateType.Orthogonal` and provide at least two regions to model concurrent regions.
 
+## Transition labels and event types
+
+### Transition label options
+
+The `UmlStateLabelDisplay` enum controls which parts of a transition label are visible:
+
+| Value | Display |
+|---|---|
+| `Full` | Trigger, guard, and effect. This is the default. |
+| `TriggerGuard` | Trigger and guard. |
+| `TriggerOnly` | Trigger only. |
+| `None` | No label. |
+
+The `UmlStateEventType` enum supports `Call`, `Change`, `Signal`, `Time`, and `AnyReceive`. For `Change`, set `specification` to the condition text; for `Time`, set it to the time expression. These values are displayed as model information and do not run behavior.
+
+The `UmlStateTransitionKind` enum supports `External`, `Local`, and `Internal`. Internal transitions are represented in a state's `internalTransitions` collection and displayed in the state compartment.
+
 ## Model properties
 
 The state machine model is provided through the Diagram's `umlStateMachineDiagramModel` property. The fields below are available on the corresponding model objects.
 
 The public model interfaces are `UmlStateMachineDiagramModel`, `UmlStateModel`, `UmlStateRegionModel`, `UmlStatePseudostateModel`, `UmlStateTransitionModel`, `UmlStateInternalTransitionModel`, `UmlStateBehaviorModel`, and `UmlStateNoteModel`. Their EJ2 child-property classes are `UmlStateMachineDiagram`, `UmlState`, `UmlStateRegion`, `UmlStatePseudostate`, `UmlStateTransition`, `UmlStateInternalTransition`, `UmlStateBehavior`, and `UmlStateNote`; configure the Diagram with the model interfaces.
 
-### `UmlStateMachineDiagramModel`
+### UmlStateMachineDiagramModel
 
 | Property | Type | Description |
 |---|---|---|
@@ -152,7 +173,7 @@ The public model interfaces are `UmlStateMachineDiagramModel`, `UmlStateModel`, 
 | `showBehaviors` | `boolean` | Whether state behavior compartments are shown by default. The default is `true`. |
 | `addInfo` | `Object` | Application data stored with the model; it is not rendered or interpreted by the feature. |
 
-### `UmlStateModel`
+### UmlStateModel
 
 | Property | Type | Description |
 |---|---|---|
@@ -173,7 +194,7 @@ The public model interfaces are `UmlStateMachineDiagramModel`, `UmlStateModel`, 
 | `textStyle` | `TextStyle` | Font style for the state name, behaviors, and internal transitions. |
 | `addInfo` | `Object` | Application data stored with the state; it is not rendered or interpreted by the feature. |
 
-### `UmlStateRegionModel`
+### UmlStateRegionModel
 
 | Property | Type | Description |
 |---|---|---|
@@ -185,7 +206,7 @@ The public model interfaces are `UmlStateMachineDiagramModel`, `UmlStateModel`, 
 | `textStyle` | `TextStyle` | Font style for the region title. |
 | `addInfo` | `Object` | Application data stored with the region; it is not rendered or interpreted by the feature. |
 
-### `UmlStatePseudostateModel`
+### UmlStatePseudostateModel
 
 | Property | Type | Description |
 |---|---|---|
@@ -199,7 +220,7 @@ The public model interfaces are `UmlStateMachineDiagramModel`, `UmlStateModel`, 
 | `textStyle` | `TextStyle` | Text style where the pseudostate displays a name. |
 | `addInfo` | `Object` | Application data stored with the pseudostate; it is not rendered or interpreted by the feature. |
 
-### `UmlStateTransitionModel`
+### UmlStateTransitionModel
 
 | Property | Type | Description |
 |---|---|---|
@@ -221,7 +242,7 @@ The public model interfaces are `UmlStateMachineDiagramModel`, `UmlStateModel`, 
 
 The label format is `trigger [guard] / effect`. The event type and specification describe the event; they do not execute or schedule it.
 
-### `UmlStateInternalTransitionModel`
+### UmlStateInternalTransitionModel
 
 | Property | Type | Description |
 |---|---|---|
@@ -234,14 +255,14 @@ The label format is `trigger [guard] / effect`. The event type and specification
 | `specification` | `string` | Specification for a `Time` or `Change` event. |
 | `addInfo` | `Object` | Application data stored with the transition; it is not rendered or interpreted by the feature. |
 
-### `UmlStateBehaviorModel`
+### UmlStateBehaviorModel
 
 | Property | Type | Description |
 |---|---|---|
 | `type` | `UmlStateBehaviorType` | Behavior kind: `Entry`, `Do`, or `Exit`. The default is `Entry`. |
 | `behavior` | `string` | Descriptive text shown after the behavior keyword. It is not executed. |
 
-### `UmlStateNoteModel`
+### UmlStateNoteModel
 
 | Property | Type | Description |
 |---|---|---|
@@ -253,28 +274,7 @@ The label format is `trigger [guard] / effect`. The event type and specification
 | `style` | `ShapeStyle` | Note fill and outline style. |
 | `addInfo` | `Object` | Application data stored with the note; it is not rendered or interpreted by the feature. |
 
-## Transition labels and behaviors
-
-### Transition label options
-
-The `UmlStateLabelDisplay` enum controls which parts of a transition label are visible:
-
-| Value | Display |
-|---|---|
-| `Full` | Trigger, guard, and effect. This is the default. |
-| `TriggerGuard` | Trigger and guard. |
-| `TriggerOnly` | Trigger only. |
-| `None` | No label. |
-
-The `UmlStateEventType` enum supports `Call`, `Change`, `Signal`, `Time`, and `AnyReceive`. For `Change`, set `specification` to the condition text; for `Time`, set it to the time expression. These values are displayed as model information and do not run behavior.
-
-The `UmlStateTransitionKind` enum supports `External`, `Local`, and `Internal`. Internal transitions are represented in a state's `internalTransitions` collection and displayed in the state compartment.
-
-### Region orientation
-
-`UmlStateRegionOrientation.Vertical` (the default) places regions side by side with vertical separators. `UmlStateRegionOrientation.Horizontal` stacks regions from top to bottom with horizontal separators.
-
-## Runtime APIs
+## Manage state machine elements programmatically
 
 The following methods are available on the Diagram component after injecting `UmlStateMachine`.
 
@@ -310,25 +310,25 @@ console.log(paused, violations);
 diagramInstance.removeStateMachineElement(UmlStateMachineElementType.State, 'paused');
 ```
 
-### Runtime API types
+### Supporting types
 
 `UmlStateMachineElement` is a union of the state, pseudostate, transition, region, internal-transition, and note model types.
 
-#### `UmlStateMachineOwner`
+#### UmlStateMachineOwner
 
 | Property | Type | Description |
 |---|---|---|
 | `stateId?` | `string` | ID of the owning state, for a region or connection point. |
 | `regionId?` | `string` | ID of the owning region. Omit both owner IDs for the root. |
 
-#### `UmlStateMachineElementInfo`
+#### UmlStateMachineElementInfo
 
 | Property | Type | Description |
 |---|---|---|
 | `element` | `UmlStateMachineElement` | Copy of the model element. |
 | `owner` | `UmlStateMachineOwner` | Owner of the element. |
 
-#### `UmlStateMachineValidationResult`
+#### UmlStateMachineValidationResult
 
 | Property | Type | Description |
 |---|---|---|
@@ -397,7 +397,7 @@ function onValidation(args: IUmlStateMachineValidationEventArgs): void {
 />
 ```
 
-#### `IUmlStateMachineElementChangeEventArgs`
+#### IUmlStateMachineElementChangeEventArgs
 
 | Property | Type | Description |
 |---|---|---|
@@ -416,7 +416,7 @@ function onValidation(args: IUmlStateMachineValidationEventArgs): void {
 | `generatedIds?` | `string[]` | IDs of generated Diagram primitives, available in the `Changed` state. |
 | `cancel` | `boolean` | Set to `true` during `Changing` to cancel the operation. |
 
-#### `IUmlStateMachineValidationEventArgs`
+#### IUmlStateMachineValidationEventArgs
 
 | Property | Type | Description |
 |---|---|---|
