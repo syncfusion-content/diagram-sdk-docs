@@ -4,7 +4,6 @@ title: UML State Machine in TypeScript Diagram | Syncfusion®
 description: Learn how to create UML state machine diagrams in the Syncfusion® TypeScript Diagram using states, pseudostates, regions, transitions, and notes.
 control: UML State Machine
 platform: diagram-sdk
-publishingplatform: diagram-sdk
 documentation: ug
 domainurl: https://help.syncfusion.com/diagram-sdk
 ---
