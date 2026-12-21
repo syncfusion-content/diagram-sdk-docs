@@ -384,7 +384,7 @@ In an element-change callback, inspect `args.state`, `args.action`, and `args.el
 | `action` | `'Add' \| 'Update' \| 'Remove' \| 'Reparent'` | Change operation. |
 | `element` | `UmlStateMachineElement` | Element after the change, or before it for a removal. |
 | `oldValue?`, `newValue?` | `Partial<UmlStateMachineElement>` | Properties before and after the change, when available. |
-| `oldOwner?` | `UmlStateMachineOwner` | Previous owner for a reparent operation. |
+| `oldOwner?` | `UmlStateMachineOwner` | Previous owner for a `Reparent` operation. |
 | `owner` | `UmlStateMachineOwner` | Owner of the element. |
 | `source` | `'Api' \| 'Interaction' \| 'Load'` | Origin of the change. |
 | `interaction?` | `'Draw' \| 'Reconnect' \| 'TextEdit' \| 'Drag' \| 'Delete' \| 'Paste' \| 'Expand'` | Interaction that caused the change, when `source` is `Interaction`. |
