@@ -1,0 +1,272 @@
+---
+layout: post
+title: UML State Machine in TypeScript Diagram | Syncfusion®
+description: Learn how to create UML state machine diagrams in the Syncfusion® TypeScript Diagram using states, pseudostates, regions, transitions, and notes.
+control: UML State Machine
+platform: diagram-sdk
+documentation: ug
+domainurl: https://help.syncfusion.com/diagram-sdk
+---
+
+# UML State Machine in TypeScript Diagram
+
+A UML state machine diagram shows the states of an object or process and the transitions between them. Use it to describe a workflow, a device lifecycle, or another process that changes state in response to events.
+
+The TypeScript Diagram component draws a state machine from a model of states, pseudostates, regions, transitions, and notes. The text used for triggers, guards, effects, and state behaviors is descriptive; the Diagram does not execute it.
+
+## Prerequisites
+
+* Add the TypeScript Diagram component to your application. For setup instructions, see [Getting Started](./getting-started).
+
+## Inject the UML state machine module
+
+Import and inject the module before creating the Diagram:
+
+```typescript
+import { Diagram, UmlStateMachine } from '@syncfusion/ej2-diagrams';
+Diagram.Inject(UmlStateMachine);
+```
+
+## Create a state machine
+
+Set the `umlStateMachineDiagramModel` property to describe the diagram. Each state and pseudostate has an ID. Transitions refer to those IDs through `sourceId` and `targetId`.
+
+The following example creates an initial pseudostate, two named states, a final state, and transitions. It also shows an entry behavior, an internal transition, and a note linked to a state.
+
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/diagram-sdk/typescript/umlstatemachinediagram-1/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/diagram-sdk/typescript/umlstatemachinediagram-1/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+In the transition from **Idle** to **Playing**, `trigger`, `guard`, and `effect` describe the transition label. These strings are not executed by the Diagram. The note below **Playing** is linked to that state through `annotatedElementIds`.
+
+## UML state machine palette
+
+The `getUmlStateMachineSymbols()` function returns `(NodeModel | ConnectorModel)[]` palette symbols for the five state types, all ten pseudostate types, and a transition. Add the returned symbols to a SymbolPalette control. When you drop a state or pseudostate symbol onto the Diagram, the state machine module adds the corresponding model element.
+
+Entry and exit point symbols represent connection points on a composite, orthogonal, or submachine state; they are not independent states. The transition symbol is an unconnected placeholder. To create a transition, connect two valid elements in the Diagram, or add a transition to the model with valid `sourceId` and `targetId` values.
+
+## State and pseudostate shapes
+
+### State types
+
+Use the `type` property to choose the state kind. If omitted, the Diagram infers the kind from the number of regions.
+
+| State type | Appearance and use |
+|---|---|
+| `Simple` | A rounded rectangle with a 10-pixel corner radius and a minimum size of 120 by 60 pixels. It can show its name, behaviors, and internal transitions. |
+| `Composite` | A state with one region. When expanded, it appears as a container with child elements; when collapsed, it appears as a state with an expand indicator. |
+| `Orthogonal` | A state with two or more regions for concurrent behavior. Expanded regions appear in one container with separators. |
+| `Final` | A 28-by-28 final-state ring and center disc. A final state has no name and cannot have outgoing transitions, behaviors, or internal transitions. |
+| `Submachine` | A rounded state with a boxed-plus marker. Set `submachineId` to the ID of a machine in the root model's `submachines` collection. A submachine state cannot contain regions. |
+
+### Pseudostate types
+
+Most pseudostates connect transitions. Entry and exit points attach to a state's boundary. Choose the pseudostate `type` from the options below.
+
+| Element type | Appearance and use |
+|---|---|
+| `Initial` | A 20-by-20 filled black circle that marks the start of a region. It has one outgoing transition and no incoming transition. |
+| `Choice` | A 36-by-36 diamond for branching based on guards. Each outgoing transition should have a guard; use `else` for the default branch. |
+| `Junction` | A 12-by-12 filled black circle for joining or splitting transition paths. |
+| `Fork` | A filled black bar, 80 by 8 or 8 by 80, that splits one incoming transition into parallel transitions. |
+| `Join` | A filled black bar, 80 by 8 or 8 by 80, that synchronizes parallel incoming transitions into one outgoing transition. |
+| `ShallowHistory` | A 24-by-24 circle marked `H` that represents the most recently active direct substate of a region. |
+| `DeepHistory` | A 24-by-24 circle marked `H*` that represents the most recently active nested state configuration. |
+| `EntryPoint` | A 12-by-12 circular connection point on the left border of its owning state. Add it to the state's `connectionPoints` collection. |
+| `ExitPoint` | A 12-by-12 X-marked connection point on the right border of its owning state. Add it to the state's `connectionPoints` collection. |
+| `Terminate` | A 20-by-20 crossed shape that terminates the flow. It cannot have outgoing transitions. |
+
+The listed dimensions are the default rendered sizes. Initial, choice, junction, history, and terminate pseudostates have fixed sizes. Entry and exit points are fixed-size ports attached to their owner. Fork and join bars can be resized only along their length: horizontal bars change `width`, and vertical bars change `height`.
+
+## Regions, transitions, and notes
+
+| Element | Description |
+|---|---|
+| `Region` | A transparent container inside an expanded composite or orthogonal state. It owns states, pseudostates, and transitions and can display a `name` as its title. Regions are not independently draggable or selectable. |
+| `Transition` | An orthogonal connector by default, with an open arrow at its target. Its label can show a trigger, guard, and effect. |
+| `Note` | A folded-corner note with text. `annotatedElementIds` adds dashed links from the note to the referenced elements. |
+
+### Region orientation
+
+By default (`Vertical`), regions are arranged side by side. Set `regionOrientation` to `Horizontal` to stack them from top to bottom.
+
+### Nest states in a region
+
+A composite state contains one region. An orthogonal state contains two or more regions. Add each region's states, pseudostates, and transitions to its `regions` collection:
+
+```typescript
+import { UmlStatePseudostateType, UmlStateType } from '@syncfusion/ej2-diagrams';
+
+const compositeState = {
+    id: 'session',
+    name: 'Session',
+    type: UmlStateType.Composite,
+    offsetX: 280,
+    offsetY: 180,
+    regions: [{
+        id: 'main',
+        name: 'Main',
+        pseudostates: [{ id: 'sessionStart', type: UmlStatePseudostateType.Initial, offsetX: 40, offsetY: 100 }],
+        states: [{ id: 'ready', name: 'Ready', offsetX: 160, offsetY: 100 }],
+        transitions: [{ id: 'startReady', sourceId: 'sessionStart', targetId: 'ready' }]
+    }]
+};
+
+const note = {
+    id: 'sessionNote',
+    text: 'The session starts in Ready',
+    annotatedElementIds: ['session'],
+    offsetX: 320,
+    offsetY: 340
+};
+```
+
+Add `compositeState` to the root `states` array and `note` to `notes` in `umlStateMachineDiagramModel`. Set the state type to `UmlStateType.Orthogonal` and provide at least two regions to model concurrent regions.
+
+## Transition labels and event types
+
+### Transition label options
+
+The `labelDisplay` setting controls which parts of a transition label are visible:
+
+| Value | Display |
+|---|---|
+| `Full` | Trigger, guard, and effect. This is the default. |
+| `TriggerGuard` | Trigger and guard. |
+| `TriggerOnly` | Trigger only. |
+| `None` | No label. |
+
+The `eventType` setting supports `Call`, `Change`, `Signal`, `Time`, and `AnyReceive`. For `Change`, set `specification` to the condition text; for `Time`, set it to the time expression. These values are displayed as model information and do not run behavior.
+
+The `kind` setting supports `External`, `Local`, and `Internal`. Internal transitions are represented in a state's `internalTransitions` collection and displayed in the state compartment.
+
+## Customize the diagram
+
+The `umlStateMachineDiagramModel` in the first example holds the diagram data. Put top-level elements in the matching collections. Place elements that belong inside a composite or orthogonal state in that state's `regions` collection.
+
+### Diagram-wide settings
+
+| Setting | Purpose |
+|---|---|
+| `states`, `pseudostates`, `transitions`, `notes` | Store the diagram's top-level elements. Nested elements belong in a region. |
+| `submachines` | Store machine definitions used by a Submachine state. |
+| `validationMode` | Choose `Strict` (default), `Warn`, or `None`. See [Validation and events](#validation-and-events). |
+| `labelDisplay` | Choose which parts of transition labels are shown by default. |
+| `showBehaviors` | Show or hide behavior compartments by default. A state can override this setting. |
+
+### States and regions
+
+| Properties | Purpose |
+|---|---|
+| `id`, `name`, `type` | Give each state a unique ID, set its displayed name, and choose its kind. Names are not required for final states. If `type` is omitted, it is inferred from the number of regions. |
+| `offsetX`, `offsetY` | Set the state's position. For a state inside a region, the position is relative to that region. |
+| `width`, `height` | Set the state size. If omitted, the state is sized to fit its content. |
+| `regions`, `regionOrientation`, `isExpanded` | Add nested regions, arrange them side by side (`Vertical`, the default) or stacked (`Horizontal`), and choose whether a composite or orthogonal state is expanded. |
+| `behaviors`, `internalTransitions` | Show entry, do, or exit descriptions and transitions inside the state's compartment. These descriptions are not executed. |
+| `connectionPoints`, `submachineId` | Attach entry and exit points to a state boundary, or reference a machine in `submachines`. |
+| `style`, `textStyle`, `showBehaviors` | Customize the state's fill and outline, text, and behavior-compartment visibility. |
+
+Each region has an ID (unique within its owning state) and optional `name`, with its own `states`, `pseudostates`, and `transitions`. Use `textStyle` to format the region title.
+
+To customize the `Playing` state from the first example, change its size and fill before creating the Diagram:
+
+```typescript
+const playing = model.states.find((state) => state.id === 'playing');
+if (playing) {
+    playing.width = 160;
+    playing.height = 90;
+    playing.style = { fill: '#E8F5E9', strokeColor: '#2E7D32' };
+    playing.textStyle = { color: '#1F2937', fontSize: 14, bold: true };
+}
+```
+
+### Pseudostate elements
+
+| Properties | Purpose |
+|---|---|
+| `id`, `type`, `offsetX`, `offsetY` | Identify the pseudostate, choose its shape, and set its position. The default type is `Initial`. |
+| `orientation`, `width`, `height` | Set a Fork or Join bar's direction and length. Other pseudostates have fixed sizes; EntryPoint and ExitPoint are attached to a state's `connectionPoints`. If omitted, bar orientation can be inferred from connected transitions. |
+| `name`, `style`, `textStyle` | Set a name for an entry or exit point, or customize the shape and its text. Names for other pseudostates are not generally displayed. |
+
+### Transitions
+
+| Properties | Purpose |
+|---|---|
+| `id`, `sourceId`, `targetId` | Identify the transition and connect it to existing states or pseudostates. |
+| `trigger` or `triggers`, `guard`, `effect` | Describe the transition label. Multiple `triggers` appear separated by commas and take precedence over `trigger`. Omit a trigger for a completion transition. Use `else` as a choice's default guard. |
+| `eventType`, `specification` | Describe a Call, Change, Signal, Time, or AnyReceive event. Use `when(...)` for a Change condition and `after(...)` for a Time expression. The Diagram displays this information; it does not execute it. |
+| `kind`, `labelDisplay` | Choose External, Local, or Internal behavior and override the default label display for this transition. Model an internal transition in the state's `internalTransitions` collection. |
+| `sourcePortId`, `targetPortId`, `connectorType` | Choose connection points and connector routing when you need more control over the transition path. Orthogonal routing is the default. |
+| `style`, `textStyle` | Customize the transition line and its label. |
+
+### Behaviors and notes
+
+| Properties | Purpose |
+|---|---|
+| `behaviors` (`type`, `behavior`) | Add Entry, Do, or Exit descriptions to a state. They are displayed as text, not executed. |
+| `internalTransitions` (`id`, `trigger` or `triggers`, `guard`, `effect`, `eventType`, `specification`) | Describe transitions shown inside a state's compartment rather than as connector lines. |
+| `notes` (`id`, `text`, `annotatedElementIds`, `offsetX`, `offsetY`, `width`, `height`, `style`) | Add a note, position and size it, and draw dashed links to the listed element IDs. |
+
+## Update a rendered diagram
+
+After the Diagram is rendered, use these methods to make changes. For an element inside a state or region, provide its owner when adding it.
+
+| Method | Use it to |
+|---|---|
+| `addStateMachineElement` | Add a state, pseudostate, transition, region, internal transition, or note. |
+| `updateStateMachineElement` | Change an existing element by ID. An element's ID cannot be changed. |
+| `removeStateMachineElement` | Remove an element and any children or transitions that depend on it. |
+| `getStateMachineElement` | Read an element and its owner. |
+| `validateStateMachine` | Check the model and get a list of violations. |
+
+The add, update, remove, and get methods take an element category: `State`, `Pseudostate`, `Transition`, `Region`, `InternalTransition`, or `Note`.
+
+Example: add a state, rename it, check the model, and remove it:
+
+```typescript
+import { UmlStateMachineElementType } from '@syncfusion/ej2-diagrams';
+
+// diagramInstance is a reference to the rendered DiagramComponent.
+diagramInstance.addStateMachineElement(UmlStateMachineElementType.State, {
+    id: 'paused',
+    name: 'Paused',
+    offsetX: 420,
+    offsetY: 280
+});
+
+const paused = diagramInstance.getStateMachineElement(UmlStateMachineElementType.State, 'paused');
+diagramInstance.updateStateMachineElement(UmlStateMachineElementType.State, 'paused', {
+    name: 'On hold'
+});
+
+const violations = diagramInstance.validateStateMachine();
+console.log(paused, violations);
+
+diagramInstance.removeStateMachineElement(UmlStateMachineElementType.State, 'paused');
+```
+
+## Validation and events
+
+### Validation modes
+
+Choose `validationMode` on the model to decide how the Diagram handles invalid changes:
+
+| Mode | Result |
+|---|---|
+| `Strict` | Blocks changes that break error-level rules. This is the default. |
+| `Warn` | Reports violations and allows the change. |
+| `None` | Turns validation off. |
+
+The Diagram checks IDs, transition endpoints, state structure, pseudostates, and regions. Call `validateStateMachine()` to check the current model and get a list of violations without changing the Diagram.
+
+### Events
+
+| Event | Use it to |
+|---|---|
+| `stateMachineElementChange` | Monitor elements being added, updated, removed, or moved to another state or region. Inspect the action and element ID; set `args.cancel = true` during `Changing` to reject a change. |
+| `stateMachineValidation` | Read the validation message and severity. Set `args.cancel = true` to block an error-level attempted change. Warnings in `Warn` mode are allowed; `validateStateMachine()` reports violations but cannot be cancelled. |
