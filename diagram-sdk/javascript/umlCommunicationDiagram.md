@@ -51,7 +51,7 @@ The following example creates a communication diagram with four participants, fo
 
 ### Participants
 
-A participant represents an object of the interaction. Participants are not laid out automatically. Set `offsetX` and `offsetY` to place the center of each participant.
+A participant represents an object of the interaction. Participants can be positioned manually using the `offsetX` and `offsetY` properties, which set the center of each participant. If the positions are not specified, the component assigns default positions using a simple grid arrangement. Automatic UML communication diagram layout is not supported.
 
 #### UmlCommunicationParticipantModel properties
 
@@ -84,16 +84,18 @@ The label is chosen in this order:
 
 The [UmlCommunicationParticipantStereotype](https://ej2.syncfusion.com/documentation/api/diagram/umlCommunicationParticipantStereotype) enum defines the shape of a participant. The shapes are the same as the stereotypes of the UML sequence diagram.
 
-| Stereotype | Description | Shape |
-|---|---|---|
-| Object | A labelled rectangle. This is the default. | ![Object stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-object.png) |
-| Actor | An external person or system. | ![Actor stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-actor.png) |
-| Boundary | An interface or entry point, such as a user interface or an API gateway. | ![Boundary stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-boundary.png) |
-| Control | An object that manages the flow, such as a controller. | ![Control stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-control.png) |
-| Entity | An object that represents data or stored information. | ![Entity stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-entity.png) |
-| Database | A database, drawn as a cylinder. | ![Database stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-database.png) |
-| Collections | A collection of objects. | ![Collections stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-collections.png) |
-| Queue | A queue. | ![Queue stereotype](./images/umlCommunicationDiagram-images/uml-communication-stereotype-queue.png) |
+| Stereotype | Description |
+|---|---|
+| Object | A labelled rectangle. This is the default. |
+| Actor | An external person or system. |
+| Boundary | An interface or entry point, such as a user interface or an API gateway. |
+| Control | An object that manages the flow, such as a controller. |
+| Entity | An object that represents data or stored information. |
+| Database | A database, drawn as a cylinder. |
+| Collections | A collection of objects. |
+| Queue | A queue. |
+
+N> To see how the shapes look, refer to the participant stereotypes in the [UML Sequence Diagram](./umlSequenceDiagram#participant-stereotypes) page.
 
 ```javascript
 var participants = [
@@ -184,7 +186,7 @@ var messages = [
 
 ![Several messages on one link](./images/umlCommunicationDiagram-images/uml-communication-multiple-messages.png)
 
-N> One arrow is drawn for each link and direction. When messages that go the same way on a link have different types, the arrow shows the type of the message with the lowest sequence number, and a warning is reported. This is an implementation limitation.
+N> When multiple messages with different types share the same link and direction, the component displays a single direction arrow based on the first message (the one with the lowest sequence number), and a warning is reported. Therefore, the arrow may not represent the type of every message. To display message types accurately, avoid mixing synchronous, asynchronous, and reply messages in the same direction on a single link. This is an implementation limitation.
 
 #### Self-links and self-messages
 
@@ -235,8 +237,6 @@ The `type` argument is `'participant'`, `'link'` or `'message'`.
 {% endtabs %}
 
 {% previewsample "https://help.syncfusion.com/code-snippet/diagram-sdk/javascript/umlcommunicationdiagram-2" %}
-
-![Runtime operations](./images/umlCommunicationDiagram-images/uml-communication-runtime-operations.png)
 
 ### Interactive editing
 
@@ -300,8 +300,8 @@ The restrictions and limitations of the communication diagram are of three kinds
 | Implementation limitation | The sequence numbers are not generated. The diagram only validates and displays the numbers that you provide. |
 | Implementation limitation | The diagram needs at least one participant to render. |
 | Implementation limitation | The model is read when the diagram is created. Use the runtime methods to change it afterwards. |
-| Implementation limitation | The participants are not laid out automatically. A participant without `offsetX` and `offsetY` is placed on a simple grid. |
-| Implementation limitation | One arrow is drawn for each link and direction, and its type is the type of the first message. |
+| Implementation limitation | Automatic layout is not supported. A participant without `offsetX` and `offsetY` gets a default position on a simple grid. |
+| Implementation limitation | One arrow is drawn for each link and direction, and its type is the type of the first message, so it may not match the other messages. |
 | Implementation limitation | A self-link is always orthogonal. |
 | Implementation limitation | The communication diagram and the UML sequence diagram cannot be converted to each other. |
 | Recommended practice | Use the numbering scheme of your design, such as `1`, `1.1`, `1.2`, `2`, so that the order is easy to follow. |
