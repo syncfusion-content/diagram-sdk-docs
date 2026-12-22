@@ -72,13 +72,21 @@ The following properties control state appearance and behavior:
 
 | Properties | Purpose |
 |---|---|
-| `id`, `name`, `type` | Give each state a unique ID, set its displayed name, and choose its kind. Names are not required for final states. If `type` is omitted, it is inferred from the number of regions. |
+| `id` | Give the state a unique ID. |
+| `name` | Set the state name displayed in the diagram. Names are not required for final states. |
+| `type` | Choose the state kind. If omitted, the Diagram infers it from the number of regions. |
 | `offsetX`, `offsetY` | Set the state's position. For a state inside a region, the position is relative to that region. |
 | `width`, `height` | Set the state size. If omitted, the state is sized to fit its content. |
-| `regions`, `regionOrientation`, `isExpanded` | Add nested regions, arrange them side by side (`Vertical`, the default) or stacked (`Horizontal`), and choose whether a composite or orthogonal state is expanded. |
-| `behaviors`, `internalTransitions` | Show entry, do, or exit descriptions and transitions inside the state's compartment. These descriptions are not executed. |
-| `connectionPoints`, `submachineId` | Attach entry and exit points to a state boundary, or reference a machine in `submachines`. |
-| `style`, `textStyle`, `showBehaviors` | Customize the state's fill and outline, text, and behavior-compartment visibility. |
+| `regions` | Add nested regions to a composite or orthogonal state. |
+| `regionOrientation` | Arrange regions side by side (`Vertical`, the default) or stacked (`Horizontal`). |
+| `isExpanded` | Choose whether a composite or orthogonal state is expanded. |
+| `behaviors` | Show entry, do, or exit descriptions in the state's compartment. These descriptions are not executed. |
+| `internalTransitions` | Add transitions displayed inside the state's compartment. These descriptions are not executed. |
+| `connectionPoints` | Attach entry and exit points to the state's boundary. |
+| `submachineId` | Reference a machine in `submachines`. |
+| `style` | Customize the state's fill and outline. |
+| `textStyle` | Customize the state's text. |
+| `showBehaviors` | Choose whether the behavior compartment is visible. |
 
 ### Pseudostate types
 
@@ -103,9 +111,14 @@ Use these properties to identify and customize pseudostate elements:
 
 | Properties | Purpose |
 |---|---|
-| `id`, `type`, `offsetX`, `offsetY` | Identify the pseudostate, choose its shape, and set its position. The default type is `Initial`. |
-| `orientation`, `width`, `height` | Set a Fork or Join bar's direction and length. Other pseudostates have fixed sizes; EntryPoint and ExitPoint are attached to a state's `connectionPoints`. If omitted, bar orientation can be inferred from connected transitions. |
-| `name`, `style`, `textStyle` | Set a name for an entry or exit point, or customize the shape and its text. Other pseudostate names are not generally displayed. |
+| `id` | Give the pseudostate a unique ID. |
+| `type` | Choose the pseudostate shape. The default type is `Initial`. |
+| `offsetX`, `offsetY` | Set the pseudostate position. |
+| `orientation` | Set a Fork or Join bar's direction. If omitted, it can be inferred from connected transitions. |
+| `width`, `height` | Set the length of a Fork or Join bar. Other pseudostates have fixed sizes. |
+| `name` | Set a name for an EntryPoint or ExitPoint. Other pseudostate names are not generally displayed. |
+| `style` | Customize the pseudostate shape. |
+| `textStyle` | Customize the pseudostate text. |
 
 ## Regions
 
@@ -152,8 +165,11 @@ Each region has an ID unique within its owning state and can display a `name` as
 
 | Properties | Purpose |
 |---|---|
-| `id`, `name` | Identify the region and set its optional title. |
-| `states`, `pseudostates`, `transitions` | Hold the region's child elements and connections. |
+| `id` | Give the region a unique ID within its owning state. |
+| `name` | Set the optional region title. |
+| `states` | Hold the region's state elements. |
+| `pseudostates` | Hold the region's pseudostate elements. |
+| `transitions` | Hold the region's transition elements. |
 | `textStyle` | Format the region title. |
 
 ## Transitions
@@ -179,12 +195,21 @@ Use these properties to define and customize transitions:
 
 | Properties | Purpose |
 |---|---|
-| `id`, `sourceId`, `targetId` | Identify the transition and connect it to existing states or pseudostates. |
-| `trigger` or `triggers`, `guard`, `effect` | Describe the transition label. Multiple `triggers` appear separated by commas and take precedence over `trigger`. Omit a trigger for a completion transition. Use **else** as a choice's default guard. |
-| `eventType`, `specification` | Describe a Call, Change, Signal, Time, or AnyReceive event. Use **when(...)** for a Change condition and **after(...)** for a Time expression. The Diagram displays this information; it does not execute it. |
-| `kind`, `labelDisplay` | Choose External, Local, or Internal behavior and override the default label display for this transition. Model an internal transition in the state's `internalTransitions` collection. |
-| `sourcePortId`, `targetPortId`, `connectorType` | Choose connection points and connector routing when you need more control over the transition path. Orthogonal routing is the default. |
-| `style`, `textStyle` | Customize the transition line and its label. |
+| `id` | Give the transition a unique ID. |
+| `sourceId` | Set the existing state or pseudostate from which the transition starts. |
+| `targetId` | Set the existing state or pseudostate at which the transition ends. |
+| `trigger` or `triggers` | Describe an event that starts the transition. Multiple `triggers` appear separated by commas and take precedence over `trigger`. |
+| `guard` | Specify a condition that must be true for the transition. Use **else** as a choice's default guard. |
+| `effect` | Describe behavior executed when the transition occurs. |
+| `eventType` | Describe a Call, Change, Signal, Time, or AnyReceive event. |
+| `specification` | Store the event condition or time expression. Use **when(...)** for a Change condition and **after(...)** for a Time expression. |
+| `kind` | Choose External, Local, or Internal behavior. |
+| `labelDisplay` | Override the default label display for this transition. |
+| `sourcePortId` | Choose the source connection point when needed. |
+| `targetPortId` | Choose the target connection point when needed. |
+| `connectorType` | Choose the transition routing. Orthogonal routing is the default. |
+| `style` | Customize the transition line. |
+| `textStyle` | Customize the transition label text. |
 
 ## Behaviors and notes
 
@@ -192,9 +217,23 @@ Behaviors add descriptive text to a state's Entry, Do, and Exit compartments. No
 
 | Properties | Purpose |
 |---|---|
-| `behaviors` (`type`, `behavior`) | Add Entry, Do, or Exit descriptions to a state. |
-| `internalTransitions` (`id`, `trigger` or `triggers`, `guard`, `effect`, `eventType`, `specification`) | Describe transitions shown inside a state's compartment rather than as connector lines. |
-| `notes` (`id`, `text`, `annotatedElementIds`, `offsetX`, `offsetY`, `width`, `height`, `style`) | Add a folded-corner note, position and size it, and draw dashed links to the listed element IDs. |
+| `behaviors` | Add Entry, Do, or Exit descriptions to a state. |
+| `behaviors.type` | Set whether the behavior is Entry, Do, or Exit. |
+| `behaviors.behavior` | Set the descriptive text for the behavior. |
+| `internalTransitions` | Add transitions shown inside a state's compartment rather than as connector lines. |
+| `internalTransitions.id` | Give the internal transition a unique ID. |
+| `internalTransitions.trigger` or `internalTransitions.triggers` | Describe the event that starts the transition. Multiple triggers appear separated by commas and take precedence over a single trigger. |
+| `internalTransitions.guard` | Describe the condition that must be true for the internal transition. |
+| `internalTransitions.effect` | Describe the behavior associated with the internal transition. |
+| `internalTransitions.eventType` | Describe a Call, Change, Signal, Time, or AnyReceive event. |
+| `internalTransitions.specification` | Store the event condition or time expression. |
+| `notes` | Add folded-corner explanatory notes to the diagram. |
+| `notes.id` | Give the note a unique ID. |
+| `notes.text` | Set the text displayed in the note. |
+| `notes.annotatedElementIds` | Draw dashed links from the note to diagram elements listed by ID. |
+| `notes.offsetX`, `notes.offsetY` | Set the note's position. |
+| `notes.width`, `notes.height` | Set the note's size. |
+| `notes.style` | Customize the note's appearance. |
 
 ## Customize the diagram
 
@@ -206,7 +245,10 @@ Diagram-wide settings control collections, validation, labels, and behavior comp
 
 | Setting | Purpose |
 |---|---|
-| `states`, `pseudostates`, `transitions`, `notes` | Store the diagram's top-level elements. Nested elements belong in a region. |
+| `states` | Store the diagram's top-level states. Nested states belong in a region. |
+| `pseudostates` | Store the diagram's top-level pseudostates. |
+| `transitions` | Store the diagram's top-level transitions. |
+| `notes` | Store the diagram's notes. |
 | `submachines` | Store machine definitions used by a Submachine state. |
 | `validationMode` | Choose `Strict` (default), `Warn`, or `None`. See [Validation and events](#validation-and-events). |
 | `labelDisplay` | Choose which parts of transition labels are shown by default. |
