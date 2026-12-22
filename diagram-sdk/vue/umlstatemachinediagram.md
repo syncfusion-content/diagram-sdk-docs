@@ -58,7 +58,7 @@ Entry and exit point symbols represent connection points on a composite, orthogo
 
 ### State types
 
-Use the `type` property to choose the state kind. If omitted, the Diagram infers the kind from the number of regions.
+States represent the object or process conditions in a state machine. Use the `type` property to choose the state kind. If omitted, the Diagram infers the kind from the number of regions.
 
 | State type | Appearance and use |
 |---|---|
@@ -68,9 +68,21 @@ Use the `type` property to choose the state kind. If omitted, the Diagram infers
 | `Final` | A 28-by-28 final-state ring and center disc. A final state has no name and cannot have outgoing transitions, behaviors, or internal transitions. |
 | `Submachine` | A rounded state with a boxed-plus marker. Set `submachineId` to the ID of a machine in the root model's `submachines` collection. A submachine state cannot contain regions. |
 
+The following properties control state appearance and behavior:
+
+| Properties | Purpose |
+|---|---|
+| `id`, `name`, `type` | Give each state a unique ID, set its displayed name, and choose its kind. Names are not required for final states. If `type` is omitted, it is inferred from the number of regions. |
+| `offsetX`, `offsetY` | Set the state's position. For a state inside a region, the position is relative to that region. |
+| `width`, `height` | Set the state size. If omitted, the state is sized to fit its content. |
+| `regions`, `regionOrientation`, `isExpanded` | Add nested regions, arrange them side by side (`Vertical`, the default) or stacked (`Horizontal`), and choose whether a composite or orthogonal state is expanded. |
+| `behaviors`, `internalTransitions` | Show entry, do, or exit descriptions and transitions inside the state's compartment. These descriptions are not executed. |
+| `connectionPoints`, `submachineId` | Attach entry and exit points to a state boundary, or reference a machine in `submachines`. |
+| `style`, `textStyle`, `showBehaviors` | Customize the state's fill and outline, text, and behavior-compartment visibility. |
+
 ### Pseudostate types
 
-Most pseudostates connect transitions. Entry and exit points attach to a state's boundary. Choose the pseudostate's `type` from the options below.
+Pseudostates mark control-flow points such as the beginning of a region, a decision, or a parallel split. Entry and exit points attach to a state's boundary. Choose the pseudostate's `type` from the options below.
 
 | Pseudostate type | Appearance and use |
 |---|---|
@@ -87,13 +99,17 @@ Most pseudostates connect transitions. Entry and exit points attach to a state's
 
 The listed dimensions are the default rendered sizes. Initial, choice, junction, history, and terminate pseudostates have fixed sizes. Entry and exit points are fixed-size ports attached to their owner. Fork and join bars can be resized only along their length: horizontal bars change `width`, and vertical bars change `height`.
 
-## Regions, transitions, and notes
+Use these properties to identify and customize pseudostate elements:
 
-| Element | Description |
+| Properties | Purpose |
 |---|---|
-| `Region` | A transparent container inside an expanded composite or orthogonal state. It owns states, pseudostates, and transitions and can display a `name` as its title. Regions are not independently draggable or selectable. |
-| `Transition` | An orthogonal connector by default, with an open arrow at its target. Its label can show a trigger, guard, and effect. |
-| `Note` | A folded-corner note with text. `annotatedElementIds` adds dashed links from the note to the referenced elements. |
+| `id`, `type`, `offsetX`, `offsetY` | Identify the pseudostate, choose its shape, and set its position. The default type is `Initial`. |
+| `orientation`, `width`, `height` | Set a Fork or Join bar's direction and length. Other pseudostates have fixed sizes; EntryPoint and ExitPoint are attached to a state's `connectionPoints`. If omitted, bar orientation can be inferred from connected transitions. |
+| `name`, `style`, `textStyle` | Set a name for an entry or exit point, or customize the shape and its text. Other pseudostate names are not generally displayed. |
+
+## Regions
+
+Regions divide a composite or orthogonal state into separate areas. A region owns its states, pseudostates, and transitions. Regions are transparent containers and are not independently draggable or selectable.
 
 ### Region orientation
 
@@ -132,7 +148,17 @@ const note = {
 
 Add `compositeState` to the root `states` array and `note` to `notes` in `umlStateMachineDiagramModel`. Set the state type to `UmlStateType.Orthogonal` and provide at least two regions to model concurrent regions.
 
-## Transition labels and event types
+Each region has an ID unique within its owning state and can display a `name` as its title. It uses the following properties:
+
+| Properties | Purpose |
+|---|---|
+| `id`, `name` | Identify the region and set its optional title. |
+| `states`, `pseudostates`, `transitions` | Hold the region's child elements and connections. |
+| `textStyle` | Format the region title. |
+
+## Transitions
+
+Transitions connect states and pseudostates to describe movement through the diagram. An orthogonal connector is used by default and points to the target with an open arrow.
 
 ### Transition label options
 
@@ -149,11 +175,34 @@ The `eventType` setting supports `Call`, `Change`, `Signal`, `Time`, and `AnyRec
 
 The `kind` setting supports `External`, `Local`, and `Internal`. Internal transitions are represented in a state's `internalTransitions` collection and displayed in the state compartment.
 
+Use these properties to define and customize transitions:
+
+| Properties | Purpose |
+|---|---|
+| `id`, `sourceId`, `targetId` | Identify the transition and connect it to existing states or pseudostates. |
+| `trigger` or `triggers`, `guard`, `effect` | Describe the transition label. Multiple `triggers` appear separated by commas and take precedence over `trigger`. Omit a trigger for a completion transition. Use **else** as a choice's default guard. |
+| `eventType`, `specification` | Describe a Call, Change, Signal, Time, or AnyReceive event. Use **when(...)** for a Change condition and **after(...)** for a Time expression. The Diagram displays this information; it does not execute it. |
+| `kind`, `labelDisplay` | Choose External, Local, or Internal behavior and override the default label display for this transition. Model an internal transition in the state's `internalTransitions` collection. |
+| `sourcePortId`, `targetPortId`, `connectorType` | Choose connection points and connector routing when you need more control over the transition path. Orthogonal routing is the default. |
+| `style`, `textStyle` | Customize the transition line and its label. |
+
+## Behaviors and notes
+
+Behaviors add descriptive text to a state's Entry, Do, and Exit compartments. Notes add explanatory text and can link to diagram elements. The Diagram does not execute behavior text.
+
+| Properties | Purpose |
+|---|---|
+| `behaviors` (`type`, `behavior`) | Add Entry, Do, or Exit descriptions to a state. |
+| `internalTransitions` (`id`, `trigger` or `triggers`, `guard`, `effect`, `eventType`, `specification`) | Describe transitions shown inside a state's compartment rather than as connector lines. |
+| `notes` (`id`, `text`, `annotatedElementIds`, `offsetX`, `offsetY`, `width`, `height`, `style`) | Add a folded-corner note, position and size it, and draw dashed links to the listed element IDs. |
+
 ## Customize the diagram
 
 The `umlStateMachineDiagramModel` in the first example holds the diagram data. Put top-level elements in the matching collections. Place elements that belong inside a composite or orthogonal state in that state's `regions` collection. Give every element a unique ID so transitions and notes can refer to it.
 
 ### Diagram-wide settings
+
+Diagram-wide settings control collections, validation, labels, and behavior compartments for the whole state machine.
 
 | Setting | Purpose |
 |---|---|
@@ -162,20 +211,6 @@ The `umlStateMachineDiagramModel` in the first example holds the diagram data. P
 | `validationMode` | Choose `Strict` (default), `Warn`, or `None`. See [Validation and events](#validation-and-events). |
 | `labelDisplay` | Choose which parts of transition labels are shown by default. |
 | `showBehaviors` | Show or hide behavior compartments by default. A state can override this setting. |
-
-### States and regions
-
-| Properties | Purpose |
-|---|---|
-| `id`, `name`, `type` | Identify the state, set its displayed name, and choose its kind. Names are not required for final states. If `type` is omitted, it is inferred from the number of regions. |
-| `offsetX`, `offsetY` | Set the state's position. For a state inside a region, the position is relative to that region. |
-| `width`, `height` | Set the state size. If omitted, the state is sized to fit its content. |
-| `regions`, `regionOrientation`, `isExpanded` | Add nested regions, arrange them side by side (`Vertical`, the default) or stacked (`Horizontal`), and choose whether a composite or orthogonal state is expanded. |
-| `behaviors`, `internalTransitions` | Show entry, do, or exit descriptions and transitions inside the state's compartment. These descriptions are not executed. |
-| `connectionPoints`, `submachineId` | Attach entry and exit points to a state boundary, or reference a machine in `submachines`. |
-| `style`, `textStyle`, `showBehaviors` | Customize the state's fill and outline, text, and behavior-compartment visibility. |
-
-Each region has an ID (unique within its owning state) and optional `name`, with its own `states`, `pseudostates`, and `transitions`. Use `textStyle` to format the region title.
 
 To customize the `Playing` state from the first example, update the state in the `model` declared before creating the Diagram:
 
@@ -188,33 +223,6 @@ if (playing) {
     playing.textStyle = { color: '#1F2937', fontSize: 14, bold: true };
 }
 ```
-
-### Pseudostates
-
-| Properties | Purpose |
-|---|---|
-| `id`, `type`, `offsetX`, `offsetY` | Identify the pseudostate, choose its shape, and set its position. The default type is `Initial`. |
-| `orientation`, `width`, `height` | Set a Fork or Join bar's direction and length. Other pseudostates have fixed sizes; EntryPoint and ExitPoint are attached to a state's `connectionPoints`. If omitted, bar orientation can be inferred from connected transitions. |
-| `name`, `style`, `textStyle` | Set a name for an entry or exit point, or customize the shape and its text. Other pseudostate names are not generally displayed. |
-
-### Transitions
-
-| Properties | Purpose |
-|---|---|
-| `id`, `sourceId`, `targetId` | Identify the transition and connect it to existing states or pseudostates. |
-| `trigger` or `triggers`, `guard`, `effect` | Describe the transition label. Multiple `triggers` appear separated by commas and take precedence over `trigger`. Omit a trigger for a completion transition. Use **else** as a choice's default guard. |
-| `eventType`, `specification` | Describe a Call, Change, Signal, Time, or AnyReceive event. Use **when(...)** for a Change condition and **after(...)** for a Time expression. The Diagram displays this information; it does not execute it. |
-| `kind`, `labelDisplay` | Choose External, Local, or Internal behavior and override the default label display for this transition. Model an internal transition in the state's `internalTransitions` collection. |
-| `sourcePortId`, `targetPortId`, `connectorType` | Choose connection points and connector routing when you need more control over the transition path. Orthogonal routing is the default. |
-| `style`, `textStyle` | Customize the transition line and its label. |
-
-### Behaviors and notes
-
-| Properties | Purpose |
-|---|---|
-| `behaviors` (`type`, `behavior`) | Add Entry, Do, or Exit descriptions to a state. They are displayed as text, not executed. |
-| `internalTransitions` (`id`, `trigger` or `triggers`, `guard`, `effect`, `eventType`, `specification`) | Describe transitions shown inside a state's compartment rather than as connector lines. |
-| `notes` (`id`, `text`, `annotatedElementIds`, `offsetX`, `offsetY`, `width`, `height`, `style`) | Add a note, position and size it, and draw dashed links to the listed element IDs. |
 
 ## Update a rendered diagram
 
@@ -258,7 +266,7 @@ diagramInstance.removeStateMachineElement(UmlStateMachineElementType.State, 'pau
 
 ### Validation modes
 
-Choose `validationMode` on the model to decide how the Diagram handles invalid changes:
+Validation rules check IDs, transition endpoints, state structure, pseudostates, and regions. Choose `validationMode` on the model to decide how the Diagram handles invalid changes:
 
 | Mode | Result |
 |---|---|
@@ -266,9 +274,11 @@ Choose `validationMode` on the model to decide how the Diagram handles invalid c
 | `Warn` | Reports violations and allows the change. |
 | `None` | Turns validation off. |
 
-The Diagram checks IDs, transition endpoints, state structure, pseudostates, and regions. Call `validateStateMachine()` to check the current model and get a list of violations without changing the Diagram.
+Call `validateStateMachine()` to check the current model and get a list of violations without changing the Diagram.
 
 ### Events
+
+State-machine events let the application monitor element changes and validation results:
 
 | Event | Use it to |
 |---|---|
