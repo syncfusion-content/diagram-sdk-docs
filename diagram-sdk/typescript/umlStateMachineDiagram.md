@@ -1,6 +1,6 @@
 ---
 layout: post
-title: UML State Machine in TypeScript Diagram | Syncfusion®
+title: UML State Machine Diagram | Syncfusion®
 description: Learn how to create UML state machine diagrams in the Syncfusion® TypeScript Diagram using states, pseudostates, regions, transitions, and notes.
 control: UML State Machine
 platform: diagram-sdk
@@ -8,7 +8,7 @@ documentation: ug
 domainurl: https://help.syncfusion.com/diagram-sdk
 ---
 
-# UML State Machine in TypeScript Diagram
+# UML State Machine Diagram
 
 A UML state machine diagram shows the states of an object or process and the transitions between them. Use it to describe a workflow, a device lifecycle, or another process that changes state in response to events.
 
@@ -30,6 +30,7 @@ Diagram.Inject(UmlStateMachine);
 ## Create a state machine
 
 Set the `umlStateMachineDiagramModel` property to describe the diagram. Each state and pseudostate has an ID. Transitions refer to those IDs through `sourceId` and `targetId`.
+Do not use the **sm_** prefix or duplicate IDs. The Diagram reserves the **sm_** prefix for its generated elements.
 
 The following example creates an initial pseudostate, two named states, a final state, and transitions. It also shows an entry behavior, an internal transition, and a note linked to a state.
 
@@ -71,12 +72,12 @@ Most pseudostates connect transitions. Entry and exit points attach to a state's
 | Element type | Appearance and use |
 |---|---|
 | `Initial` | A 20-by-20 filled black circle that marks the start of a region. It has one outgoing transition and no incoming transition. |
-| `Choice` | A 36-by-36 diamond for branching based on guards. Each outgoing transition should have a guard; use `else` for the default branch. |
+| `Choice` | A 36-by-36 diamond for branching based on guards. Each outgoing transition should have a guard; use **else** for the default branch. |
 | `Junction` | A 12-by-12 filled black circle for joining or splitting transition paths. |
 | `Fork` | A filled black bar, 80 by 8 or 8 by 80, that splits one incoming transition into parallel transitions. |
 | `Join` | A filled black bar, 80 by 8 or 8 by 80, that synchronizes parallel incoming transitions into one outgoing transition. |
-| `ShallowHistory` | A 24-by-24 circle marked `H` that represents the most recently active direct substate of a region. |
-| `DeepHistory` | A 24-by-24 circle marked `H*` that represents the most recently active nested state configuration. |
+| `ShallowHistory` | A 24-by-24 circle marked **H** that represents the most recently active direct substate of a region. |
+| `DeepHistory` | A 24-by-24 circle marked **H*** that represents the most recently active nested state configuration. |
 | `EntryPoint` | A 12-by-12 circular connection point on the left border of its owning state. Add it to the state's `connectionPoints` collection. |
 | `ExitPoint` | A 12-by-12 X-marked connection point on the right border of its owning state. Add it to the state's `connectionPoints` collection. |
 | `Terminate` | A 20-by-20 crossed shape that terminates the flow. It cannot have outgoing transitions. |
@@ -141,7 +142,7 @@ The `labelDisplay` setting controls which parts of a transition label are visibl
 | `TriggerOnly` | Trigger only. |
 | `None` | No label. |
 
-The `eventType` setting supports `Call`, `Change`, `Signal`, `Time`, and `AnyReceive`. For `Change`, set `specification` to the condition text; for `Time`, set it to the time expression. These values are displayed as model information and do not run behavior.
+The `eventType` setting supports `Call`, `Change`, `Signal`, `Time`, and `AnyReceive`. Type **when(...)** or **after(...)** in `specification` yourself for a Change or Time expression. The Diagram shows the text exactly as supplied and does not add or execute the expressions.
 
 The `kind` setting supports `External`, `Local`, and `Internal`. Internal transitions are represented in a state's `internalTransitions` collection and displayed in the state compartment.
 
@@ -173,10 +174,10 @@ The `umlStateMachineDiagramModel` in the first example holds the diagram data. P
 
 Each region has an ID (unique within its owning state) and optional `name`, with its own `states`, `pseudostates`, and `transitions`. Use `textStyle` to format the region title.
 
-To customize the `Playing` state from the first example, change its size and fill before creating the Diagram:
+To customize the `Playing` state from the first example, update the state in the `model` declared before creating the Diagram:
 
 ```typescript
-const playing = model.states.find((state) => state.id === 'playing');
+const playing = model.states[1];
 if (playing) {
     playing.width = 160;
     playing.height = 90;
@@ -198,8 +199,8 @@ if (playing) {
 | Properties | Purpose |
 |---|---|
 | `id`, `sourceId`, `targetId` | Identify the transition and connect it to existing states or pseudostates. |
-| `trigger` or `triggers`, `guard`, `effect` | Describe the transition label. Multiple `triggers` appear separated by commas and take precedence over `trigger`. Omit a trigger for a completion transition. Use `else` as a choice's default guard. |
-| `eventType`, `specification` | Describe a Call, Change, Signal, Time, or AnyReceive event. Use `when(...)` for a Change condition and `after(...)` for a Time expression. The Diagram displays this information; it does not execute it. |
+| `trigger` or `triggers`, `guard`, `effect` | Describe the transition label. Multiple `triggers` appear separated by commas and take precedence over `trigger`. Omit a trigger for a completion transition. Use **else** as a choice's default guard. |
+| `eventType`, `specification` | Describe a Call, Change, Signal, Time, or AnyReceive event. Use **when(...)** for a Change condition and **after(...)** for a Time expression. The Diagram displays this information; it does not execute it. |
 | `kind`, `labelDisplay` | Choose External, Local, or Internal behavior and override the default label display for this transition. Model an internal transition in the state's `internalTransitions` collection. |
 | `sourcePortId`, `targetPortId`, `connectorType` | Choose connection points and connector routing when you need more control over the transition path. Orthogonal routing is the default. |
 | `style`, `textStyle` | Customize the transition line and its label. |

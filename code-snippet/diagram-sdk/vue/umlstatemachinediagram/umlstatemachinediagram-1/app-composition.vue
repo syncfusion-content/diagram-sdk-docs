@@ -1,16 +1,16 @@
 <template>
   <div id="app">
-    <ejs-diagram ref="diagramRef" id="diagram" width="100%" height="500px" />
+    <ejs-diagram id="diagram" width="100%" height="500px" :umlStateMachineDiagramModel="model" />
   </div>
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue';
-import { Diagram, DiagramComponent as EjsDiagram } from '@syncfusion/ej2-vue-diagrams';
+import { DiagramComponent as EjsDiagram } from '@syncfusion/ej2-vue-diagrams';
+import { provide } from 'vue';
 import { UmlStateBehaviorType, UmlStateMachine, UmlStatePseudostateType, UmlStateType } from '@syncfusion/ej2-diagrams';
-Diagram.Inject(UmlStateMachine);
 
-const diagramRef = ref(null);
+provide('diagram', [UmlStateMachine]);
+
 const model = {
   states: [
     { id: 'idle', name: 'Idle', offsetX: 180, offsetY: 180,
@@ -29,12 +29,6 @@ const model = {
   ],
   notes: [{ id: 'note', text: 'Trigger labels are descriptive', annotatedElementIds: ['playing'], offsetX: 460, offsetY: 300 }]
 };
-
-onMounted(() => {
-  const diagramInstance = diagramRef.value.ej2Instances;
-  diagramInstance.umlStateMachineDiagramModel = model;
-  diagramInstance.updateFromModel();
-});
 </script>
 
 <style>
