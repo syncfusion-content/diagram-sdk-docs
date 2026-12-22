@@ -1,13 +1,20 @@
-import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
-import { DiagramComponent, DiagramModule } from '@syncfusion/ej2-angular-diagrams';
+import { Component, ViewEncapsulation } from '@angular/core';
+import { DiagramModule, UmlStateMachineService } from '@syncfusion/ej2-angular-diagrams';
 import {
-  Diagram, UmlStateBehaviorType, UmlStateMachine, UmlStateMachineDiagramModel,
+  UmlStateBehaviorType, UmlStateMachineDiagramModel,
   UmlStatePseudostateType, UmlStateType
 } from '@syncfusion/ej2-diagrams';
 
-Diagram.Inject(UmlStateMachine);
-
-const model: UmlStateMachineDiagramModel = {
+@Component({
+  imports: [DiagramModule],
+  standalone: true,
+  selector: 'app-container',
+  providers: [UmlStateMachineService],
+  template: `<ejs-diagram id="diagram" width="100%" height="500px" [umlStateMachineDiagramModel]="model"></ejs-diagram>`,
+  encapsulation: ViewEncapsulation.None,
+})
+export class AppComponent {
+  public model: UmlStateMachineDiagramModel = {
   states: [
     { id: 'idle', name: 'Idle', offsetX: 180, offsetY: 180,
       behaviors: [{ type: UmlStateBehaviorType.Entry, behavior: 'reset()' }] },
@@ -24,23 +31,5 @@ const model: UmlStateMachineDiagramModel = {
     { id: 'stop', sourceId: 'playing', targetId: 'stopped', trigger: 'stop' }
   ],
   notes: [{ id: 'note', text: 'Trigger labels are descriptive', annotatedElementIds: ['playing'], offsetX: 460, offsetY: 300 }]
-};
-
-@Component({
-  imports: [DiagramModule],
-  standalone: true,
-  selector: 'app-container',
-  template: `<ejs-diagram #diagram id="diagram" width="100%" height="500px" (created)="diagramCreated()">
-             </ejs-diagram>`,
-  encapsulation: ViewEncapsulation.None,
-})
-export class AppComponent {
-  @ViewChild('diagram', { static: false })
-  public diagram?: DiagramComponent;
-  public diagramCreated(): void {
-    if (this.diagram) {
-      this.diagram.umlStateMachineDiagramModel = model;
-      this.diagram.updateFromModel();
-    }
-  }
+  };
 }

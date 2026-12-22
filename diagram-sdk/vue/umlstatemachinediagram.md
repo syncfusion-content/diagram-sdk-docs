@@ -1,6 +1,6 @@
 ---
 layout: post
-title: UML State Machine in Vue Diagram | Syncfusion®
+title: UML State Machine Diagram in Vue Diagram | Syncfusion®
 description: Learn how to create UML state machine diagrams in the Syncfusion® Vue Diagram using states, pseudostates, regions, transitions, and notes.
 control: UML State Machine
 platform: diagram-sdk
@@ -8,7 +8,7 @@ documentation: ug
 domainurl: https://help.syncfusion.com/diagram-sdk
 ---
 
-# UML State Machine in Vue Diagram
+# UML State Machine Diagram in Vue Diagram
 
 A UML state machine diagram shows the states of an object or process and the transitions between them. Use it to describe a workflow, a device lifecycle, or another process that changes state in response to events.
 
@@ -20,17 +20,20 @@ The Vue Diagram component draws a state machine from a model of states, pseudost
 
 ## Inject the UML state machine module
 
-Import and inject the module before creating the Diagram:
+Add `UmlStateMachine` to the Vue component's `diagram` provider:
 
 ```javascript
-import { Diagram } from '@syncfusion/ej2-vue-diagrams';
 import { UmlStateMachine } from '@syncfusion/ej2-diagrams';
-Diagram.Inject(UmlStateMachine);
+
+provide: {
+    diagram: [UmlStateMachine]
+}
 ```
 
 ## Create a state machine
 
 Set the `umlStateMachineDiagramModel` property to describe the diagram. Each state and pseudostate has an ID. Transitions refer to those IDs through `sourceId` and `targetId`.
+Do not use the `sm_` prefix or duplicate IDs. The Diagram reserves the `sm_` prefix for its generated elements.
 
 The following example creates an initial pseudostate, two named states, a final state, and transitions. It also shows an entry behavior, an internal transition, and a note linked to a state.
 
@@ -142,7 +145,7 @@ The `labelDisplay` setting controls which parts of a transition label are visibl
 | `TriggerOnly` | Trigger only. |
 | `None` | No label. |
 
-The `eventType` setting supports `Call`, `Change`, `Signal`, `Time`, and `AnyReceive`. For `Change`, set `specification` to the condition text; for `Time`, set it to the time expression. These values are displayed as model information and do not run behavior.
+The `eventType` setting supports `Call`, `Change`, `Signal`, `Time`, and `AnyReceive`. Type `when(...)` or `after(...)` in `specification` yourself for a Change or Time expression. The Diagram shows the text exactly as supplied and does not add or execute the expressions.
 
 The `kind` setting supports `External`, `Local`, and `Internal`. Internal transitions are represented in a state's `internalTransitions` collection and displayed in the state compartment.
 
@@ -174,10 +177,10 @@ The `umlStateMachineDiagramModel` in the first example holds the diagram data. P
 
 Each region has an ID (unique within its owning state) and optional `name`, with its own `states`, `pseudostates`, and `transitions`. Use `textStyle` to format the region title.
 
-To customize the `Playing` state from the first example, change its size and fill before creating the Diagram:
+To customize the `Playing` state from the first example, update the state in the `model` declared before creating the Diagram:
 
 ```javascript
-const playing = model.states.find((state) => state.id === 'playing');
+const playing = model.states[1];
 if (playing) {
     playing.width = 160;
     playing.height = 90;

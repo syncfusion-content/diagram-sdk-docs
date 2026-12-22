@@ -1,8 +1,7 @@
 import Vue from 'vue';
-import { Diagram, DiagramPlugin } from '@syncfusion/ej2-vue-diagrams';
+import { DiagramPlugin } from '@syncfusion/ej2-vue-diagrams';
 import { UmlStateBehaviorType, UmlStateMachine, UmlStatePseudostateType, UmlStateType } from '@syncfusion/ej2-diagrams';
 Vue.use(DiagramPlugin);
-Diagram.Inject(UmlStateMachine);
 
 const model = {
   states: [
@@ -27,15 +26,15 @@ new Vue({
     el: '#app',
     template: `
     <div id="app">
-        <ejs-diagram ref="diagramRef" id="diagram" width="100%" height="500px"/>
+        <ejs-diagram id="diagram" width="100%" height="500px" :umlStateMachineDiagramModel="model"/>
     </div>
     `,
-      data() {
-      return {};
+  data() {
+    return {
+      model
+    };
   },
-  mounted() {
-    const diagramInstance = this.$refs.diagramRef.ej2Instances;
-    diagramInstance.umlStateMachineDiagramModel = model;
-    diagramInstance.updateFromModel();
-  },
+  provide: {
+    diagram: [UmlStateMachine]
+  }
 });

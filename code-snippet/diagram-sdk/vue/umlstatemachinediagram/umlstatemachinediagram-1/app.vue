@@ -1,13 +1,12 @@
 <template>
   <div id="app">
-    <ejs-diagram ref="diagramRef" id="diagram" width="100%" height="500px" />
+    <ejs-diagram id="diagram" width="100%" height="500px" :umlStateMachineDiagramModel="model" />
   </div>
 </template>
 
 <script>
-import { Diagram, DiagramComponent } from '@syncfusion/ej2-vue-diagrams';
+import { DiagramComponent } from '@syncfusion/ej2-vue-diagrams';
 import { UmlStateBehaviorType, UmlStateMachine, UmlStatePseudostateType, UmlStateType } from '@syncfusion/ej2-diagrams';
-Diagram.Inject(UmlStateMachine);
 
 const model = {
   states: [
@@ -31,10 +30,13 @@ const model = {
 export default {
   name: 'App',
   components: { 'ejs-diagram': DiagramComponent },
-  mounted() {
-    const diagramInstance = this.$refs.diagramRef.ej2Instances;
-    diagramInstance.umlStateMachineDiagramModel = model;
-    diagramInstance.updateFromModel();
+  provide: {
+    diagram: [UmlStateMachine]
+  },
+  data() {
+    return {
+      model
+    };
   }
 };
 </script>

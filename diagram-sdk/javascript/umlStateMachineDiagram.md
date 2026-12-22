@@ -1,6 +1,6 @@
 ---
 layout: post
-title: UML State Machine in JavaScript Diagram | Syncfusion®
+title: UML State Machine Diagram in JavaScript Diagram | Syncfusion®
 description: Learn how to create UML state machine diagrams in the Syncfusion® JavaScript Diagram using states, pseudostates, regions, transitions, and notes.
 control: UML State Machine
 platform: diagram-sdk
@@ -8,7 +8,7 @@ documentation: ug
 domainurl: https://help.syncfusion.com/diagram-sdk
 ---
 
-# UML State Machine in JavaScript Diagram
+# UML State Machine Diagram in JavaScript Diagram
 
 A UML state machine diagram shows the states of an object or process and the transitions between them. Use it to describe a workflow, a device lifecycle, or another process that changes state in response to events.
 
@@ -29,6 +29,7 @@ ej.diagrams.Diagram.Inject(ej.diagrams.UmlStateMachine);
 ## Create a state machine
 
 Set the `umlStateMachineDiagramModel` property to describe the diagram. Each state and pseudostate has an ID. Transitions refer to those IDs through `sourceId` and `targetId`.
+Do not use the `sm_` prefix or duplicate IDs. The Diagram reserves the `sm_` prefix for its generated elements.
 
 The following example creates an initial pseudostate, two named states, a final state, and transitions. It also shows an entry behavior, an internal transition, and a note linked to a state.
 
@@ -99,9 +100,10 @@ By default (`Vertical`), regions are arranged side by side. Set `regionOrientati
 A composite state contains one region. An orthogonal state contains two or more regions. Add each region's states, pseudostates, and transitions to its `regions` collection:
 
 ```javascript
-const { UmlStatePseudostateType, UmlStateType } = ej.diagrams;
+var UmlStatePseudostateType = ej.diagrams.UmlStatePseudostateType;
+var UmlStateType = ej.diagrams.UmlStateType;
 
-const compositeState = {
+var compositeState = {
     id: 'session',
     name: 'Session',
     type: UmlStateType.Composite,
@@ -116,7 +118,7 @@ const compositeState = {
     }]
 };
 
-const note = {
+var note = {
     id: 'sessionNote',
     text: 'The session starts in Ready',
     annotatedElementIds: ['session'],
@@ -140,7 +142,7 @@ The `labelDisplay` setting controls which parts of a transition label are visibl
 | `TriggerOnly` | Trigger only. |
 | `None` | No label. |
 
-The `eventType` setting supports `Call`, `Change`, `Signal`, `Time`, and `AnyReceive`. For `Change`, set `specification` to the condition text; for `Time`, set it to the time expression. These values are displayed as model information and do not run behavior.
+The `eventType` setting supports `Call`, `Change`, `Signal`, `Time`, and `AnyReceive`. Type `when(...)` or `after(...)` in `specification` yourself for a Change or Time expression. The Diagram shows the text exactly as supplied and does not add or execute the expressions.
 
 The `kind` setting supports `External`, `Local`, and `Internal`. Internal transitions are represented in a state's `internalTransitions` collection and displayed in the state compartment.
 
@@ -172,10 +174,10 @@ The `umlStateMachineDiagramModel` in the first example holds the diagram data. P
 
 Each region has an ID (unique within its owning state) and optional `name`, with its own `states`, `pseudostates`, and `transitions`. Use `textStyle` to format the region title.
 
-To customize the `Playing` state from the first example, change its size and fill before creating the Diagram:
+To customize the `Playing` state from the first example, update the state in the `model` declared before creating the Diagram:
 
 ```javascript
-const playing = model.states.find((state) => state.id === 'playing');
+var playing = model.states[1];
 if (playing) {
     playing.width = 160;
     playing.height = 90;
@@ -238,12 +240,12 @@ diagramInstance.addStateMachineElement(UmlStateMachineElementType.State, {
     offsetY: 280
 });
 
-const paused = diagramInstance.getStateMachineElement(UmlStateMachineElementType.State, 'paused');
+var paused = diagramInstance.getStateMachineElement(UmlStateMachineElementType.State, 'paused');
 diagramInstance.updateStateMachineElement(UmlStateMachineElementType.State, 'paused', {
     name: 'On hold'
 });
 
-const violations = diagramInstance.validateStateMachine();
+var violations = diagramInstance.validateStateMachine();
 console.log(paused, violations);
 
 diagramInstance.removeStateMachineElement(UmlStateMachineElementType.State, 'paused');

@@ -30,6 +30,7 @@ The following services can be injected based on the required features:
 - `SymmetricLayoutService`: Required when rendering symmetric layouts.
 - `UndoRedoService`: Required when supporting undo and redo actions.
 - `Ej1SerializationService`: Required when loading EJ1 Diagram JSON in EJ2 diagrams.
+- `UmlStateMachineService`: Required when using UML State Machine diagrams.
 
 ## Inject diagram services
 

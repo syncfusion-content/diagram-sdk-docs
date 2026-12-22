@@ -13,7 +13,7 @@ System.config({
         "syncfusion:": "https://cdn.syncfusion.com/ej2/36.1.28/"
     },
     map: {
-        main: "index.ts",
+        main: "index.js",
         typescript: "https://unpkg.com/typescript@2.2.2/lib/typescript.js",
         "@syncfusion/ej2-base": "syncfusion:ej2-base/dist/ej2-base.umd.min.js",
         "@syncfusion/ej2-data": "syncfusion:ej2-data/dist/ej2-data.umd.min.js",
@@ -32,7 +32,7 @@ System.config({
     }
 });
 
-System.import('index.ts').catch(console.error.bind(console)).then(function () {
+System.import('index.js').catch(console.error.bind(console)).then(function () {
     document.getElementById('loader').style.display = "none";
     document.getElementById('container').style.visibility = "visible";
 });
