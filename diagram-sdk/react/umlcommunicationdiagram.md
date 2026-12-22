@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/diagram-sdk
 
 # UML Communication Diagram in React Diagram
 
-A UML communication diagram is an interaction diagram that shows how objects work together to complete a task. It focuses on the structure of the collaboration: which objects are connected and which numbered messages travel between them. The Syncfusion® React Diagram component creates communication diagrams from a [UmlCommunicationDiagramModel](https://ej2.syncfusion.com/react/documentation/api/diagram/umlCommunicationDiagramModel). To use it, assign the model to the [umlCommunicationDiagramModel](https://ej2.syncfusion.com/react/documentation/api/diagram#umlcommunicationdiagrammodel) property of the `DiagramComponent`.
+A UML communication diagram is an interaction diagram that shows how objects work together to complete a task. It focuses on the structure of the collaboration: which objects are connected and which numbered messages travel between them. The Syncfusion® React Diagram component creates communication diagrams from a `UmlCommunicationDiagramModel`. To use it, assign the model to the `umlCommunicationDiagramModel` property of the `DiagramComponent`.
 
 ## Structure of a communication diagram
 
@@ -18,89 +18,22 @@ A communication diagram model has three collections that refer to each other by 
 
 | Collection | Item | Purpose |
 |---|---|---|
-| participants | [UmlCommunicationParticipantModel](https://ej2.syncfusion.com/react/documentation/api/diagram/umlCommunicationParticipantModel) | The objects that take part in the interaction. Each participant is rendered as a node. |
-| links | [UmlCommunicationLinkModel](https://ej2.syncfusion.com/react/documentation/api/diagram/umlCommunicationLinkModel) | The connections between two participants. Each link is rendered as a connector. |
-| messages | [UmlCommunicationMessageModel](https://ej2.syncfusion.com/react/documentation/api/diagram/umlCommunicationMessageModel) | The numbered messages sent over a link. Each message is rendered as text next to its link, with a direction arrow. |
+| participants | `UmlCommunicationParticipantModel` | The objects that take part in the interaction. Each participant is rendered as a node. |
+| links | `UmlCommunicationLinkModel` | The connections between two participants. Each link is rendered as a connector. |
+| messages | `UmlCommunicationMessageModel` | The numbered messages sent over a link. Each message is rendered as text next to its link, with a direction arrow. |
 
-N> Every `id` must be unique across participants, links and messages.
+N> Every `id` must be unique across participants, links and messages, and must not match the `id` of another node or connector in the diagram.
 
 ## Getting started
 
 The following example creates a communication diagram with four participants, four links and six messages. It uses an actor and a database participant, messages in both directions, the three message types, and a self-message.
 
 {% tabs %}
+{% highlight js tabtitle="index.jsx" %}
+{% include code-snippet/diagram-sdk/react/umlcommunicationdiagram/umlcommunicationdiagram-1/app/index.jsx %}
+{% endhighlight %}
 {% highlight ts tabtitle="index.tsx" %}
-import * as React from "react";
-import * as ReactDOM from "react-dom";
-import { DiagramComponent } from "@syncfusion/ej2-react-diagrams";
-import {
-  UmlCommunicationDiagramModel, UmlCommunicationParticipantStereotype,
-  UmlCommunicationMessageDirection, UmlCommunicationMessageType
-} from "@syncfusion/ej2-diagrams";
-
-// Define the model for the UML Communication Diagram
-const umlCommunicationDiagramModel: UmlCommunicationDiagramModel = {
-  // Participants are the objects that take part in the interaction
-  participants: [
-    {
-      id: 'customer', // Unique identifier of the participant
-      content: 'Customer', // Label of the participant
-      stereotype: UmlCommunicationParticipantStereotype.Actor, // Shape of the participant
-      offsetX: 120, offsetY: 150, width: 60, height: 90
-    },
-    { id: 'atm', content: 'ATM', offsetX: 450, offsetY: 150, width: 140, height: 50 },
-    {
-      id: 'bank',
-      instanceName: 'bank', // Label is built as "instanceName : classifierName" when content is empty
-      classifierName: 'BankServer',
-      offsetX: 800, offsetY: 150, width: 200, height: 50
-    },
-    {
-      id: 'accounts', content: 'Accounts',
-      stereotype: UmlCommunicationParticipantStereotype.Database,
-      offsetX: 800, offsetY: 380, width: 80, height: 70
-    }
-  ],
-  // Links connect two participants. A link from a participant to itself draws a loop
-  links: [
-    { id: 'customerAtm', sourceID: 'customer', targetID: 'atm' },
-    { id: 'atmBank', sourceID: 'atm', targetID: 'bank' },
-    { id: 'bankAccounts', sourceID: 'bank', targetID: 'accounts' },
-    { id: 'atmSelf', sourceID: 'atm', targetID: 'atm' }
-  ],
-  // Messages travel over links. Each message has a sequence number
-  messages: [
-    { id: 'm1', linkID: 'customerAtm', sequenceNumber: '1', content: 'Insert card' },
-    {
-      id: 'm2', linkID: 'customerAtm', sequenceNumber: '4', content: 'Cash',
-      direction: UmlCommunicationMessageDirection.TargetToSource, // Flows from the link target to its source
-      type: UmlCommunicationMessageType.Reply
-    },
-    { id: 'm3', linkID: 'atmSelf', sequenceNumber: '1.1', content: 'Read card' },
-    { id: 'm4', linkID: 'atmBank', sequenceNumber: '2', content: 'Check PIN' },
-    {
-      id: 'm5', linkID: 'atmBank', sequenceNumber: '3', content: 'Approved',
-      direction: UmlCommunicationMessageDirection.TargetToSource,
-      type: UmlCommunicationMessageType.Reply
-    },
-    {
-      id: 'm6', linkID: 'bankAccounts', sequenceNumber: '2.1', content: 'Load account',
-      type: UmlCommunicationMessageType.Asynchronous
-    }
-  ]
-};
-
-// initialize Diagram component
-function App() {
-  return (
-    <DiagramComponent id="container"
-      width={'100%'} height={'550px'}
-      umlCommunicationDiagramModel={umlCommunicationDiagramModel}
-    />
-  );
-}
-const root = ReactDOM.createRoot(document.getElementById('diagram'));
-root.render(<App />);
+{% include code-snippet/diagram-sdk/react/umlcommunicationdiagram/umlcommunicationdiagram-1/app/index.tsx %}
 {% endhighlight %}
 {% endtabs %}
 
@@ -108,7 +41,7 @@ root.render(<App />);
 
 ### Participants
 
-A participant represents an object of the interaction. Participants can be positioned manually using the `offsetX` and `offsetY` properties, which set the center of each participant. If the positions are not specified, the component assigns default positions using a simple grid arrangement. Automatic UML communication diagram layout is not supported.
+A participant represents an object of the interaction. Participants can be positioned manually using the `offsetX` and `offsetY` properties, which set the center of each participant. If the positions are not specified, the component assigns default positions using a simple grid arrangement and adds a warning to `validationMessages`. Automatic UML communication diagram layout is not supported.
 
 #### UmlCommunicationParticipantModel properties
 
@@ -116,20 +49,20 @@ A participant represents an object of the interaction. Participants can be posit
 |---|---|---|
 | id | string | A unique identifier of the participant. It is also the `id` of the generated node. |
 | content | string | The label of the participant. When it is empty, the label is built from `instanceName` and `classifierName`. |
-| instanceName | string | The instance name, for example `bank`. |
-| classifierName | string | The classifier name, for example `BankServer`. |
+| instanceName | string | The instance name, for example bank. |
+| classifierName | string | The classifier name, for example BankServer. |
 | stereotype | UmlCommunicationParticipantStereotype | The stereotype that decides the shape of the participant. |
 | offsetX | number | The horizontal position of the center of the participant. |
 | offsetY | number | The vertical position of the center of the participant. |
-| width | number | The width of the participant. The default value is 120. |
-| height | number | The height of the participant. The default value is 50. |
+| width | number | The width of the participant. The default value is **120**. |
+| height | number | The height of the participant. The default value is **50**. |
 | style | ShapeStyleModel | The fill and stroke of the participant. |
 | ports | PointPortModel[] | Optional fixed connection points that links can use through `sourcePortID` and `targetPortID`. |
 | addInfo | Object | Application data. It does not affect the rendering. |
 
 #### Participant stereotypes
 
-The [UmlCommunicationParticipantStereotype](https://ej2.syncfusion.com/react/documentation/api/diagram/umlCommunicationParticipantStereotype) enum defines the shape of a participant.
+The `UmlCommunicationParticipantStereotype` enum defines the shape of a participant.
 
 | Stereotype | Description | Shape |
 |---|---|---|
@@ -149,23 +82,25 @@ const participants = [
 ];
 ```
 
+N> A participant label can also be edited at runtime with the text editor. A participant with `content` accepts any text. A participant without `content` accepts text in the form of its label: instance : Classifier when it has both names, :Classifier when it has only a classifier name, and instance when it has only an instance name. Other text is rejected and the edit is reverted.
+
 ### Links
 
 A link connects a source participant with a target participant. A link carries messages but has no label of its own.
 
 #### UmlCommunicationLinkModel properties
 
-| Property | Type | Default | Description |
-|---|---|---|---|
-| id | string | undefined | A unique identifier of the link. It is also the `id` of the generated connector. |
-| sourceID | string | undefined | The `id` of the source participant. |
-| targetID | string | undefined | The `id` of the target participant. |
-| sourcePortID | string | undefined | Optional port `id` on the source participant. For advanced use. |
-| targetPortID | string | undefined | Optional port `id` on the target participant. For advanced use. |
-| type | Segments | 'Straight' | The routing type of the connector. |
-| style | StrokeStyleModel | {} | The stroke of the connector. |
-| arrowStyle | TextStyleModel | {} | The text style of the direction arrows, for example `color` and `fontSize`. It applies to the arrows of both directions. |
-| addInfo | Object | undefined | Application data. It does not affect the rendering. |
+| Property | Type | Description |
+| --- | --- | --- |
+| id | string | A unique identifier of the link. It is also the `id` of the generated connector. |
+| sourceID | string | The `id` of the source participant. |
+| targetID | string | The `id` of the target participant. |
+| sourcePortID | string | Optional port `id` on the source participant. For advanced use. |
+| targetPortID | string | Optional port `id` on the target participant. For advanced use. |
+| type | Segments | The routing type of the connector. The default is **Straight**. |
+| style | StrokeStyleModel | The stroke of the connector. |
+| arrowStyle | TextStyleModel | The text style of the direction arrows, for example color and fontSize. It applies to the arrows of both directions. |
+| addInfo | Object | Application data. It does not affect the rendering. |
 
 N> The following applies to links,
 <br/>* A link whose `sourceID` and `targetID` name the same participant is a self-link. It is drawn as a loop and is always orthogonal, whatever `type` is set to.
@@ -173,27 +108,27 @@ N> The following applies to links,
 
 ### Messages
 
-A message is shown as text with a sequence number, such as `1.1: Read card`, next to its link. One direction arrow is drawn for each direction of a link, and the messages of that direction are stacked behind the arrow.
+A message is shown as text with a sequence number, such as 1.1: Read card, next to its link. One direction arrow is drawn for each direction of a link, and the messages of that direction are stacked behind the arrow.
 
 #### UmlCommunicationMessageModel properties
 
-| Property | Type | Default | Description |
-|---|---|---|---|
-| id | string | undefined | A unique identifier of the message. |
-| linkID | string | undefined | The `id` of the link that carries the message. |
-| sequenceNumber | string | undefined | The sequence number, for example `1`, `1.1` or `2a`. It is required and is never read from `content`. |
-| content | string | '' | The text of the message. |
-| direction | UmlCommunicationMessageDirection | 'SourceToTarget' | The direction of the message relative to its link. |
-| type | UmlCommunicationMessageType | 'Synchronous' | The type of the message. It decides the arrow character. |
-| style | TextStyleModel | {} | The text style of the message, for example `color`, `fontSize`, `bold` and `fontFamily`. |
+| Property | Type | Description |
+| --- | --- | --- |
+| id | string | A unique identifier of the message. |
+| linkID | string | The `id` of the link that carries the message. |
+| sequenceNumber | string | The sequence number, for example 1, 1.1 or 2a. It is required and is never read from `content`. |
+| content | string | The text of the message. |
+| direction | UmlCommunicationMessageDirection | The direction of the message relative to its link. The default is **SourceToTarget**. |
+| type | UmlCommunicationMessageType | The type of the message. It decides the arrow character. The default is **Synchronous**. |
+| style | TextStyleModel | The text style of the message, for example color, fontSize, bold and fontFamily. |
 
 N> The diagram does not generate or renumber sequence numbers. You provide them in `sequenceNumber`.
 
-N> A message can also be edited at runtime with the text editor. The text must follow the syntax `seq_no: content`, for example `1.1: Validate card`. The model is updated only when the syntax is valid. If the syntax is invalid, the edit is reverted.
+N> A message can also be edited at runtime with the text editor. Text in the form seq_no: content, for example 1.1: Validate card, updates both the sequence number and the content. Any other text updates only the content and keeps the sequence number. Empty text is rejected and the edit is reverted.
 
 #### Message direction
 
-The [UmlCommunicationMessageDirection](https://ej2.syncfusion.com/react/documentation/api/diagram/umlCommunicationMessageDirection) enum sets the direction of a message relative to the link it belongs to.
+The `UmlCommunicationMessageDirection` enum sets the direction of a message relative to the link it belongs to.
 
 | Value | Description |
 |---|---|
@@ -202,7 +137,7 @@ The [UmlCommunicationMessageDirection](https://ej2.syncfusion.com/react/document
 
 #### Message types
 
-The [UmlCommunicationMessageType](https://ej2.syncfusion.com/react/documentation/api/diagram/umlCommunicationMessageType) enum sets the type of a message. Each type has its own arrow character.
+The `UmlCommunicationMessageType` enum sets the type of a message. Each type has its own arrow character.
 
 | Value | Description | Example |
 |---|---|---|
@@ -248,73 +183,23 @@ After the diagram is created, change the model with these methods of the Diagram
 
 | Method | Description |
 |---|---|
-| addCommunicationElement(type, element): boolean | Adds a participant, link or message. Returns `true` when the element was added. |
-| updateCommunicationElement(type, element): boolean | Updates the properties given in `element` for the element whose `id` matches. The `id` is not changed. Returns `true` when the element was updated. |
-| removeCommunicationElement(type, id): boolean | Removes the element with the given `id`. Returns `true` when the element was removed. |
+| addCommunicationElement(type, element): boolean | Adds a participant, link or message. Returns **true** when the element was added. |
+| updateCommunicationElement(type, element): boolean | Updates the properties given in `element` for the element whose `id` matches. The `id` is not changed. Returns **true** when the element was updated. |
+| removeCommunicationElement(type, id): boolean | Removes the element with the given `id`. Returns **true** when the element was removed. |
 
-The `type` argument is `'participant'`, `'link'` or `'message'`.
+The type argument is participant, link or message.
 
 * Removing a participant also removes its links and the messages of those links.
 * Removing a link also removes its messages.
-* A method returns `false` when the diagram has no communication model, the `id` is missing or already used, the element is not found, or the new element cannot be rendered. In the last case the model is restored to its earlier state.
+* A method returns **false** when the diagram has no communication model, the `id` is missing or already used, the element is not found, or the new element cannot be rendered. In the last case the model is restored to its earlier state.
 * The methods do not run a layout. Give a new participant `offsetX` and `offsetY`.
 
 {% tabs %}
+{% highlight js tabtitle="index.jsx" %}
+{% include code-snippet/diagram-sdk/react/umlcommunicationdiagram/umlcommunicationdiagram-2/app/index.jsx %}
+{% endhighlight %}
 {% highlight ts tabtitle="index.tsx" %}
-import * as React from "react";
-import * as ReactDOM from "react-dom";
-import { DiagramComponent } from "@syncfusion/ej2-react-diagrams";
-import { UmlCommunicationDiagramModel, UmlCommunicationParticipantStereotype } from "@syncfusion/ej2-diagrams";
-
-const umlCommunicationDiagramModel: UmlCommunicationDiagramModel = {
-  participants: [
-    { id: 'user', content: 'User', stereotype: UmlCommunicationParticipantStereotype.Actor, offsetX: 120, offsetY: 150, width: 60, height: 90 },
-    { id: 'app', content: 'Application', offsetX: 450, offsetY: 150, width: 140, height: 50 },
-    { id: 'service', content: 'Service', offsetX: 780, offsetY: 150, width: 140, height: 50 }
-  ],
-  links: [
-    { id: 'userApp', sourceID: 'user', targetID: 'app' },
-    { id: 'appService', sourceID: 'app', targetID: 'service' }
-  ],
-  messages: [
-    { id: 'm1', linkID: 'userApp', sequenceNumber: '1', content: 'Request' },
-    { id: 'm2', linkID: 'appService', sequenceNumber: '2', content: 'Fetch data' }
-  ]
-};
-
-let count: number = 0;
-
-function App() {
-  let diagramInstance: DiagramComponent;
-  // Adds a participant, the link to it and a message. Each call returns true when the element is accepted
-  const add = () => {
-    count++;
-    diagramInstance.addCommunicationElement('participant', { id: 'audit' + count, content: 'Audit ' + count, offsetX: 450, offsetY: 350, width: 140, height: 50 });
-    diagramInstance.addCommunicationElement('link', { id: 'auditLink' + count, sourceID: 'app', targetID: 'audit' + count });
-    diagramInstance.addCommunicationElement('message', { id: 'auditMsg' + count, linkID: 'auditLink' + count, sequenceNumber: '3.' + count, content: 'Log request' });
-  };
-  // Updates the changed properties of the element selected by its id
-  const update = () => {
-    diagramInstance.updateCommunicationElement('message', { id: 'm1', content: 'Request (updated)' });
-  };
-  // Removes a participant together with its links and messages
-  const remove = () => {
-    diagramInstance.removeCommunicationElement('participant', 'service');
-  };
-  return (
-    <div>
-      <button onClick={add}>Add participant</button>
-      <button onClick={update}>Update message</button>
-      <button onClick={remove}>Remove participant</button>
-      <DiagramComponent id="container" ref={(diagram) => (diagramInstance = diagram)}
-        width={'100%'} height={'450px'}
-        umlCommunicationDiagramModel={umlCommunicationDiagramModel}
-      />
-    </div>
-  );
-}
-const root = ReactDOM.createRoot(document.getElementById('diagram'));
-root.render(<App />);
+{% include code-snippet/diagram-sdk/react/umlcommunicationdiagram/umlcommunicationdiagram-2/app/index.tsx %}
 {% endhighlight %}
 {% endtabs %}
 
@@ -324,7 +209,7 @@ Use the `style` properties and `baseDistance` to change the appearance of the di
 
 | Element | Property | Customizes |
 |---|---|---|
-| Model | baseDistance | The distance in pixels between a link and its direction arrows. The default is `0`. |
+| Model | baseDistance | The distance in pixels between a link and its direction arrows. The default is **0**. |
 | Participant | style | The fill and stroke of the participant. |
 | Link | style | The stroke of the link. |
 | Link | arrowStyle | The text style of the direction arrows. |
@@ -332,61 +217,11 @@ Use the `style` properties and `baseDistance` to change the appearance of the di
 | Message | style | The text style of the message. |
 
 {% tabs %}
+{% highlight js tabtitle="index.jsx" %}
+{% include code-snippet/diagram-sdk/react/umlcommunicationdiagram/umlcommunicationdiagram-3/app/index.jsx %}
+{% endhighlight %}
 {% highlight ts tabtitle="index.tsx" %}
-import * as React from "react";
-import * as ReactDOM from "react-dom";
-import { DiagramComponent } from "@syncfusion/ej2-react-diagrams";
-import { UmlCommunicationDiagramModel, UmlCommunicationMessageDirection, UmlCommunicationMessageType } from "@syncfusion/ej2-diagrams";
-
-const umlCommunicationDiagramModel: UmlCommunicationDiagramModel = {
-  // Distance in pixels between a link and its direction arrows
-  baseDistance: 8,
-  participants: [
-    {
-      id: 'client', content: 'Client', offsetX: 150, offsetY: 150, width: 140, height: 50,
-      // Fill and stroke of the participant
-      style: { fill: '#E3F2FD', strokeColor: '#1976D2', strokeWidth: 2 }
-    },
-    {
-      id: 'server', content: 'Server', offsetX: 600, offsetY: 150, width: 140, height: 50,
-      style: { fill: '#E8F5E9', strokeColor: '#388E3C', strokeWidth: 2 }
-    },
-    { id: 'store', content: 'Store', offsetX: 600, offsetY: 380, width: 140, height: 50 }
-  ],
-  links: [
-    {
-      id: 'clientServer', sourceID: 'client', targetID: 'server',
-      style: { strokeColor: '#1976D2', strokeWidth: 3 }, // Stroke of the link
-      arrowStyle: { color: '#1976D2', fontSize: 28 } // Text style of the direction arrows
-    },
-    // The routing type of the link
-    { id: 'serverStore', sourceID: 'server', targetID: 'store', type: 'Orthogonal' }
-  ],
-  messages: [
-    {
-      id: 'm1', linkID: 'clientServer', sequenceNumber: '1', content: 'Login',
-      style: { color: '#1976D2', bold: true, fontSize: 14 } // Text style of the message
-    },
-    {
-      id: 'm2', linkID: 'clientServer', sequenceNumber: '2', content: 'Token',
-      direction: UmlCommunicationMessageDirection.TargetToSource,
-      type: UmlCommunicationMessageType.Reply,
-      style: { color: '#388E3C', fontFamily: 'Georgia' }
-    },
-    { id: 'm3', linkID: 'serverStore', sequenceNumber: '1.1', content: 'Save session' }
-  ]
-};
-
-function App() {
-  return (
-    <DiagramComponent id="container"
-      width={'100%'} height={'500px'}
-      umlCommunicationDiagramModel={umlCommunicationDiagramModel}
-    />
-  );
-}
-const root = ReactDOM.createRoot(document.getElementById('diagram'));
-root.render(<App />);
+{% include code-snippet/diagram-sdk/react/umlcommunicationdiagram/umlcommunicationdiagram-3/app/index.tsx %}
 {% endhighlight %}
 {% endtabs %}
 
@@ -395,8 +230,10 @@ root.render(<App />);
 The diagram validates the model when it renders and when a runtime method is called. Items that cannot be rendered are skipped, and the problems found are collected in the `validationMessages` property of the model, where each entry names the `id` of the item.
 
 ```typescript
+import { UmlCommunicationDiagram } from '@syncfusion/ej2-diagrams';
+
 // Read the messages of the last validation. diagramInstance is the DiagramComponent reference
-console.log(diagramInstance.umlCommunicationDiagramModel.validationMessages);
+console.log((diagramInstance.umlCommunicationDiagramModel as UmlCommunicationDiagram).validationMessages);
 ```
 
 ## See also
