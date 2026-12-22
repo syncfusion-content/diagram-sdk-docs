@@ -22,7 +22,7 @@ A communication diagram model has three collections that refer to each other by 
 | links | [UmlCommunicationLinkModel](https://ej2.syncfusion.com/documentation/api/diagram/umlCommunicationLinkModel) | The connections between two participants. Each link is rendered as a connector. |
 | messages | [UmlCommunicationMessageModel](https://ej2.syncfusion.com/documentation/api/diagram/umlCommunicationMessageModel) | The numbered messages sent over a link. Each message is rendered as text next to its link, with a direction arrow. |
 
-N> Every `id` must be unique across participants, links and messages.
+N> Every `id` must be unique across participants, links and messages, and must not match the `id` of another node or connector in the diagram.
 
 ## Getting started
 
@@ -104,7 +104,7 @@ diagram.appendTo('#element');
 
 ### Participants
 
-A participant represents an object of the interaction. Participants can be positioned manually using the `offsetX` and `offsetY` properties, which set the center of each participant. If the positions are not specified, the component assigns default positions using a simple grid arrangement. Automatic UML communication diagram layout is not supported.
+A participant represents an object of the interaction. Participants can be positioned manually using the `offsetX` and `offsetY` properties, which set the center of each participant. If the positions are not specified, the component assigns default positions using a simple grid arrangement and adds a warning to `validationMessages`. Automatic UML communication diagram layout is not supported.
 
 #### UmlCommunicationParticipantModel properties
 
@@ -145,23 +145,25 @@ const participants = [
 ];
 ```
 
+N> A participant label can also be edited at runtime with the text editor. A participant with `content` accepts any text. A participant without `content` accepts text in the form of its label: `instance : Classifier` when it has both names, `:Classifier` when it has only a classifier name, and `instance` when it has only an instance name. Other text is rejected and the edit is reverted.
+
 ### Links
 
 A link connects a source participant with a target participant. A link carries messages but has no label of its own.
 
 #### UmlCommunicationLinkModel properties
 
-| Property | Type | Default | Description |
-|---|---|---|---|
-| id | string | undefined | A unique identifier of the link. It is also the `id` of the generated connector. |
-| sourceID | string | undefined | The `id` of the source participant. |
-| targetID | string | undefined | The `id` of the target participant. |
-| sourcePortID | string | undefined | Optional port `id` on the source participant. For advanced use. |
-| targetPortID | string | undefined | Optional port `id` on the target participant. For advanced use. |
-| type | Segments | 'Straight' | The routing type of the connector. |
-| style | StrokeStyleModel | {} | The stroke of the connector. |
-| arrowStyle | TextStyleModel | {} | The text style of the direction arrows, for example `color` and `fontSize`. It applies to the arrows of both directions. |
-| addInfo | Object | undefined | Application data. It does not affect the rendering. |
+| Property | Type | Description |
+| --- | --- | --- |
+| id | string | A unique identifier of the link. It is also the `id` of the generated connector. |
+| sourceID | string | The `id` of the source participant. |
+| targetID | string | The `id` of the target participant. |
+| sourcePortID | string | Optional port `id` on the source participant. For advanced use. |
+| targetPortID | string | Optional port `id` on the target participant. For advanced use. |
+| type | Segments | The routing type of the connector. The default is `Straight`. |
+| style | StrokeStyleModel | The stroke of the connector. |
+| arrowStyle | TextStyleModel | The text style of the direction arrows, for example `color` and `fontSize`. It applies to the arrows of both directions. |
+| addInfo | Object | Application data. It does not affect the rendering. |
 
 N> The following applies to links,
 <br/>* A link whose `sourceID` and `targetID` name the same participant is a self-link. It is drawn as a loop and is always orthogonal, whatever `type` is set to.
@@ -173,19 +175,19 @@ A message is shown as text with a sequence number, such as `1.1: Read card`, nex
 
 #### UmlCommunicationMessageModel properties
 
-| Property | Type | Default | Description |
-|---|---|---|---|
-| id | string | undefined | A unique identifier of the message. |
-| linkID | string | undefined | The `id` of the link that carries the message. |
-| sequenceNumber | string | undefined | The sequence number, for example `1`, `1.1` or `2a`. It is required and is never read from `content`. |
-| content | string | '' | The text of the message. |
-| direction | UmlCommunicationMessageDirection | 'SourceToTarget' | The direction of the message relative to its link. |
-| type | UmlCommunicationMessageType | 'Synchronous' | The type of the message. It decides the arrow character. |
-| style | TextStyleModel | {} | The text style of the message, for example `color`, `fontSize`, `bold` and `fontFamily`. |
+| Property | Type | Description |
+| --- | --- | --- |
+| id | string | A unique identifier of the message. |
+| linkID | string | The `id` of the link that carries the message. |
+| sequenceNumber | string | The sequence number, for example `1`, `1.1` or `2a`. It is required and is never read from `content`. |
+| content | string | The text of the message. |
+| direction | UmlCommunicationMessageDirection | The direction of the message relative to its link. The default is `SourceToTarget`. |
+| type | UmlCommunicationMessageType | The type of the message. It decides the arrow character. The default is `Synchronous`. |
+| style | TextStyleModel | The text style of the message, for example `color`, `fontSize`, `bold` and `fontFamily`. |
 
 N> The diagram does not generate or renumber sequence numbers. You provide them in `sequenceNumber`.
 
-N> A message can also be edited at runtime with the text editor. The text must follow the syntax `seq_no: content`, for example `1.1: Validate card`. The model is updated only when the syntax is valid. If the syntax is invalid, the edit is reverted.
+N> A message can also be edited at runtime with the text editor. Text in the form `seq_no: content`, for example `1.1: Validate card`, updates both the sequence number and the content. Any other text updates only the content and keeps the sequence number. Empty text is rejected and the edit is reverted.
 
 #### Message direction
 
@@ -286,7 +288,7 @@ let count: number = 0;
 // Adds a participant, the link to it and a message. Each call returns true when the element is accepted
 document.getElementById('add').onclick = (): void => {
   count++;
-  diagram.addCommunicationElement('participant', { id: 'audit' + count, content: 'Audit ' + count, offsetX: 450, offsetY: 350, width: 140, height: 50 });
+  diagram.addCommunicationElement('participant', { id: 'audit' + count, content: 'Audit ' + count, offsetX: 250 + count * 180, offsetY: 350, width: 140, height: 50 });
   diagram.addCommunicationElement('link', { id: 'auditLink' + count, sourceID: 'app', targetID: 'audit' + count });
   diagram.addCommunicationElement('message', { id: 'auditMsg' + count, linkID: 'auditLink' + count, sequenceNumber: '3.' + count, content: 'Log request' });
 };
@@ -382,8 +384,10 @@ diagram.appendTo('#element');
 The diagram validates the model when it renders and when a runtime method is called. Items that cannot be rendered are skipped, and the problems found are collected in the `validationMessages` property of the model, where each entry names the `id` of the item.
 
 ```typescript
+import { UmlCommunicationDiagram } from '@syncfusion/ej2-diagrams';
+
 // Read the messages of the last validation
-console.log(diagram.umlCommunicationDiagramModel.validationMessages);
+console.log((diagram.umlCommunicationDiagramModel as UmlCommunicationDiagram).validationMessages);
 ```
 
 ## See also
