@@ -43,14 +43,12 @@ The following example creates a communication diagram with four participants, fo
 
 A participant represents an object of the interaction. Participants can be positioned manually using the `offsetX` and `offsetY` properties, which set the center of each participant. If the positions are not specified, the component assigns default positions using a simple grid arrangement and adds a warning to `validationMessages`. Automatic UML communication diagram layout is not supported.
 
-#### UmlCommunicationParticipantModel properties
-
 | Property | Type | Description |
 |---|---|---|
 | id | string | A unique identifier of the participant. It is also the `id` of the generated node. |
 | content | string | The label of the participant. When it is empty, the label is built from `instanceName` and `classifierName`. |
-| instanceName | string | The instance name, for example bank. |
-| classifierName | string | The classifier name, for example BankServer. |
+| instanceName | string | The instance name. |
+| classifierName | string | The classifier name. |
 | stereotype | UmlCommunicationParticipantStereotype | The stereotype that decides the shape of the participant. |
 | offsetX | number | The horizontal position of the center of the participant. |
 | offsetY | number | The vertical position of the center of the participant. |
@@ -60,16 +58,14 @@ A participant represents an object of the interaction. Participants can be posit
 | ports | PointPortModel[] | Optional fixed connection points that links can use through `sourcePortID` and `targetPortID`. |
 | addInfo | Object | Application data. It does not affect the rendering. |
 
-#### Participant stereotypes
-
 The `UmlCommunicationParticipantStereotype` enum defines the shape of a participant.
 
 | Stereotype | Description | Shape |
 |---|---|---|
 | Object | A labelled rectangle. This is the default. | ![Object stereotype](../images/umlCommunicationDiagram-images/uml-communication-stereotype-object.png) |
 | Actor | An external person or system. | ![Actor stereotype](../images/umlCommunicationDiagram-images/uml-communication-stereotype-actor.png) |
-| Boundary | An interface or entry point, such as a user interface or an API gateway. | ![Boundary stereotype](../images/umlCommunicationDiagram-images/uml-communication-stereotype-boundary.png) |
-| Control | An object that manages the flow, such as a controller. | ![Control stereotype](../images/umlCommunicationDiagram-images/uml-communication-stereotype-control.png) |
+| Boundary | An interface or entry point. | ![Boundary stereotype](../images/umlCommunicationDiagram-images/uml-communication-stereotype-boundary.png) |
+| Control | An object that manages the flow. | ![Control stereotype](../images/umlCommunicationDiagram-images/uml-communication-stereotype-control.png) |
 | Entity | An object that represents data or stored information. | ![Entity stereotype](../images/umlCommunicationDiagram-images/uml-communication-stereotype-entity.png) |
 | Database | A database, drawn as a cylinder. | ![Database stereotype](../images/umlCommunicationDiagram-images/uml-communication-stereotype-database.png) |
 | Collections | A collection of objects. | ![Collections stereotype](../images/umlCommunicationDiagram-images/uml-communication-stereotype-collections.png) |
@@ -88,8 +84,6 @@ N> A participant label can also be edited at runtime with the text editor. A par
 
 A link connects a source participant with a target participant. A link carries messages but has no label of its own.
 
-#### UmlCommunicationLinkModel properties
-
 | Property | Type | Description |
 | --- | --- | --- |
 | id | string | A unique identifier of the link. It is also the `id` of the generated connector. |
@@ -99,7 +93,7 @@ A link connects a source participant with a target participant. A link carries m
 | targetPortID | string | Optional port `id` on the target participant. For advanced use. |
 | type | Segments | The routing type of the connector. The default is **Straight**. |
 | style | StrokeStyleModel | The stroke of the connector. |
-| arrowStyle | TextStyleModel | The text style of the direction arrows, for example color and fontSize. It applies to the arrows of both directions. |
+| arrowStyle | TextStyleModel | The text style of the direction arrows. |
 | addInfo | Object | Application data. It does not affect the rendering. |
 
 N> The following applies to links,
@@ -108,25 +102,21 @@ N> The following applies to links,
 
 ### Messages
 
-A message is shown as text with a sequence number, such as 1.1: Read card, next to its link. One direction arrow is drawn for each direction of a link, and the messages of that direction are stacked behind the arrow.
-
-#### UmlCommunicationMessageModel properties
+A message is shown as text with a sequence number next to its link. One direction arrow is drawn for each direction of a link, and the messages of that direction are stacked behind the arrow.
 
 | Property | Type | Description |
 | --- | --- | --- |
 | id | string | A unique identifier of the message. |
 | linkID | string | The `id` of the link that carries the message. |
-| sequenceNumber | string | The sequence number, for example 1, 1.1 or 2a. It is required and is never read from `content`. |
+| sequenceNumber | string | The sequence number. It is required and is never read from `content`. |
 | content | string | The text of the message. |
 | direction | UmlCommunicationMessageDirection | The direction of the message relative to its link. The default is **SourceToTarget**. |
 | type | UmlCommunicationMessageType | The type of the message. It decides the arrow character. The default is **Synchronous**. |
-| style | TextStyleModel | The text style of the message, for example color, fontSize, bold and fontFamily. |
+| style | TextStyleModel | The text style of the message. |
 
-N> The diagram does not generate or renumber sequence numbers. You provide them in `sequenceNumber`.
+N> The diagram does not generate or renumber sequence numbers. The sequence numbers are provided in `sequenceNumber`.
 
-N> A message can also be edited at runtime with the text editor. Text in the form seq_no: content, for example 1.1: Validate card, updates both the sequence number and the content. Any other text updates only the content and keeps the sequence number. Empty text is rejected and the edit is reverted.
-
-#### Message direction
+N> A message can also be edited at runtime with the text editor. Text in the form seq_no: content updates both the sequence number and the content. Any other text updates only the content and keeps the sequence number. Empty text is rejected and the edit is reverted.
 
 The `UmlCommunicationMessageDirection` enum sets the direction of a message relative to the link it belongs to.
 
@@ -134,8 +124,6 @@ The `UmlCommunicationMessageDirection` enum sets the direction of a message rela
 |---|---|
 | SourceToTarget | The message flows from the link source to the link target. This is the default. |
 | TargetToSource | The message flows from the link target to the link source. |
-
-#### Message types
 
 The `UmlCommunicationMessageType` enum sets the type of a message. Each type has its own arrow character.
 
