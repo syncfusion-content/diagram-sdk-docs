@@ -275,6 +275,29 @@ The following image illustrates how the text editor looks in an edit mode.
 
 ![Editing Class Diagram](images/ClassEdit.png)
 
+## Reordering members in UML class diagram nodes
+
+You can change the order of the attributes, methods, and enumeration members of a UML Class, Interface, or Enumeration node at runtime by dragging and dropping them. 
+
+* Click a member to select it, and then drag it over another member of the same compartment. A highlighter line shows where the member will be dropped.
+* Release the pointer to move the member to that position. Separator lines move together with the member they belong to.
+* A member can be reordered only within its own compartment. Dropping an attribute on a method, or on another node, is ignored and the order remains unchanged.
+* Each reorder is stored in the diagram history as a single entry, so it can be reverted and restored using undo (`Ctrl+Z`) and redo (`Ctrl+Y`). The history entry uses the cause `UmlChildPositionChanged` in the [`historyChange`](https://ej2.syncfusion.com/javascript/documentation/api/diagram#historychange) event.
+* The new order is saved with the diagram and restored when it is loaded using [`saveDiagram`](https://ej2.syncfusion.com/javascript/documentation/api/diagram#savediagram) and [`loadDiagram`](https://ej2.syncfusion.com/javascript/documentation/api/diagram#loaddiagram).
+
+No additional property is required. The following code example shows a Class and an Interface node whose members can be reordered by dragging and dropping.
+
+{% tabs %}
+{% highlight js tabtitle="index.js" %}
+{% include code-snippet/diagram-sdk/javascript/umldiagramshapes-reorder-cs1/index.js %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/diagram-sdk/javascript/umldiagramshapes-reorder-cs1/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/diagram-sdk/javascript/umldiagramshapes-reorder-cs1" %}
+
 ## UML Activity diagram
 
 An Activity diagram functions as a visual flowchart, illustrating the progression from one activity to the next within a system. Each activity corresponds to a system operation, providing a clear depiction of the sequential flow in a dynamic process.
