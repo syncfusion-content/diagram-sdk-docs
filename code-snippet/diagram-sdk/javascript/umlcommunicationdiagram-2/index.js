@@ -27,7 +27,7 @@ var count = 0;
 // Adds a participant, the link to it and a message. Each call returns true when the element is accepted
 document.getElementById('add').onclick = function () {
   count++;
-  diagram.addCommunicationElement('participant', { id: 'audit' + count, content: 'Audit ' + count, offsetX: 450, offsetY: 350, width: 140, height: 50 });
+  diagram.addCommunicationElement('participant', { id: 'audit' + count, content: 'Audit ' + count, offsetX: 250 + count * 180, offsetY: 350, width: 140, height: 50 });
   diagram.addCommunicationElement('link', { id: 'auditLink' + count, sourceID: 'app', targetID: 'audit' + count });
   diagram.addCommunicationElement('message', { id: 'auditMsg' + count, linkID: 'auditLink' + count, sequenceNumber: '3.' + count, content: 'Log request' });
 };

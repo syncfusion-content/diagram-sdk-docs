@@ -30,70 +30,10 @@ The following example creates a communication diagram with four participants, fo
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
-// Define the model for the UML Communication Diagram
-var umlCommunicationDiagramModel = {
-  // Participants are the objects that take part in the interaction
-  participants: [
-    {
-      id: 'customer', // Unique identifier of the participant
-      content: 'Customer', // Label of the participant
-      stereotype: ej.diagrams.UmlCommunicationParticipantStereotype.Actor, // Shape of the participant
-      offsetX: 120, offsetY: 150, width: 60, height: 90
-    },
-    { id: 'atm', content: 'ATM', offsetX: 450, offsetY: 150, width: 140, height: 50 },
-    {
-      id: 'bank',
-      instanceName: 'bank', // Label is built as "instanceName : classifierName" when content is empty
-      classifierName: 'BankServer',
-      offsetX: 800, offsetY: 150, width: 200, height: 50
-    },
-    {
-      id: 'accounts', content: 'Accounts',
-      stereotype: ej.diagrams.UmlCommunicationParticipantStereotype.Database,
-      offsetX: 800, offsetY: 380, width: 80, height: 70
-    }
-  ],
-  // Links connect two participants. A link from a participant to itself draws a loop
-  links: [
-    { id: 'customerAtm', sourceID: 'customer', targetID: 'atm' },
-    { id: 'atmBank', sourceID: 'atm', targetID: 'bank' },
-    { id: 'bankAccounts', sourceID: 'bank', targetID: 'accounts' },
-    { id: 'atmSelf', sourceID: 'atm', targetID: 'atm' }
-  ],
-  // Messages travel over links. Each message has a sequence number
-  messages: [
-    { id: 'm1', linkID: 'customerAtm', sequenceNumber: '1', content: 'Insert card' },
-    {
-      id: 'm2', linkID: 'customerAtm', sequenceNumber: '4', content: 'Cash',
-      direction: ej.diagrams.UmlCommunicationMessageDirection.TargetToSource, // Flows from the link target to its source
-      type: ej.diagrams.UmlCommunicationMessageType.Reply
-    },
-    { id: 'm3', linkID: 'atmSelf', sequenceNumber: '1.1', content: 'Read card' },
-    { id: 'm4', linkID: 'atmBank', sequenceNumber: '2', content: 'Check PIN' },
-    {
-      id: 'm5', linkID: 'atmBank', sequenceNumber: '3', content: 'Approved',
-      direction: ej.diagrams.UmlCommunicationMessageDirection.TargetToSource,
-      type: ej.diagrams.UmlCommunicationMessageType.Reply
-    },
-    {
-      id: 'm6', linkID: 'bankAccounts', sequenceNumber: '2.1', content: 'Load account',
-      type: ej.diagrams.UmlCommunicationMessageType.Asynchronous
-    }
-  ]
-};
-
-var diagram = new ej.diagrams.Diagram(
-  {
-    width: '100%',
-    height: '550px',
-    // Specifies the model of the UML communication diagram
-    umlCommunicationDiagramModel: umlCommunicationDiagramModel
-  },
-  '#element'
-);
+{% include code-snippet/diagram-sdk/javascript/umlcommunicationdiagram-1/index.js %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-<div id="element"></div>
+{% include code-snippet/diagram-sdk/javascript/umlcommunicationdiagram-1/index.html %}
 {% endhighlight %}
 {% endtabs %}
 
@@ -256,53 +196,10 @@ The `type` argument is `'participant'`, `'link'` or `'message'`.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
-var umlCommunicationDiagramModel = {
-  participants: [
-    { id: 'user', content: 'User', stereotype: ej.diagrams.UmlCommunicationParticipantStereotype.Actor, offsetX: 120, offsetY: 150, width: 60, height: 90 },
-    { id: 'app', content: 'Application', offsetX: 450, offsetY: 150, width: 140, height: 50 },
-    { id: 'service', content: 'Service', offsetX: 780, offsetY: 150, width: 140, height: 50 }
-  ],
-  links: [
-    { id: 'userApp', sourceID: 'user', targetID: 'app' },
-    { id: 'appService', sourceID: 'app', targetID: 'service' }
-  ],
-  messages: [
-    { id: 'm1', linkID: 'userApp', sequenceNumber: '1', content: 'Request' },
-    { id: 'm2', linkID: 'appService', sequenceNumber: '2', content: 'Fetch data' }
-  ]
-};
-
-var diagram = new ej.diagrams.Diagram(
-  {
-    width: '100%',
-    height: '450px',
-    umlCommunicationDiagramModel: umlCommunicationDiagramModel
-  },
-  '#element'
-);
-
-var count = 0;
-// Adds a participant, the link to it and a message. Each call returns true when the element is accepted
-document.getElementById('add').onclick = function () {
-  count++;
-  diagram.addCommunicationElement('participant', { id: 'audit' + count, content: 'Audit ' + count, offsetX: 250 + count * 180, offsetY: 350, width: 140, height: 50 });
-  diagram.addCommunicationElement('link', { id: 'auditLink' + count, sourceID: 'app', targetID: 'audit' + count });
-  diagram.addCommunicationElement('message', { id: 'auditMsg' + count, linkID: 'auditLink' + count, sequenceNumber: '3.' + count, content: 'Log request' });
-};
-// Updates the changed properties of the element selected by its id
-document.getElementById('update').onclick = function () {
-  diagram.updateCommunicationElement('message', { id: 'm1', content: 'Request (updated)' });
-};
-// Removes a participant together with its links and messages
-document.getElementById('remove').onclick = function () {
-  diagram.removeCommunicationElement('participant', 'service');
-};
+{% include code-snippet/diagram-sdk/javascript/umlcommunicationdiagram-2/index.js %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-<button id="add">Add participant</button>
-<button id="update">Update message</button>
-<button id="remove">Remove participant</button>
-<div id="element"></div>
+{% include code-snippet/diagram-sdk/javascript/umlcommunicationdiagram-2/index.html %}
 {% endhighlight %}
 {% endtabs %}
 
@@ -321,56 +218,10 @@ Use the `style` properties and `baseDistance` to change the appearance of the di
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
-var umlCommunicationDiagramModel = {
-  // Distance in pixels between a link and its direction arrows
-  baseDistance: 8,
-  participants: [
-    {
-      id: 'client', content: 'Client', offsetX: 150, offsetY: 150, width: 140, height: 50,
-      // Fill and stroke of the participant
-      style: { fill: '#E3F2FD', strokeColor: '#1976D2', strokeWidth: 2 }
-    },
-    {
-      id: 'server', content: 'Server', offsetX: 600, offsetY: 150, width: 140, height: 50,
-      style: { fill: '#E8F5E9', strokeColor: '#388E3C', strokeWidth: 2 }
-    },
-    { id: 'store', content: 'Store', offsetX: 600, offsetY: 380, width: 140, height: 50 }
-  ],
-  links: [
-    {
-      id: 'clientServer', sourceID: 'client', targetID: 'server',
-      style: { strokeColor: '#1976D2', strokeWidth: 3 }, // Stroke of the link
-      arrowStyle: { color: '#1976D2', fontSize: 28 } // Text style of the direction arrows
-    },
-    // The routing type of the link
-    { id: 'serverStore', sourceID: 'server', targetID: 'store', type: 'Orthogonal' }
-  ],
-  messages: [
-    {
-      id: 'm1', linkID: 'clientServer', sequenceNumber: '1', content: 'Login',
-      style: { color: '#1976D2', bold: true, fontSize: 14 } // Text style of the message
-    },
-    {
-      id: 'm2', linkID: 'clientServer', sequenceNumber: '2', content: 'Token',
-      direction: ej.diagrams.UmlCommunicationMessageDirection.TargetToSource,
-      type: ej.diagrams.UmlCommunicationMessageType.Reply,
-      style: { color: '#388E3C', fontFamily: 'Georgia' }
-    },
-    { id: 'm3', linkID: 'serverStore', sequenceNumber: '1.1', content: 'Save session' }
-  ]
-};
-
-var diagram = new ej.diagrams.Diagram(
-  {
-    width: '100%',
-    height: '500px',
-    umlCommunicationDiagramModel: umlCommunicationDiagramModel
-  },
-  '#element'
-);
+{% include code-snippet/diagram-sdk/javascript/umlcommunicationdiagram-3/index.js %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-<div id="element"></div>
+{% include code-snippet/diagram-sdk/javascript/umlcommunicationdiagram-3/index.html %}
 {% endhighlight %}
 {% endtabs %}
 

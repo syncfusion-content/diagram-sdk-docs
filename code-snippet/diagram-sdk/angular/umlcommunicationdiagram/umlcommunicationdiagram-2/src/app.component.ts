@@ -39,18 +39,18 @@ export class AppComponent {
   // Adds a participant, the link to it and a message. Each call returns true when the element is accepted
   add() {
     this.count++;
-    this.diagram.addCommunicationElement('participant', { id: 'audit' + this.count, content: 'Audit ' + this.count, offsetX: 450, offsetY: 350, width: 140, height: 50 });
-    this.diagram.addCommunicationElement('link', { id: 'auditLink' + this.count, sourceID: 'app', targetID: 'audit' + this.count });
-    this.diagram.addCommunicationElement('message', { id: 'auditMsg' + this.count, linkID: 'auditLink' + this.count, sequenceNumber: '3.' + this.count, content: 'Log request' });
+    this.diagram?.addCommunicationElement('participant', { id: 'audit' + this.count, content: 'Audit ' + this.count, offsetX: 250 + this.count * 180, offsetY: 350, width: 140, height: 50 });
+    this.diagram?.addCommunicationElement('link', { id: 'auditLink' + this.count, sourceID: 'app', targetID: 'audit' + this.count });
+    this.diagram?.addCommunicationElement('message', { id: 'auditMsg' + this.count, linkID: 'auditLink' + this.count, sequenceNumber: '3.' + this.count, content: 'Log request' });
   }
 
   // Updates the changed properties of the element selected by its id
   update() {
-    this.diagram.updateCommunicationElement('message', { id: 'm1', content: 'Request (updated)' });
+    this.diagram?.updateCommunicationElement('message', { id: 'm1', content: 'Request (updated)' });
   }
 
   // Removes a participant together with its links and messages
   remove() {
-    this.diagram.removeCommunicationElement('participant', 'service');
+    this.diagram?.removeCommunicationElement('participant', 'service');
   }
 }
