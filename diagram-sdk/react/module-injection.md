@@ -37,6 +37,7 @@ The following list shows commonly used modules and their purposes:
 * `Snapping` - Inject this provider to snap objects to grid lines during interaction.
 * `SymmetricLayout` - Inject this provider to render layouts symmetrically.
 * `UndoRedo` - Inject this provider to undo and redo changes.
+* `UmlStateMachine` - Inject this provider to enable UML State Machine diagrams.
 
 ## Inject Modules into Diagram
 
