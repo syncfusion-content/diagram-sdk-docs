@@ -288,27 +288,17 @@ The following image illustrates how the text editor appears in edit mode.
 
 ## Reordering members in UML class diagram nodes
 
-You can change the order of the attributes, methods, and enumeration members of a UML Class, Interface, or Enumeration node at runtime by dragging and dropping them.
+The Diagram component supports drag-and-drop reordering of attributes, methods, and enumeration members within UML Class, Interface, and Enumeration nodes. This allows users to rearrange members interactively without modifying the node configuration.
 
-* Click a member to select it, and then drag it over another member of the same compartment. A highlighter line shows where the member will be dropped.
-* Release the pointer to move the member to that position. Separator lines move together with the member they belong to.
-* A member can be reordered only within its own compartment. Dropping an attribute on a method, or on another node, is ignored and the order remains unchanged.
-* Each reorder is stored in the diagram history as a single entry, so it can be reverted and restored using undo (`Ctrl+Z`) and redo (`Ctrl+Y`). The history entry uses the cause `UmlChildPositionChanged` in the [`historyChange`](https://ej2.syncfusion.com/angular/documentation/api/diagram#historychange) event.
-* The new order is saved with the diagram and restored when it is loaded using [`saveDiagram`](https://ej2.syncfusion.com/angular/documentation/api/diagram#savediagram) and [`loadDiagram`](https://ej2.syncfusion.com/angular/documentation/api/diagram#loaddiagram).
+To reorder a member, select and drag it to the desired position within the same compartment. A visual highlighter indicates the insertion position while dragging. Release the mouse button to place the member at the indicated position.
 
-No additional property is required. The following code example shows a Class and an Interface node whose members can be reordered by dragging and dropping.
+Members can be reordered only within their respective compartments. For example, attributes can be reordered within the attributes compartment, but cannot be moved into the methods compartment.
 
-{% tabs %}
-{% highlight ts tabtitle="app.component.ts" %}
-{% include code-snippet/diagram-sdk/angular/umldiagramshapes/reorder-cs1/src/app.component.ts %}
-{% endhighlight %}
+Each member reordering operation triggers the [`historyChange`](https://ej2.syncfusion.com/angular/documentation/api/diagram#historychange) event with the cause `UmlChildPositionChanged`, allowing the change to be tracked in the diagram's history.
 
-{% highlight ts tabtitle="main.ts" %}
-{% include code-snippet/diagram-sdk/angular/umldiagramshapes/reorder-cs1/src/main.ts %}
-{% endhighlight %}
-{% endtabs %}
+The following GIF demonstrates the drag-and-drop reordering behavior.
 
-{% previewsample "https://help.syncfusion.com/samples/diagram-sdk/angular/umldiagramshapes/reorder-cs1" %}
+![UML Class Diagram Member Reordering](images/uml_class_child_reorder.gif)
 
 ## UML Activity diagram
 
