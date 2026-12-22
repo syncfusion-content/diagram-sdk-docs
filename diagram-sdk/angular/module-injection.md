@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Module Injection in Angular Diagram | Syncfusion®
-description: Inject the Syncfusion® Angular Diagram services you need—such as data binding, hierarchical tree, BPMN, snapping, undo/redo, and print/export—into your component to enable those features.
+description: Inject Syncfusion® Angular Diagram services such as data binding, layouts, BPMN, snapping, undo/redo, and print/export to enable diagram features.
 platform: diagram-sdk
 control: Module Injection 
 documentation: ug
@@ -30,6 +30,7 @@ The following services can be injected based on the required features:
 - `SymmetricLayoutService`: Required when rendering symmetric layouts.
 - `UndoRedoService`: Required when supporting undo and redo actions.
 - `Ej1SerializationService`: Required when loading EJ1 Diagram JSON in EJ2 diagrams.
+- `UmlStateMachineService`: Required when using UML State Machine diagrams.
 
 ## Inject diagram services
 
