@@ -67,9 +67,9 @@ Use the `type` property to choose the state kind. If omitted, the Diagram infers
 
 ### Pseudostate types
 
-Most pseudostates connect transitions. Entry and exit points attach to a state's boundary. Choose the pseudostate's `type` from the options below.
+Most pseudostates connect transitions. Entry and exit points attach to a state's boundary. Choose the pseudostate `type` from the options below.
 
-| Pseudostate type | Appearance and use |
+| Element type | Appearance and use |
 |---|---|
 | `Initial` | A 20-by-20 filled black circle that marks the start of a region. It has one outgoing transition and no incoming transition. |
 | `Choice` | A 36-by-36 diamond for branching based on guards. Each outgoing transition should have a guard; use **else** for the default branch. |
@@ -186,13 +186,13 @@ if (playing) {
 }
 ```
 
-### Pseudostates
+### Pseudostate elements
 
 | Properties | Purpose |
 |---|---|
 | `id`, `type`, `offsetX`, `offsetY` | Identify the pseudostate, choose its shape, and set its position. The default type is `Initial`. |
 | `orientation`, `width`, `height` | Set a Fork or Join bar's direction and length. Other pseudostates have fixed sizes; EntryPoint and ExitPoint are attached to a state's `connectionPoints`. If omitted, bar orientation can be inferred from connected transitions. |
-| `name`, `style`, `textStyle` | Set a name for an entry or exit point, or customize the shape and its text. Other pseudostate names are not generally displayed. |
+| `name`, `style`, `textStyle` | Set a name for an entry or exit point, or customize the shape and its text. Names for other pseudostates are not generally displayed. |
 
 ### Transitions
 
