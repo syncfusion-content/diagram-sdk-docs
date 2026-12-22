@@ -1,6 +1,6 @@
 ---
 layout: post
-title: UML State Machine Diagram in Vue Diagram | Syncfusion®
+title: UML State Machine Diagram | Syncfusion®
 description: Learn how to create UML state machine diagrams in the Syncfusion® Vue Diagram using states, pseudostates, regions, transitions, and notes.
 control: UML State Machine
 platform: diagram-sdk
@@ -8,7 +8,7 @@ documentation: ug
 domainurl: https://help.syncfusion.com/diagram-sdk
 ---
 
-# UML State Machine Diagram in Vue Diagram
+# UML State Machine Diagram
 
 A UML state machine diagram shows the states of an object or process and the transitions between them. Use it to describe a workflow, a device lifecycle, or another process that changes state in response to events.
 
