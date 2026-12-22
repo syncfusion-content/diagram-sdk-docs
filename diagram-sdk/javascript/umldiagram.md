@@ -275,6 +275,20 @@ The following image illustrates how the text editor looks in an edit mode.
 
 ![Editing Class Diagram](images/ClassEdit.png)
 
+## Reordering members in UML class diagram nodes
+
+The Diagram component supports drag-and-drop reordering of attributes, methods, and enumeration members within UML Class, Interface, and Enumeration nodes. This allows users to rearrange members interactively without modifying the node configuration.
+
+To reorder a member, select and drag it to the desired position within the same compartment. A visual highlighter indicates the insertion position while dragging. Release the mouse button to place the member at the indicated position.
+
+Members can be reordered only within their respective compartments. For example, attributes can be reordered within the attributes compartment, but cannot be moved into the methods compartment.
+
+Each member reordering operation triggers the [`historyChange`](https://ej2.syncfusion.com/javascript/documentation/api/diagram#historychange) event with the cause `UmlChildPositionChanged`, allowing the change to be tracked in the diagram's history.
+
+The following GIF demonstrates the drag-and-drop reordering behavior.
+
+![UML Class Diagram Member Reordering](images/uml_class_child_reorder.gif)
+
 ## UML Activity diagram
 
 An Activity diagram functions as a visual flowchart, illustrating the progression from one activity to the next within a system. Each activity corresponds to a system operation, providing a clear depiction of the sequential flow in a dynamic process.
