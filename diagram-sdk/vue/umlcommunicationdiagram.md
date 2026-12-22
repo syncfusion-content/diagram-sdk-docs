@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/diagram-sdk
 
 # UML Communication Diagram in Vue Diagram
 
-A UML communication diagram is an interaction diagram that shows how objects work together to complete a task. It focuses on the structure of the collaboration: which objects are connected and which numbered messages travel between them. The Syncfusion® Vue Diagram component creates communication diagrams from a [UmlCommunicationDiagramModel](https://ej2.syncfusion.com/vue/documentation/api/diagram/umlCommunicationDiagramModel). To use it, assign the model to the [umlCommunicationDiagramModel](https://ej2.syncfusion.com/vue/documentation/api/diagram#umlcommunicationdiagrammodel) property of the `ejs-diagram` component.
+A UML communication diagram is an interaction diagram that shows how objects work together to complete a task. It focuses on the structure of the collaboration: which objects are connected and which numbered messages travel between them. The Syncfusion® Vue Diagram component creates communication diagrams from a `UmlCommunicationDiagramModel`. To use it, assign the model to the `umlCommunicationDiagramModel` property of the `ejs-diagram` component.
 
 ## Structure of a communication diagram
 
@@ -18,9 +18,9 @@ A communication diagram model has three collections that refer to each other by 
 
 | Collection | Item | Purpose |
 |---|---|---|
-| participants | [UmlCommunicationParticipantModel](https://ej2.syncfusion.com/vue/documentation/api/diagram/umlCommunicationParticipantModel) | The objects that take part in the interaction. Each participant is rendered as a node. |
-| links | [UmlCommunicationLinkModel](https://ej2.syncfusion.com/vue/documentation/api/diagram/umlCommunicationLinkModel) | The connections between two participants. Each link is rendered as a connector. |
-| messages | [UmlCommunicationMessageModel](https://ej2.syncfusion.com/vue/documentation/api/diagram/umlCommunicationMessageModel) | The numbered messages sent over a link. Each message is rendered as text next to its link, with a direction arrow. |
+| participants | `UmlCommunicationParticipantModel` | The objects that take part in the interaction. Each participant is rendered as a node. |
+| links | `UmlCommunicationLinkModel` | The connections between two participants. Each link is rendered as a connector. |
+| messages | `UmlCommunicationMessageModel` | The numbered messages sent over a link. Each message is rendered as text next to its link, with a direction arrow. |
 
 N> Every `id` must be unique across participants, links and messages, and must not match the `id` of another node or connector in the diagram.
 
@@ -49,20 +49,20 @@ A participant represents an object of the interaction. Participants can be posit
 |---|---|---|
 | id | string | A unique identifier of the participant. It is also the `id` of the generated node. |
 | content | string | The label of the participant. When it is empty, the label is built from `instanceName` and `classifierName`. |
-| instanceName | string | The instance name, for example `bank`. |
-| classifierName | string | The classifier name, for example `BankServer`. |
+| instanceName | string | The instance name, for example bank. |
+| classifierName | string | The classifier name, for example BankServer. |
 | stereotype | UmlCommunicationParticipantStereotype | The stereotype that decides the shape of the participant. |
 | offsetX | number | The horizontal position of the center of the participant. |
 | offsetY | number | The vertical position of the center of the participant. |
-| width | number | The width of the participant. The default value is 120. |
-| height | number | The height of the participant. The default value is 50. |
+| width | number | The width of the participant. The default value is **120**. |
+| height | number | The height of the participant. The default value is **50**. |
 | style | ShapeStyleModel | The fill and stroke of the participant. |
 | ports | PointPortModel[] | Optional fixed connection points that links can use through `sourcePortID` and `targetPortID`. |
 | addInfo | Object | Application data. It does not affect the rendering. |
 
 #### Participant stereotypes
 
-The [UmlCommunicationParticipantStereotype](https://ej2.syncfusion.com/vue/documentation/api/diagram/umlCommunicationParticipantStereotype) enum defines the shape of a participant.
+The `UmlCommunicationParticipantStereotype` enum defines the shape of a participant.
 
 | Stereotype | Description | Shape |
 |---|---|---|
@@ -82,7 +82,7 @@ const participants = [
 ];
 ```
 
-N> A participant label can also be edited at runtime with the text editor. A participant with `content` accepts any text. A participant without `content` accepts text in the form of its label: `instance : Classifier` when it has both names, `:Classifier` when it has only a classifier name, and `instance` when it has only an instance name. Other text is rejected and the edit is reverted.
+N> A participant label can also be edited at runtime with the text editor. A participant with `content` accepts any text. A participant without `content` accepts text in the form of its label: instance : Classifier when it has both names, :Classifier when it has only a classifier name, and instance when it has only an instance name. Other text is rejected and the edit is reverted.
 
 ### Links
 
@@ -97,9 +97,9 @@ A link connects a source participant with a target participant. A link carries m
 | targetID | string | The `id` of the target participant. |
 | sourcePortID | string | Optional port `id` on the source participant. For advanced use. |
 | targetPortID | string | Optional port `id` on the target participant. For advanced use. |
-| type | Segments | The routing type of the connector. The default is `Straight`. |
+| type | Segments | The routing type of the connector. The default is **Straight**. |
 | style | StrokeStyleModel | The stroke of the connector. |
-| arrowStyle | TextStyleModel | The text style of the direction arrows, for example `color` and `fontSize`. It applies to the arrows of both directions. |
+| arrowStyle | TextStyleModel | The text style of the direction arrows, for example color and fontSize. It applies to the arrows of both directions. |
 | addInfo | Object | Application data. It does not affect the rendering. |
 
 N> The following applies to links,
@@ -108,7 +108,7 @@ N> The following applies to links,
 
 ### Messages
 
-A message is shown as text with a sequence number, such as `1.1: Read card`, next to its link. One direction arrow is drawn for each direction of a link, and the messages of that direction are stacked behind the arrow.
+A message is shown as text with a sequence number, such as 1.1: Read card, next to its link. One direction arrow is drawn for each direction of a link, and the messages of that direction are stacked behind the arrow.
 
 #### UmlCommunicationMessageModel properties
 
@@ -116,19 +116,19 @@ A message is shown as text with a sequence number, such as `1.1: Read card`, nex
 | --- | --- | --- |
 | id | string | A unique identifier of the message. |
 | linkID | string | The `id` of the link that carries the message. |
-| sequenceNumber | string | The sequence number, for example `1`, `1.1` or `2a`. It is required and is never read from `content`. |
+| sequenceNumber | string | The sequence number, for example 1, 1.1 or 2a. It is required and is never read from `content`. |
 | content | string | The text of the message. |
-| direction | UmlCommunicationMessageDirection | The direction of the message relative to its link. The default is `SourceToTarget`. |
-| type | UmlCommunicationMessageType | The type of the message. It decides the arrow character. The default is `Synchronous`. |
-| style | TextStyleModel | The text style of the message, for example `color`, `fontSize`, `bold` and `fontFamily`. |
+| direction | UmlCommunicationMessageDirection | The direction of the message relative to its link. The default is **SourceToTarget**. |
+| type | UmlCommunicationMessageType | The type of the message. It decides the arrow character. The default is **Synchronous**. |
+| style | TextStyleModel | The text style of the message, for example color, fontSize, bold and fontFamily. |
 
 N> The diagram does not generate or renumber sequence numbers. You provide them in `sequenceNumber`.
 
-N> A message can also be edited at runtime with the text editor. Text in the form `seq_no: content`, for example `1.1: Validate card`, updates both the sequence number and the content. Any other text updates only the content and keeps the sequence number. Empty text is rejected and the edit is reverted.
+N> A message can also be edited at runtime with the text editor. Text in the form seq_no: content, for example 1.1: Validate card, updates both the sequence number and the content. Any other text updates only the content and keeps the sequence number. Empty text is rejected and the edit is reverted.
 
 #### Message direction
 
-The [UmlCommunicationMessageDirection](https://ej2.syncfusion.com/vue/documentation/api/diagram/umlCommunicationMessageDirection) enum sets the direction of a message relative to the link it belongs to.
+The `UmlCommunicationMessageDirection` enum sets the direction of a message relative to the link it belongs to.
 
 | Value | Description |
 |---|---|
@@ -137,7 +137,7 @@ The [UmlCommunicationMessageDirection](https://ej2.syncfusion.com/vue/documentat
 
 #### Message types
 
-The [UmlCommunicationMessageType](https://ej2.syncfusion.com/vue/documentation/api/diagram/umlCommunicationMessageType) enum sets the type of a message. Each type has its own arrow character.
+The `UmlCommunicationMessageType` enum sets the type of a message. Each type has its own arrow character.
 
 | Value | Description | Example |
 |---|---|---|
@@ -183,15 +183,15 @@ After the diagram is created, change the model with these methods of the Diagram
 
 | Method | Description |
 |---|---|
-| addCommunicationElement(type, element): boolean | Adds a participant, link or message. Returns `true` when the element was added. |
-| updateCommunicationElement(type, element): boolean | Updates the properties given in `element` for the element whose `id` matches. The `id` is not changed. Returns `true` when the element was updated. |
-| removeCommunicationElement(type, id): boolean | Removes the element with the given `id`. Returns `true` when the element was removed. |
+| addCommunicationElement(type, element): boolean | Adds a participant, link or message. Returns **true** when the element was added. |
+| updateCommunicationElement(type, element): boolean | Updates the properties given in `element` for the element whose `id` matches. The `id` is not changed. Returns **true** when the element was updated. |
+| removeCommunicationElement(type, id): boolean | Removes the element with the given `id`. Returns **true** when the element was removed. |
 
-The `type` argument is `'participant'`, `'link'` or `'message'`.
+The type argument is participant, link or message.
 
 * Removing a participant also removes its links and the messages of those links.
 * Removing a link also removes its messages.
-* A method returns `false` when the diagram has no communication model, the `id` is missing or already used, the element is not found, or the new element cannot be rendered. In the last case the model is restored to its earlier state.
+* A method returns **false** when the diagram has no communication model, the `id` is missing or already used, the element is not found, or the new element cannot be rendered. In the last case the model is restored to its earlier state.
 * The methods do not run a layout. Give a new participant `offsetX` and `offsetY`.
 
 {% tabs %}
@@ -209,7 +209,7 @@ Use the `style` properties and `baseDistance` to change the appearance of the di
 
 | Element | Property | Customizes |
 |---|---|---|
-| Model | baseDistance | The distance in pixels between a link and its direction arrows. The default is `0`. |
+| Model | baseDistance | The distance in pixels between a link and its direction arrows. The default is **0**. |
 | Participant | style | The fill and stroke of the participant. |
 | Link | style | The stroke of the link. |
 | Link | arrowStyle | The text style of the direction arrows. |
