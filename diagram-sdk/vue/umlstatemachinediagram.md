@@ -158,7 +158,7 @@ The `umlStateMachineDiagramModel` in the first example holds the diagram data. P
 | Setting | Purpose |
 |---|---|
 | `states`, `pseudostates`, `transitions`, `notes` | Store the diagram's top-level elements. Nested elements belong in a region. |
-| `submachines` | Store machine definitions used by a Submachine state. |
+| `submachines` | Store submachine elements used by a Submachine state. |
 | `validationMode` | Choose `Strict` (default), `Warn`, or `None`. See [Validation and events](#validation-and-events). |
 | `labelDisplay` | Choose which parts of transition labels are shown by default. |
 | `showBehaviors` | Show or hide behavior compartments by default. A state can override this setting. |

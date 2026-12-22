@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Module Injection in Angular Diagram | Syncfusion®
-description: Inject the Syncfusion® Angular Diagram services you need—such as data binding, hierarchical tree, BPMN, snapping, undo/redo, and print/export—into your component to enable those features.
+description: Inject Syncfusion® Angular Diagram services such as data binding, layouts, BPMN, snapping, undo/redo, and print/export to enable diagram features.
 platform: diagram-sdk
 control: Module Injection 
 documentation: ug
