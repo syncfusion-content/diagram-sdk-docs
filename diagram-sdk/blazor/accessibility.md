@@ -43,7 +43,33 @@ The Blazor Diagram component follows WAI-ARIA patterns to support accessibility.
 
 | Attributes | Purpose |
 | --- | --- |
+| `role` | The diagram container uses `graphics-document`. Each node and connector uses `graphics-symbol`. |
 | `aria-label` | Provides an accessible name for diagram objects. |
+| `aria-live` | A visually hidden polite live region announces selection changes. |
+
+### Names of nodes and connectors
+
+Each node and connector is exposed as one control with an accessible name, so screen readers announce it when keyboard focus moves to it.
+
+* A node is named from its annotation text followed by its shape name, for example `Research question, terminator`. A node without annotation text is named by its shape name, for example `rectangle`.
+* A connector is named from its annotation text or its connector type, followed by the nodes it connects, for example `Orthogonal connector from Research question to Load data`. A missing end is left out.
+* The word `selected` is added to the name of a selected element. `expanded` or `collapsed` is added to a group that has children.
+* To use your own name, set `AdditionalInfo["aria-label"]` on a node or connector. A blank value is ignored.
+* The texts (`from`, `to`, `selected`, `expanded`, `collapsed`, `connector`, shape names, `items selected`, `Selection cleared`) can be localized with the `Diagram_A11y_*` keys of the Syncfusion localization resources. English is used when a key is not translated.
+
+When the selection changes by mouse, rubber-band selection, <kbd>Ctrl</kbd> + <kbd>A</kbd>, API calls or by leaving the diagram, the live region announces `<name> selected`, `<N> items selected` or `Selection cleared`. Moving with <kbd>Tab</kbd> or <kbd>Shift</kbd> + <kbd>Tab</kbd> relies on the screen reader's focus announcement instead.
+
+### Focus indicator
+
+Add a visible focus style for the focused element in your application or theme stylesheet, for example:
+
+```css
+.e-diagram [role="graphics-symbol"]:focus,
+.e-diagram [role="graphics-document"]:focus {
+    outline: 2px solid #0b57d0;
+    outline-offset: 2px;
+}
+```
 
 ### Aria-label
 The `aria-label` attribute provides a text label with a default description for the following elements in the diagram.
@@ -143,8 +169,8 @@ The Blazor Diagram component supports the [keyboard interaction](https://www.w3.
 |<kbd>Ctrl</kbd> + <kbd>R</kbd> | <kbd>⌘</kbd> + <kbd>R</kbd> | Rotate the selected nodes clockwise.|
 |<kbd>Ctrl</kbd> + <kbd>H</kbd> | <kbd>⌘</kbd> + <kbd>H</kbd> | Flip the selected diagram elements horizontally.|
 |<kbd>Ctrl</kbd> + <kbd>J</kbd> | <kbd>⌘</kbd> + <kbd>J</kbd> | Flip the selected diagram elements vertically.|
-|<kbd>Tab</kbd> | <kbd>Tab</kbd> | Select the diagram elements forward based on the rendering order.|
-|<kbd>Shift</kbd> + <kbd>Tab</kbd> | <kbd>⇧</kbd> + <kbd>Tab</kbd> | Select the diagram elements backward based on the rendering order.|
+|<kbd>Tab</kbd> | <kbd>Tab</kbd> | Select the next diagram element based on the rendering order. After the last element, focus moves to the next control on the page.|
+|<kbd>Shift</kbd> + <kbd>Tab</kbd> | <kbd>⇧</kbd> + <kbd>Tab</kbd> | Select the previous diagram element based on the rendering order. Before the first element, focus leaves the diagram to the previous control on the page.|
 |<kbd>Ctrl</kbd> + <kbd>D</kbd> | <kbd>⌘</kbd> + <kbd>D</kbd> | Duplicate the selected shape.|
 |<kbd>Enter</kbd> | <kbd>Enter</kbd> | Perform annotation editing for the selected diagram element.|
 |<kbd>Ctrl</kbd> + <kbd>1</kbd> | <kbd>⌘</kbd> + <kbd>1</kbd> | Activate the pointer tool.|
