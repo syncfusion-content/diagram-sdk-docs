@@ -60,6 +60,41 @@ A node can be dragged at runtime by using the [`drag`](https://ej2.syncfusion.co
         
 {% previewsample "https://help.syncfusion.com/code-snippet/diagram-sdk/javascript/nodes-drag" %}
 
+## Node Overlap Prevention
+
+Node overlap prevention controls what happens when you drag a node over another node. Use the `nodeOverlapMode` property to keep nodes organized while arranging a diagram and to avoid accidentally placing nodes on top of one another.
+
+The `nodeOverlapMode` property accepts the following values:
+
+| Value | Description |
+|---|---|
+| `None` | Allows nodes to overlap during dragging. This is the default and preserves the existing drag behavior. |
+| `Revert` | Allows the node to move during dragging, then returns it to its position at the start of the drag if it is released overlapping another node. |
+| `Restrict` | Stops the node at the boundary of another node while dragging, so the nodes do not overlap. |
+
+Node bounds that only touch are not considered overlapping, so `Restrict` can position nodes directly next to one another.
+
+The following example lets you change the mode at runtime. Drag the blue node toward the other node to compare the behavior of each mode.
+
+{% tabs %}
+{% highlight js tabtitle="index.js" %}
+{% include code-snippet/diagram-sdk/javascript/node-overlap-prevention/index.js %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/diagram-sdk/javascript/node-overlap-prevention/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/diagram-sdk/javascript/node-overlap-prevention" %}
+
+### Supported interactions and limitations
+
+- Overlap prevention supports individual nodes, multiple selected nodes, group nodes, BPMN subprocesses, containers, and swimlanes. Nodes dragged together are not treated as obstacles to one another. A container can be dragged with either mode, but containers are not treated as obstacles to other dragged nodes.
+- `Restrict` works when dragging a swimlane. `Revert` does not currently return a swimlane to its starting position when it is released overlapping another node. Swimlanes are not treated as obstacles to other dragged nodes.
+- Connectors are not included in collision prevention. A connector can be moved over a node, and a node can be dragged over a connector without triggering either mode.
+- This feature applies to interactive dragging only. Nodes can still overlap when they are created, loaded, or repositioned programmatically.
+- Overlap prevention is controlled by `nodeOverlapMode` and works independently of Diagram and node constraints. It does not change their configuration.
+
 ## Resize
 
 When we select a node a resize handle will appear on all the sides of the node. We can resize the node by clicking and dragging the resize handle.

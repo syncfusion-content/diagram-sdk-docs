@@ -1,0 +1,12 @@
+#app {
+    padding: 12px;
+}
+
+#nodeOverlapMode {
+    margin: 0 0 12px 8px;
+    padding: 4px;
+}
+
+#diagram {
+    display: block;
+}

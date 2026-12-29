@@ -1,0 +1,10 @@
+@import url('https://unpkg.com/@syncfusion/ej2-tailwind3-theme@35.1.43/styles/diagram/index.css');
+
+#nodeOverlapMode {
+    margin: 0 0 12px 8px;
+    padding: 4px;
+}
+
+#diagram {
+    display: block;
+}
