@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>EJ2 Diagram - Node Overlap Prevention</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Configure node overlap prevention in the TypeScript Diagram">
+    <link href="index.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.19.38/system.js"></script>
+    <link href="https://unpkg.com/@syncfusion/ej2-tailwind3-theme@35.1.43/styles/diagram/index.css" rel="stylesheet">
+    <script src="systemjs.config.js"></script>
+</head>
+<body>
+    <div id="container">
+        <label for="nodeOverlapMode">Node overlap mode:</label>
+        <select id="nodeOverlapMode">
+            <option value="None">None (allow overlap)</option>
+            <option value="Revert">Revert on overlap</option>
+            <option value="Restrict">Restrict at node boundary</option>
+        </select>
+        <div id="element"></div>
+    </div>
+</body>
+</html>
