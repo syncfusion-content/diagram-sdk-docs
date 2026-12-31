@@ -212,7 +212,7 @@ Different flowchart symbols have different meanings that are used to represent v
 ```
 >**Note:** When rendering a flowchart layout using a data source, connector labels must be applied manually in the [DataLoaded](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.SfDiagramComponent.html#Syncfusion_Blazor_Diagram_SfDiagramComponent_DataLoaded) event.
 
-{% previewsample "https://blazorplayground.syncfusion.com/embed/BXLnZxVdAOqfuvnY?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" backgroundimage "[Blazor flowchart layout rendered from data source](../images/Flowchart_Layout.webp)" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/rZVRiBVUJplRNzff?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" backgroundimage "[Blazor flowchart layout rendered from data source](../images/Flowchart_Layout.webp)" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/Layout/FlowchartLayout/FlowchartLayout.razor).
 
@@ -291,7 +291,7 @@ Any text value can be given as a connector text to describe the flow. Also, any 
 ```csharp
 @using Syncfusion.Blazor.Diagram
 
-<SfDiagramComponent @ref="Diagram" Width="100%" Height="900px" ConnectorCreating="@OnConnectorCreating" NodeCreating="@OnNodeCreating" DataLoaded="@OnDataLoaded">
+<SfDiagramComponent @ref="_diagram" Width="100%" Height="900px" ConnectorCreating="@OnConnectorCreating" NodeCreating="@OnNodeCreating" DataLoaded="@OnDataLoaded">
     <DataSourceSettings ID="Id" ParentID="ParentId" DataSource="DataSource"> </DataSourceSettings>
     <Layout Type="LayoutType.Flowchart" HorizontalSpacing="50" Orientation="LayoutOrientation.TopToBottom" VerticalSpacing="50" FlowchartLayoutSettings="@flowchartSettings">
     </Layout>
@@ -438,7 +438,7 @@ Any text value can be given as a connector text to describe the flow. Also, any 
 ```
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/Layout/FlowchartLayout/CustomYesOrNoBranch.razor).
 
-{% previewsample "https://blazorplayground.syncfusion.com/embed/rDVRtdVHKazBanQB?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" backgroundimage "[Blazor flowchart layout with custom Yes/No branch values](../images/Flowchart_CustomYesOrNoBranches.webp)" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/VNLHCBLJGjJBgwTW?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" backgroundimage "[Blazor flowchart layout with custom Yes/No branch values](../images/Flowchart_CustomYesOrNoBranches.webp)" %}
 
 ## How to Update Spacing Between Nodes
 

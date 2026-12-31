@@ -39,11 +39,11 @@ The [Created](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.Sf
     }
     private void OnCreated(object args)
     {
-        _diagram.Select(new ObservableCollection<IDiagramObject>() { _diagram.Nodes[0] });
+        _diagram.Select(new DiagramObjectCollection<IDiagramObject>() { _diagram.Nodes[0] });
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/BNLdtnrkpGsaaobG?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/LXLxiBhfVmOPTILz?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/Events/CreatedEvent.razor)
 
@@ -81,7 +81,7 @@ The [Click](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.SfDi
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/VZhHtRBkzGrVCEIe?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/BtBxiLhKAPDtfdRA?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/Events/ClickEvent.razor)
 
@@ -120,7 +120,7 @@ The [KeyDown](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.Sf
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/VNrnZRVEpwVTvAUU?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/LtLnChVAhMnPyKvu?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/Events/KeyDownEvent.razor)
 
@@ -158,7 +158,7 @@ The [KeyUp](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Diagram.SfDi
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/rtVdXxBkpcVcCQFd?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/BDLdCVhAlQsvakUp?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/Events/KeyUpEvent.razor)
 
@@ -201,7 +201,7 @@ A complete working sample can be downloaded from [GitHub](https://github.com/Syn
         _tNodes.Add(TNode2);
         _palettes = new DiagramObjectCollection<Palette>()
         {
-            new Palette(){Symbols =TNodes,Title="Flow Shapes",ID="Flow Shapes" },
+            new Palette(){Symbols =_tNodes,Title="Flow Shapes",ID="Flow Shapes" },
         };
     }
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -216,7 +216,7 @@ A complete working sample can be downloaded from [GitHub](https://github.com/Syn
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/BDhdNdhkfGUAmUgN?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/BtVHMBBfxRnITPml?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/Events/DragStartEvent.razor)
 
@@ -258,7 +258,7 @@ A complete working sample can be downloaded from [GitHub](https://github.com/Syn
         _tNodes.Add(TNode2);
         _palettes = new DiagramObjectCollection<Palette>()
         {
-            new Palette(){Symbols =TNodes,Title="Flow Shapes",ID="Flow Shapes" },
+            new Palette(){Symbols =_tNodes,Title="Flow Shapes",ID="Flow Shapes" },
         };
     }
     // Notify the dragging event.
@@ -268,7 +268,7 @@ A complete working sample can be downloaded from [GitHub](https://github.com/Syn
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/BtVnjHBaJmglBVFZ?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/rXBxiBLpTIIJmvoZ?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/Events/DraggingEvent.razor)
 
@@ -314,7 +314,7 @@ A complete working sample can be downloaded from [GitHub](https://github.com/Syn
         _tNodes.Add(TNode2);
         _palettes = new DiagramObjectCollection<Palette>()
         {
-            new Palette(){Symbols =TNodes,Title="Flow Shapes",ID="Flow Shapes" },
+            new Palette(){Symbols =_tNodes,Title="Flow Shapes",ID="Flow Shapes" },
         };
     }
      // Notify the DragLeave event.
@@ -324,7 +324,7 @@ A complete working sample can be downloaded from [GitHub](https://github.com/Syn
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/rNrnDRLkJQzApfyq?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/VjhHWBrzWbcqTTTC?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/Events/DragLeaveEvent.razor)
 
@@ -370,7 +370,7 @@ A complete working sample can be downloaded from [GitHub](https://github.com/Syn
         _tNodes.Add(TNode2);
         _palettes = new DiagramObjectCollection<Palette>()
         {
-            new Palette(){Symbols =TNodes,Title="Flow Shapes",ID="Flow Shapes" },
+            new Palette(){Symbols =_tNodes,Title="Flow Shapes",ID="Flow Shapes" },
         };
     }
      // Notify the DragDrop event.
@@ -380,7 +380,7 @@ A complete working sample can be downloaded from [GitHub](https://github.com/Syn
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/VDLRZxBuTwzRMQWd?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/rDLdshVJVKDtxMef?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/Events/DragDrop.razor)
 
@@ -454,7 +454,7 @@ These properties allow for fine-tuned control over the auto-scrolling behavior i
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/hDLdjdrufcehpdPR?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/LtVRCVrKMvwLAifx?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 ![Speed Limit control in autoScroll support for node](images/SpeedLimitNodeConnector.webp) 
 

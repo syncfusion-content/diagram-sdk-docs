@@ -116,7 +116,7 @@ The following code example illustrates how to change the size of a symbol and up
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/htBdXnhEJVvBlptb?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/VDLniLLqiAPbKIUc?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/SymbolPalette/CustomSymbolSize.razor)
 
@@ -145,7 +145,7 @@ The following code example illustrates how to change the preview size of a palet
         </div>
         <div id="diagram-space" class="sb-mobile-diagram">
             <div class="content-wrapper" style="border: 1px solid #D7D7D7">
-                <SfDiagramComponent @ref="@diagram" Height="700px" Connectors="@_connectors" Nodes="@_nodes">
+                <SfDiagramComponent @ref="@_diagram" Height="700px" Connectors="@_connectors" Nodes="@_nodes">
                 </SfDiagramComponent>
             </div>
         </div>
@@ -206,7 +206,7 @@ The following code example illustrates how to change the preview size of a palet
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/BjhRDnBkJrvRqpHL?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/VXhxWhLfvphjVEUg?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/SymbolPalette/SymbolPreview.razor).
 
@@ -313,7 +313,7 @@ The following code example illustrates how to use the selectionChanged event.
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/hZBRXRrOzVFlulRP?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/rDBHMVLgAzmlQzom?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/SymbolPalette/SelectionChanged.razor).
 
@@ -406,7 +406,7 @@ These default settings can be customized to enhance the user experience and matc
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/rDVRDRVEzLaiSmyQ?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/VDVRMLLKDWnSPlrs?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/SymbolPalette/AnimationSupport.razor)
 
@@ -479,7 +479,7 @@ The following code is an example to set a symbol description for symbols in the 
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/VtVdDHVOfrEARbzn?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/LZhRWVLgrGqXRxvZ?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/SymbolPalette/SymbolDescriptionSample.razor)
 
@@ -605,7 +605,7 @@ The following code is an example to change the style of a symbol description for
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/BthxXnLkTgXCVzVx?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/LNhRsrBUhSGNlAjn?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/SymbolPalette/DescriptionStyle.razor)
 
@@ -641,7 +641,7 @@ The following code example demonstrates how to enable or disable the default too
         </div>
     </div>
     <div>
-        <SfDiagramComponent @ref="diagram" Height="1000px" Width="1000px" />
+        <SfDiagramComponent @ref="_diagram" Height="1000px" Width="1000px" />
     </div>
 </div>
 
@@ -797,7 +797,7 @@ The following code example demonstrates how to enable or disable the default too
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/rZBxNxLOpqDKYYXX?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/VDhnsrhfwzqPUiLc?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/SymbolPalette/ShowToolTip.razor).
 
@@ -874,7 +874,7 @@ The following code example illustrates how to provide the custom tooltip for nod
 }
 
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/VNLdZRhazUDdKKlJ?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/VjhdsLLgcwhNPwCI?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/SymbolPalette/SymbolPaletteTooltip.razor)
 
@@ -977,7 +977,7 @@ When a custom tooltip is defined for a symbol, the same tooltip is applied to th
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/LjLRNHrkTKtbeoBw?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/LtVHCVrKhQcNyiUB?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/SymbolPalette/SymbolPaletteTooltip.razor)
 
@@ -1025,6 +1025,14 @@ The following code example illustrates how to provide the tooltip template for n
     // Defines palette's flow-shape collection.
     private DiagramObjectCollection<NodeBase> _paletteNodes = new DiagramObjectCollection<NodeBase>();
 
+    private SymbolMargin _symbolMargin = new SymbolMargin()
+    {
+        Left = 15,
+        Right = 15,
+        Top = 15,
+        Bottom = 15
+    };
+
     protected override void OnInitialized()
     {
         InitPaletteModel();
@@ -1057,7 +1065,7 @@ The following code example illustrates how to provide the tooltip template for n
 }
 
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/VZLdDRLYpUJQFfgs?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/rjhHMBVzfxlKwRgd?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/SymbolPalette/SymbolPaletteTooltip.razor)
 
@@ -1514,7 +1522,7 @@ Here is an example demonstrating how to use the [EnableChunkMessages](https://he
     }
 }
 ```
-{% previewsample "https://blazorplayground.syncfusion.com/embed/VXhxDxVkJKerutxM?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
+{% previewsample "https://blazorplayground.syncfusion.com/embed/VXVxWLhUPnkncqVq?appbar=false&editor=false&result=true&errorlist=false&theme=fluent2" %}
 
 A complete working sample can be downloaded from [GitHub](https://github.com/SyncfusionExamples/Blazor-UG-Examples/blob/master/Diagram/Server/Pages/SymbolPalette/EnableChunkMessage.razor)
 
